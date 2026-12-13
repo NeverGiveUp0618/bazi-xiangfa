@@ -2838,12 +2838,6 @@ mark.must{background:#ffe600;color:#1d1700;font-weight:800;padding:2px 7px;borde
 }
 .theme-btn:active { background: var(--card-soft); }
 
-/* 折叠屏与大屏温和放大适配（约 +10%–14%，保持原布局结构不变） */
-body { font-size: 17.5px; line-height: 1.8; }
-.app, main, .shell, .container { max-width: 720px; }
-p, li, .desc, .detail, .card-desc { font-size: 16px; line-height: 1.8; }
-@media (min-width: 600px) {
-  body { font-size: 18.5px; }
-  .app, main, .shell, .container { max-width: 820px; padding-left: 22px; padding-right: 22px; }
-  p, li, .desc, .detail, .card-desc { font-size: 17px; }
-}
+/* 折叠屏与大屏明显放大适配（外屏 1.12x，折叠屏展开内屏 1.22x，保持原布局结构不变） */
+body { zoom: 1.12; }
+@media (min-width: 600px) { body { zoom: 1.22; } }
