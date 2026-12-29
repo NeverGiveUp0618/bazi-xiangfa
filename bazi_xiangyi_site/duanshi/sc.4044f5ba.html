@@ -1,0 +1,99 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>断事图 · 时辰：报来的时间准不准、不准怎么定——排盘之前的那一关 · 象义随身</title><script>(function(){try{var t=localStorage.getItem("xy_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><style>
+/* 阅读材料配色（2026-10-22 用户：原来的朱砂配色「作为阅读材料看着太累」）
+   原则：底色柔和不刺眼、正文深灰不纯黑、粗体不变色、朱砂只留给小标记。 */
+:root{--bg:#faf8f3;--card:#ffffff;--ink:#33302b;--ink2:#5c574f;--muted:#948c80;--line:#ebe5da;
+--acc:#a8573f;--soft:#f3efe7;--th:#f5f1ea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1b19;--card:#242320;--ink:#dcd6cc;--ink2:#b5aea3;--muted:#8d867b;--line:#36332e;
+--acc:#c98a6f;--soft:#2a2825;--th:#2a2825}}
+:root[data-theme="dark"]{--bg:#1c1b19;--card:#242320;--ink:#dcd6cc;--ink2:#b5aea3;--muted:#8d867b;--line:#36332e;
+--acc:#c98a6f;--soft:#2a2825;--th:#2a2825}
+.theme-btn{width:60px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font-size:12px;padding:3px 0;cursor:pointer;font-family:inherit}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;max-width:100%;overflow-x:clip}
+body{margin:0;max-width:100%;overflow-x:clip;background:var(--bg);color:var(--ink);font:17px/1.95 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.01em}
+main{width:100%;max-width:720px;margin:0 auto;padding:0 18px 80px}
+@media (min-width:1000px){main:not(.ix){max-width:980px}}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center}
+.top a{color:var(--muted);text-decoration:none;font-size:14px}.top b{flex:1;text-align:center;font-size:15px;font-weight:500;color:var(--ink2)}
+.hero{margin:28px 0 10px;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.hero small{letter-spacing:.24em;color:var(--acc);font-size:12px}
+.hero h1{margin:6px 0 4px;font-family:"Noto Serif SC",Songti SC,serif;font-size:28px;font-weight:600;letter-spacing:.06em;color:var(--ink)}
+.hero p{margin:0;color:var(--ink2);font-size:15px}
+.toc{display:flex;flex-wrap:wrap;gap:4px 14px;margin:14px 0 6px}
+.toc a{font-size:14px;color:var(--ink2);text-decoration:none;border-bottom:1px dotted var(--muted)}
+h2{font-family:"Noto Serif SC",Songti SC,serif;font-size:22px;font-weight:600;margin:48px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);color:var(--ink);overflow-wrap:anywhere}
+h3{font-size:18px;font-weight:600;margin:30px 0 8px;color:var(--ink);overflow-wrap:anywhere}
+h3::before{content:"";display:inline-block;width:4px;height:15px;border-radius:2px;background:var(--acc);margin-right:8px;vertical-align:-1px;opacity:.7}
+p,li{font-size:17px;color:var(--ink);overflow-wrap:anywhere;word-break:break-word}
+strong{color:inherit;font-weight:600}
+blockquote{margin:14px 0;padding:12px 16px;background:var(--soft);border-radius:8px;color:var(--ink2);border:0;overflow-wrap:anywhere}
+blockquote p,blockquote li{margin:4px 0;font-size:16px;color:var(--ink2)}
+pre{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0;padding:12px 14px;background:var(--soft);border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:14.5px;line-height:1.75;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre code{font-family:inherit;font-size:inherit;white-space:inherit;background:none;padding:0}
+.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7}
+th{background:var(--th);color:var(--ink2);text-align:left;font-weight:600;white-space:normal}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);min-width:4.5em;overflow-wrap:anywhere;word-break:break-word}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{min-width:4em;white-space:normal}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+ul{padding-left:1.2em}
+</style></head><body><div class="top"><a href="../mobile/">‹ 象义随身</a><b>断事图</b><button type="button" class="theme-btn" id="themeBtn">☾ 黑</button></div><main><div class="hero"><small>断事图</small><h1>时辰</h1><p>报来的时间准不准、不准怎么定——排盘之前的那一关</p></div><div class="toc"><a href="#先看这一页-抓住这一篇的-6-条">先看这一页</a><a href="#一-常识-出生时间是怎么来的">一、常识</a><a href="#二-排盘的规矩-出自盲派资料">二、排盘的规矩（出自盲派资料）</a><a href="#三-时辰不准怎么定-出自盲派资料">三、时辰不准怎么定（出自盲派资料）</a><a href="#四-剖腹产-选时辰">四、剖腹产、选时辰</a><a href="#五-问诊清单">五、问诊清单</a><a href="#六-读完这一篇-你能做什么">六、读完这一篇，你能做什么</a></div>
+<blockquote><p><strong>为什么要这一篇</strong>：断事图前面所有篇，都建立在<strong>盘排对了</strong>这个前提上。可现实里，客人报来的时间常常不准：<strong>父母记的是农历、记的是<q class="yw">大概晚上</q></strong>；<strong>正好卡在子时或交节</strong>；<strong>或者记错日期</strong>。盲派实战中，同日不同时往往格局与层次天差地别——时柱一错，门户、五官、子女、晚年乃至全局做功都会偏；日柱一错，<q class="yw">我</q>就错了。</p>
+<p><strong>这一篇分六部分</strong>：<br><strong>一、常识</strong>：出生时间是怎么来的、常见的错法（这部分是常识，不是命理规则）<br><strong>二、排盘的规矩</strong>：北京时间与当地时间 → 早晚子时 → 粗略起运法与交运时辰 → 交节与年份（出自盲派资料，逐条带出处）<br><strong>三、时辰不准怎么定</strong>：看性格与兄弟、同日不同时对照反推（出自盲派资料）<br><strong>四、剖腹产、选时辰</strong><br><strong>五、问诊清单</strong><br><strong>六、读完这一篇，你能做什么</strong></p>
+<p>⚠️ <strong>读法</strong>：第一部分是常识；第二到四部分只用盲派资料，逐条带出处；<strong>盲派资料未专讲的地方如实写明，不替原书硬补</strong>。</p></blockquote>
+<hr>
+<h2 id="先看这一页-抓住这一篇的-6-条">先看这一页：抓住这一篇的 6 条</h2>
+<ol><li><strong>时辰错，整盘错</strong>：先问出生时间怎么来的，再核对农历公历、夏令时、子时与交节。</li><li><strong>盲派排盘时间口径</strong>：济南面授笔记记<q class="yw">以北京时间定时辰，不看地方时；外国人以当地时间排</q>；真太阳时换算盲派资料未专讲，遇边界可双盘核对。</li><li><strong>早晚子时</strong>：24点分天数；早子时为当日0到1点，夜子时为当日23到24点，日柱仍算当日，时干从早子时数一圈后纳（如乙日夜子时为戊子）。</li><li><strong>粗略起运法</strong>：生日与节令之差除以三，余二进一、余一舍去，最小1岁、最大10岁，用虚岁计；未排大运前不排小运，以流年断。</li><li><strong>交运时间</strong>：按年柱纳音定，五年一交运；交运当日避开外出，三日内忌参加红白喜事。</li><li><strong>时辰不准怎么定</strong>：结合性格（如食神宽厚、伤官精明心气大）、兄弟个数、职业层次与关键流年吉凶，挑两盘差别最大处反推。</li></ol>
+<hr>
+<h2 id="一-常识-出生时间是怎么来的">一、常识：出生时间是怎么来的</h2>
+<h3 id="1-1-时间的来源">1.1 时间的来源</h3>
+<div class="tw"><table><thead><tr><th>来源</th><th>可靠程度</th></tr></thead><tbody><tr><td class="nw"><strong>出生医学证明</strong></td><td>一般精确到分钟，较可靠</td></tr><tr><td class="nw"><strong>医院病历</strong></td><td class="nw">可靠</td></tr><tr><td class="nw"><strong>父母记忆</strong></td><td>常只记得<q class="yw">早上</q><q class="yw">半夜</q><q class="yw">天快亮</q></td></tr><tr><td class="nw"><strong>老人口述</strong></td><td>多是农历、按<q class="yw">鸡叫</q><q class="yw">吃早饭</q>这类说法</td></tr><tr><td class="nw"><strong>身份证</strong></td><td>只有日期，没有时辰，且常有登记错的</td></tr></tbody></table></div>
+<h3 id="1-2-常见的错法">1.2 常见的错法</h3>
+<div class="tw"><table><thead><tr><th>错在哪</th><th>样子</th></tr></thead><tbody><tr><td class="nw"><strong>农历公历混</strong></td><td>报了农历当公历排</td></tr><tr><td><strong>北京时间与地方太阳时差异</strong></td><td>西部出生的人若按地方太阳时常差一个时辰</td></tr><tr><td class="nw"><strong>夏令时</strong></td><td>中国 1986–1991 年夏季实行过夏令时（钟表拨快 1 小时）——<strong>这几年夏天出生的要减 1 小时</strong></td></tr><tr><td><strong><q class="yw">晚上</q><q class="yw">凌晨</q>说不清</strong></td><td><q class="yw">18 号晚上</q>可能指 18 号凌晨</td></tr><tr><td class="nw"><strong>记错日子</strong></td><td>身份证生日、上户口的生日与实际不一</td></tr><tr><td class="nw"><strong>出生地记错</strong></td><td>出生在外地医院</td></tr></tbody></table></div>
+<p>⚠️ <strong>夏令时这一条是常识，盲派资料未专讲</strong>。</p>
+<h3 id="1-3-古人怎么说时辰">1.3 古人怎么说时辰</h3>
+<blockquote><p><q class="yw"><strong>半夜子时 → 鸡鸣丑时 → 天蒙蒙亮寅时 → 日出卯时 → 早餐辰时 → 日高巳时 → 正晌午时 → 日斜未时 → 后晌申时 → 日落酉时 → 掌灯戌时 → 入睡亥时</strong></q></p></blockquote>
+<p>⭐ 老人说<q class="yw">鸡叫的时候生的</q>，就按这个对。这口诀本身就是<strong>当地太阳</strong>说了算——跟北京时间无关。</p>
+<hr>
+<h2 id="二-排盘的规矩-出自盲派资料">二、排盘的规矩（出自盲派资料）</h2>
+<h3 id="2-1-北京时间与当地时间">2.1 北京时间与当地时间</h3>
+<blockquote><p><q class="yw"><strong>以北京时间定时辰，不看地方时；外国人八字以当地时间排八字。</strong></q><span class="src">高级·济南面授笔记</span></p></blockquote>
+<p>⚠️ <strong>盲派资料未专讲<q class="yw">真太阳时按经度每度 4 分钟换算</q></strong>。上述为盲派原稿口径；实战中若西部出生者正好落在时辰交界附近，建议两个相邻时辰都排出来，用已发生事实反推核对。</p>
+<h3 id="2-2-早子时与夜子时">2.2 ⭐ 早子时与夜子时</h3>
+<blockquote><p><q class="yw"><strong>子时要分清早子时还是夜子时，两者天干纳的不同。</strong>子时以<strong>晚 12 点（24 点）交界，12 点分天数</strong>；<strong>早子时</strong>是当日凌晨 0 点—1 点，<strong>夜子时</strong>是当日深夜 11 点—12 点，夜子时的纳干与早子时不一样，<strong>从早子时数一圈后纳</strong>。</q><span class="src">初级·八字基础问题</span><span class="src">教材·初级·基础问题</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>时段</th><th>日柱</th><th>时干排法</th></tr></thead><tbody><tr><td><strong>00:00–01:00（早子时）</strong></td><td class="nw">当日</td><td>按当日日干五鼠遁正常起</td></tr><tr><td><strong>23:00–24:00（夜子时）</strong></td><td class="nw"><strong>仍算当日</strong></td><td>从当日早子时把十二时辰数满一圈后再纳（即顺推两位天干）</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>日干</th><th>早子时（0–1 点）</th><th>夜子时（23–24 点）</th></tr></thead><tbody><tr><td class="nw">甲・己</td><td class="nw">甲子</td><td class="nw">丙子</td></tr><tr><td class="nw">乙・庚</td><td class="nw">丙子</td><td class="nw">戊子</td></tr><tr><td class="nw">丙・辛</td><td class="nw">戊子</td><td class="nw">庚子</td></tr><tr><td class="nw">丁・壬</td><td class="nw">庚子</td><td class="nw">壬子</td></tr><tr><td class="nw">戊・癸</td><td class="nw">壬子</td><td class="nw">甲子</td></tr></tbody></table></div>
+<p><span class="src">教材·初级·基础问题</span></p>
+<p><strong>例</strong>：乾造 <code>乙巳 辛巳 乙酉 戊子</code>，乙日夜子时排作<strong>戊子</strong>（而非丙子），坐下酉杀、巳火拱酉、时支子为工作单位，断为省政府调研员、乙酉年升处长<span class="src">初级·八字基础问题</span>。</p>
+<p>⭐ <strong>实战提醒</strong>：23 点到 1 点之间报时极易记混，实战中应把早子时、夜子时（乃至前一日亥时）并列排盘，拿事实反推。</p>
+<h3 id="2-3-粗略起运法与交运时辰">2.3 ⭐ 粗略起运法与交运时辰</h3>
+<blockquote><p><q class="yw">起运有多种说法，港台是精确起运法，<strong>盲派用粗略起运法</strong>。</q><span class="src">初级·八字基础问题</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>规则</th><th>原话与要点</th><th>出处</th></tr></thead><tbody><tr><td class="nw"><strong>起运岁数</strong></td><td>生日与节令之差除以三，<strong>余二进一，余一舍去</strong>；最小 1 岁、最大 10 岁，4 天以内都是 1 岁运，<strong>用虚岁计</strong></td><td>初级·八字基础问题</td></tr><tr><td class="nw"><strong>起运之前</strong></td><td><strong>未排大运前，不排小运，以流年断</strong></td><td>高级·济南面授笔记</td></tr><tr><td class="nw"><strong>交运频率</strong></td><td><strong>五年一交运，十年交两次运</strong>（天干五年、地支五年）</td><td>高级·济南面授笔记</td></tr><tr><td class="nw"><strong>交运时间</strong></td><td>依<strong>年柱纳音五行</strong>定（含节气当日）：<strong>火命</strong>清明前三天午时、<strong>土命</strong>芒种后九天辰时、<strong>金命</strong>处暑当日申时、<strong>木命</strong>大寒当日寅时、<strong>水命</strong>冬至前三天亥时（注：济南面授笔记另将水木互换记为<q class="yw">水命大寒当日寅时、木命冬至前三天亥时</q>，两处并存照录）</td><td>初级·八字基础问题；高级·济南面授笔记</td></tr><tr><td class="nw"><strong>交运避忌</strong></td><td>交运当日避免外出（怕与属相不和之人相冲），三日之内忌参加红白喜事；化解用交运时辰最好</td><td>初级·八字基础问题；高级·济南面授笔记</td></tr></tbody></table></div>
+<h3 id="2-4-交节卡点与腊月正月">2.4 交节卡点与腊月正月</h3>
+<ul><li>命理的年一律按<strong>立春</strong>、月按<strong>节气</strong>；客人报的结婚、出事、升职若落在腊月或正月，必查当年立春时刻（详见<q class="yw">流年</q>篇 1.2）。</li><li>⚠️ <strong>交节卡点按南北纬度修正</strong>：盲派资料未专讲；遇到交节当日出生者，可排前后两月八字，拿已发生大事反推。</li></ul>
+<hr>
+<h2 id="三-时辰不准怎么定-出自盲派资料">三、时辰不准怎么定（出自盲派资料）</h2>
+<h3 id="3-1-看性格与兄弟个数">3.1 看性格与兄弟个数</h3>
+<blockquote><p>问：如何判断时辰是否正确？<br><strong>答</strong>：<q class="yw">以我所知，可根据时辰来确定兄弟个数来判断时辰是否正确（详法未展开）。<strong>我一般看性格</strong>：食神心性宽厚，卯时与巳时有伤官，心性必精明而心气必大。</q><span class="src">专题·辅导站答疑汇编</span></p></blockquote>
+<h3 id="3-2-同日不同时的对照-用大事与层次反推">3.2 同日不同时的对照：用大事与层次反推</h3>
+<p>盲派案例中，同日不同时往往格局与人生事实差距极大，正是校正时辰的最佳抓手：</p>
+<div class="tw"><table><thead><tr><th>对照案例</th><th>差别在哪</th><th>出处</th></tr></thead><tbody><tr><td>乾造 <code>辛丑 丁酉 癸酉 戊午</code> vs <code>辛丑 丁酉 癸酉 己未</code></td><td>只差一个时辰：午时<strong>开出租车</strong>，未时<strong>公安分局局长</strong>（差别在火制不制得住）</td><td>教材·初级·补充答疑与零散断法</td></tr><tr><td>乾造 <code>丙午 辛卯 丁卯 丙午</code> vs <code>丙午 辛卯 丁卯 壬子</code></td><td>前造贼捕结构，甲午运反不吉、庚辰辛巳年发财；后造非贼捕，甲午运发财——<strong>吉凶应期恰好相反</strong></td><td>初级·命局的应期</td></tr><tr><td>部队正师级军官造</td><td>通过校正时辰确定为<strong>夜子时</strong></td><td>高级·职业象法新解·部队军官</td></tr></tbody></table></div>
+<p>⭐ <strong>实操原则</strong>：列出疑似时辰 → 对比各盘在<strong>性格、职业层次、婚姻、关键流年吉凶</strong>上的最大差异 → 挑差别最大的一两处向命主核对，符合历史事实者为真时辰。</p>
+<hr>
+<h2 id="四-剖腹产-选时辰">四、剖腹产、选时辰</h2>
+<p>⚠️ <strong>盲派资料未专讲</strong><q class="yw">剖腹产选时辰</q>的专门细则，也未专讲<q class="yw">剖腹产时辰算不算数</q>。</p>
+<p>从盲派断命原则推演，若现实中遇到择时问题，应以<strong>原局做功清纯、日主坐根连体不坏、寿元与六亲安稳</strong>为底线，切忌只顾追求富贵格而忽略健康、寿元与六亲。</p>
+<hr>
+<h2 id="五-问诊清单">五、问诊清单</h2>
+<pre><code>① 公历还是农历？精确到几点几分？来源（出生医学证明、医院病历、父母记忆）？
+② 1986–1991 年夏天出生的 → 问有没有按夏令时记（常识，需减 1 小时）
+③ 落在 23 点到 1 点 → 问清是「前一天深夜」还是「次日凌晨」，分清早子时与夜子时
+④ 落在时辰交界或西部出生 → 必要时排相邻两个时辰，拿事实反推
+⑤ 生日靠近交节 → 查精确交节时刻，必要时列前后两月双八字
+⑥ 报的往事落在腊月或正月 → 查当年立春时刻
+⑦ 时辰记不清 → 列候选时辰，从性格、兄弟、职业层次、关键流年挑差别最大处核对</code></pre>
+<hr>
+<h2 id="六-读完这一篇-你能做什么">六、读完这一篇，你能做什么</h2>
+<ol><li>知道盲派排盘口径：<strong>国内按北京时间、外国人按当地时间</strong>；遇边界则双盘核对。</li><li>会排<strong>早子时与夜子时</strong>：24 点分日，夜子时日柱不变、时干从早子时数一圈后纳。</li><li>会用盲派<strong>粗略起运法</strong>（差除以三，余二进一、余一舍去，虚岁计）与<strong>按年柱纳音定交运时辰</strong>，知道未排大运前以流年断。</li><li>时辰不准时，会用<strong>性格、兄弟、职业层次、关键流年吉凶</strong>挑两盘差别最大处反推。</li></ol>
+<p><strong>盲派资料未专讲</strong>：真太阳时经度换算细则；夏令时；交节南北纬度修正；剖腹产选时辰细则。</p><p style="margin:40px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)">延伸：<a href="https://nevergiveup0618.github.io/mangpai-course/" style="color:var(--acc)">盲派八字（课程·题库）</a>　<a href="https://nevergiveup0618.github.io/liuren-course/" style="color:var(--acc)">六壬神课（课程·案例）</a></p><p style="margin:22px 0 0"><a href="lian.html?ch=sc" style="display:inline-block;padding:10px 22px;border-radius:22px;background:var(--acc);color:#fff;text-decoration:none;font-size:15px">练这一篇 ›</a></p></main><script>(function(){var b=document.getElementById("themeBtn");if(!b)return;var r=document.documentElement;function e(){var t=r.getAttribute("data-theme");if(t)return t;return(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}function p(){b.textContent=e()==="dark"?"☀ 白":"☾ 黑"}b.addEventListener("click",function(){var n=e()==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("xy_theme",n)}catch(x){}p()});p()})();</script><div style="max-width:720px;margin:0 auto;padding:0 16px 40px"><button id="rdBtn" type="button" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--acc);font-size:15px"></button></div><script>(function(){var k="时辰",b=document.getElementById("rdBtn");function g(){try{return JSON.parse(localStorage.getItem("ds-read")||"{}")}catch(e){return{}}}function p(){var on=!!g()[k];b.textContent=on?"✓ 已读（点一下取消）":"☐ 标记为已读";b.style.background=on?"var(--acc)":"transparent";b.style.color=on?"#fff":"var(--acc)"}b.onclick=function(){var r=g();if(r[k])delete r[k];else r[k]=Date.now();try{localStorage.setItem("ds-read",JSON.stringify(r))}catch(e){}p()};p()})();</script></body></html>

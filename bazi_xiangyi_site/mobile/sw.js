@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bazi-xiangyi-mobile-20261228-duanshi-fit';
+const CACHE_NAME = 'bazi-xiangyi-mobile-20261229-mangpai-all';
 const ASSETS = [
   "./",
   "./index.html",

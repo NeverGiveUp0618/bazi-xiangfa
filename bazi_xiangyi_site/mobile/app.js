@@ -1606,42 +1606,38 @@ function chartPathSteps(bazi, season, combos, rels, shensha, nayin, luckInfo) {
   const supplement = [ssTxt && `神煞：${ssTxt}`, nyTxt && `纳音：${nyTxt}`].filter(Boolean).join("；") || "神煞、纳音可作为补像，不单独定吉凶";
   return [
     {
-      title: "1. 日干天元先入命",
-      body: `先锁定日干${dayGan}，日柱${day}，所有十神、生克、喜忌都围绕这个“我”展开。`
+      title: "1. 日柱入手：先合、再生、再看势",
+      body: `先看日干${dayGan}有没有合（合官或合财=所求）：${ganHeTargets.length ? `见${ganHeTargets.join("、")}` : "未见明显天干五合"}；无合再看贴身食伤与十神牵引：${dayProduces.length ? dayProduces.join("、") : "暂不明显"}；若日干无合无生又不在势中，则弃日干，专看日支${dayZhi}与禄比做功。`
     },
     {
-      title: "2. 干支虚实定状态",
-      body: `${dayGan}坐${dayZhi}${dayRoot ? "，日支藏干见日干，先按有根承载看" : "，日支不藏日干，先留意是否虚透或借根"}；同五行地支${sameWxZhi.length ? `见${sameWxZhi.join("、")}` : "暂未明显出现"}。${season ? `月令${monthZhi}为${season.season}，${season.wang}。` : ""}`
+      title: "2. 定宾主与体用",
+      body: `日时（${day}、${bazi[3] || "?"}${bazi[7] || "?"}）为主位，年月为宾位。印比禄食属“体”，财官杀伤属“用”。主位之体必须有用；理想模式是以主位之体制宾位之用，体不可被无情穿刑冲坏。`
     },
     {
-      title: "3. 十干喜忌判吉凶",
-      body: "在状态基础上再判喜忌：先看月令气候、通根虚实、全局生克泄耗。网站提示气候和关系，但喜忌要按本体系十干喜忌法则综合，不用冷冰冰分数。"
+      title: "3. 辨虚实与成势",
+      body: `${dayGan}坐${dayZhi}${dayRoot ? "，日支藏干见日干，按有根坐实看" : "，日支不藏日干，须留意透干虚实"}；同五行地支${sameWxZhi.length ? `见${sameWxZhi.join("、")}` : "暂未明显出现"}。盲派口诀：实合固定为制，虚合走脱坏功；分木火阳党与金水阴党看势差。${season ? `月令${monthZhi}（${season.season}）为全局最大环境。` : ""}`
     },
     {
-      title: "4. 干支意向定方向",
-      body: `${ganHeTargets.length ? `日干相关合象：${ganHeTargets.join("、")}。` : "日干未见明显天干五合。"}${dayProduces.length ? `十神牵引：${dayProduces.join("、")}。` : "外透十神牵引暂不明显。"}用它判断求财、求贵、求技术、求精神等人生意向。`
+      title: "4. 作用方式与做功效率",
+      body: `作用关系：${relTxt}。盲派做功效率以库冲库刑、巳申合最高，纯克制最低；分清制用、化用、生用、合用、墓用，以及正局（制得干净）与反局（反被制）。`
     },
     {
-      title: "5. 十神格局看事情",
-      body: `组合提示：${comboTxt}。点进组合卡看成立条件、不成立条件和不能这样断，先定事情领域，再落到人事。`
+      title: "5. 组合取象与七原则定事",
+      body: `组合提示：${comboTxt}。先功后象，用盲派取象七原则（共象、合象、化象、墓象、制象、带象、借象）抓住功神，落到职业、层次、性格与六亲。`
     },
     {
-      title: "6. 作用方式定性质",
-      body: `作用关系：${relTxt}。合、冲、刑、穿、绝、破、伏吟、反吟决定事件性质；同一十神遇不同作用，结果完全不同。`
+      title: "6. 宫位落点定人事",
+      body: "按盲派四柱宫位落地：年柱主祖上、远方、腿足；月柱主父母、单位、躯干；日支主配偶、住宅、五脏；时柱为门户，主子女、车、头面与对外交际。"
     },
     {
-      title: "7. 宫位大运限阶段",
-      body: "把上面的象落回年、月、日、时：年看根基早年，月看父母平台，日看自身贴身，时看结果晚年；再配大限和大运，定位人生阶段。"
-    },
-    {
-      title: "8. 大运流年定应期",
+      title: "7. 大运流年定应期（原局优先）",
       body: (() => {
         const units = luckInfo?.units || [];
         const items = luckInfo?.items || [];
-        if (!units.length) return `原局未清不推应期。原局主线清楚后，在下方「岁运应象」叠上大运/流年干支，看哪条组合被引动。${supplement}。`;
+        if (!units.length) return `原局为车、大运为路，先论原局应期再论大运应期。原局功神清楚后，在下方「岁运应象」叠上大运/流年干支，看哪条做功被引动或破功。${supplement}。`;
         const desc = units.map(u => `${u.name}${u.gan}${u.zhi}`).join("、");
-        if (!items.length) return `当前叠加${desc}：与原局没有扫到明显冲合刑穿破绝，先按平运看，主题回到岁运干的十神。${supplement}。`;
-        return `当前叠加${desc}：引动 ${items.slice(0, 3).map(x => x.name).join("、")}${items.length > 3 ? ` 等 ${items.length} 条` : ""}。原局主线清楚后，这些就是应期入口，详见「岁运应象」。${supplement}。`;
+        if (!items.length) return `当前叠加${desc}：与原局暂未扫到明显合冲刑穿破绝，先看运干支是否到位补势或引动十神。${supplement}。`;
+        return `当前叠加${desc}：引动 ${items.slice(0, 3).map(x => x.name).join("、")}${items.length > 3 ? ` 等 ${items.length} 条` : ""}。结合原局正反局看是成事应期还是破功应期，详见「岁运应象」。${supplement}。`;
       })()
     }
   ];
@@ -1926,6 +1922,7 @@ if (typeof document !== "undefined") {
 
   const QUICK_TERMS = ["领导", "文书", "财富", "口舌", "婚姻", "疾病", "盗失", "道路", "房产", "隐秘", "合作"];
   const CHANGELOG = [
+    ["26.12.29", "🧭 八字全站切换盲派体系——象义库、排盘断命步骤（日柱入手→体用宾主→虚实成势→做功效率→取象七原则→原局应期）及全部 35 篇断事图与题库八字内容全面替换为盲派八字教材与真实命例"],
     ["26.8.14", "🕸️ 象义树大修——默认只铺「我在学」的术（201→155，图例从20个体系收到13个）；取象路径改走带权最短路，绕开「都属木」这类空话（经五行的路径从64%降到16%），全是同类的链会明说「这还不是取象链」；68个写了却连不上的关联词接回51个，跨术对位（六壬贵人↔奇门值符）终于有了真理由；布局存起来不再每次重算"],
     ["26.8.9", "🎯 定「我在学」——查/学/库三处默认范围统一，今日一组只从主修的术里出题（原来在20个体系里轮，一年有126天推的是用不上的术）；学习页新增分阶路线；详情页135种栏位收成四组"],
     ["26.7.24", "🧭 第三阶段四术共库上线——接入六壬神课24、奇门33、六爻13个核心节点，与八字共用根性、五维、双证和学习训练"],
@@ -2685,7 +2682,7 @@ if (typeof document !== "undefined") {
       </section>`;
     const pathSection = `
       <section class="ana-section">
-        <div class="ana-head"><h3>八步入命法</h3><span class="ana-count">按八字笔记顺序断，不跳步</span></div>
+        <div class="ana-head"><h3>盲派断命步骤</h3><span class="ana-count">先功后象 · 日柱入手 · 原局优先</span></div>
         <div class="chart-path-list">
           ${pathSteps.map(step => `
             <div class="chart-path-step">
@@ -3092,7 +3089,7 @@ if (typeof document !== "undefined") {
     if (G_XIANG.has(key)) return "xiang";
     if (G_PANDUAN.has(key)) return "panduan";
     // 本门语境：奇门/六爻等专属，以及八卦八象、阴阳象
-    if (/^奇门|^六爻|^[乾兑震巽离坎坤艮]象$|^[阴阳]象$|^八字落点$|^本体系口径$|^八步入命法$/.test(key)) return "context";
+    if (/^奇门|^六爻|^[乾兑震巽离坎坤艮]象$|^[阴阳]象$|^八字落点$|^本体系口径$|^盲派口径$|^盲派断命步骤$|^盲派合象口径$|^盲派财富载体$|^八步入命法$/.test(key)) return "context";
     // 细目对照：纳音的甲子乙丑…、四柱、十神五组、干支藏干、生克配对
     if (/^[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]/.test(key)) return "detail";
     if (/柱$/.test(key)) return "detail";

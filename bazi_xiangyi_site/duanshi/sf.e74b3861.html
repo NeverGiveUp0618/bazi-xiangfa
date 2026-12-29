@@ -1,0 +1,94 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>断事图 · 示范：拿一个盲派真盘，把断事图从头走一遍 · 象义随身</title><script>(function(){try{var t=localStorage.getItem("xy_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><style>
+/* 阅读材料配色（2026-10-22 用户：原来的朱砂配色「作为阅读材料看着太累」）
+   原则：底色柔和不刺眼、正文深灰不纯黑、粗体不变色、朱砂只留给小标记。 */
+:root{--bg:#faf8f3;--card:#ffffff;--ink:#33302b;--ink2:#5c574f;--muted:#948c80;--line:#ebe5da;
+--acc:#a8573f;--soft:#f3efe7;--th:#f5f1ea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1b19;--card:#242320;--ink:#dcd6cc;--ink2:#b5aea3;--muted:#8d867b;--line:#36332e;
+--acc:#c98a6f;--soft:#2a2825;--th:#2a2825}}
+:root[data-theme="dark"]{--bg:#1c1b19;--card:#242320;--ink:#dcd6cc;--ink2:#b5aea3;--muted:#8d867b;--line:#36332e;
+--acc:#c98a6f;--soft:#2a2825;--th:#2a2825}
+.theme-btn{width:60px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font-size:12px;padding:3px 0;cursor:pointer;font-family:inherit}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;max-width:100%;overflow-x:clip}
+body{margin:0;max-width:100%;overflow-x:clip;background:var(--bg);color:var(--ink);font:17px/1.95 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.01em}
+main{width:100%;max-width:720px;margin:0 auto;padding:0 18px 80px}
+@media (min-width:1000px){main:not(.ix){max-width:980px}}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center}
+.top a{color:var(--muted);text-decoration:none;font-size:14px}.top b{flex:1;text-align:center;font-size:15px;font-weight:500;color:var(--ink2)}
+.hero{margin:28px 0 10px;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.hero small{letter-spacing:.24em;color:var(--acc);font-size:12px}
+.hero h1{margin:6px 0 4px;font-family:"Noto Serif SC",Songti SC,serif;font-size:28px;font-weight:600;letter-spacing:.06em;color:var(--ink)}
+.hero p{margin:0;color:var(--ink2);font-size:15px}
+.toc{display:flex;flex-wrap:wrap;gap:4px 14px;margin:14px 0 6px}
+.toc a{font-size:14px;color:var(--ink2);text-decoration:none;border-bottom:1px dotted var(--muted)}
+h2{font-family:"Noto Serif SC",Songti SC,serif;font-size:22px;font-weight:600;margin:48px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);color:var(--ink);overflow-wrap:anywhere}
+h3{font-size:18px;font-weight:600;margin:30px 0 8px;color:var(--ink);overflow-wrap:anywhere}
+h3::before{content:"";display:inline-block;width:4px;height:15px;border-radius:2px;background:var(--acc);margin-right:8px;vertical-align:-1px;opacity:.7}
+p,li{font-size:17px;color:var(--ink);overflow-wrap:anywhere;word-break:break-word}
+strong{color:inherit;font-weight:600}
+blockquote{margin:14px 0;padding:12px 16px;background:var(--soft);border-radius:8px;color:var(--ink2);border:0;overflow-wrap:anywhere}
+blockquote p,blockquote li{margin:4px 0;font-size:16px;color:var(--ink2)}
+pre{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0;padding:12px 14px;background:var(--soft);border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:14.5px;line-height:1.75;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre code{font-family:inherit;font-size:inherit;white-space:inherit;background:none;padding:0}
+.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7}
+th{background:var(--th);color:var(--ink2);text-align:left;font-weight:600;white-space:normal}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);min-width:4.5em;overflow-wrap:anywhere;word-break:break-word}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{min-width:4em;white-space:normal}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+ul{padding-left:1.2em}
+</style></head><body><div class="top"><a href="../mobile/">‹ 象义随身</a><b>断事图</b><button type="button" class="theme-btn" id="themeBtn">☾ 黑</button></div><main><div class="hero"><small>断事图</small><h1>示范</h1><p>拿一个盲派真盘，把断事图从头走一遍</p></div><div class="toc"><a href="#先看这一页-抓住这一篇的-5-条">先看这一页</a><a href="#盘">盘</a><a href="#第一步-来意-见-来意-篇">第一步</a><a href="#第二步-问诊单-见-问诊单-篇">第二步</a><a href="#第三步-盲派入手总纲-先功后象-日柱入手">第三步</a><a href="#第四步-分事去各篇">第四步</a><a href="#第五步-拿年龄尺与层次尺核对-见-人生年龄-层次-篇">第五步</a><a href="#第六步-一盘断完-盲派实战-8-步速览">第六步</a><a href="#读完这一篇-你能做什么">读完这一篇，你能做什么</a></div>
+<blockquote><p><strong>这一篇做什么</strong>：前面各篇都是一件事一篇。真坐下来断一个盘，要把它们串起来：<strong>来意 → 问诊单 → 盲派总纲（先功后象、日柱入手）→ 分事去各篇 → 年龄尺与层次尺核对</strong>。这一篇拿盲派教材里既有完整断法又有真实反馈的一造——<strong>软件工程师乾造</strong><span class="src">高级·职业象法七·技术人员</span>，按盲派断命步骤从头走一遍。</p>
+<p>⚠️ <strong>读法</strong>：</p>
+<ul><li>盘、大运、做功分析、取象理由与流年反馈，<strong>全部出自盲派教材原文</strong><span class="src">高级·职业象法七·技术人员</span>；盲派看盘总纲与实战步骤出自<span class="src">笔记·盲派断命思路与步骤</span><span class="src">中级·实战演示</span><span class="src">初级·入手方法与命局层次</span>。</li><li><q class="yw">核对</q>一栏是拿常识的年龄尺、层次尺对照真实反馈，用来检验每一条断语是否落回现实生活。</li></ul></blockquote>
+<hr>
+<h2 id="先看这一页-抓住这一篇的-5-条">先看这一页：抓住这一篇的 5 条</h2>
+<ol><li><strong>盲派断盘顺序</strong>：来意→问诊单→盲派总纲（先功后象、日柱入手）→分事去各篇→年龄尺与层次尺核对。</li><li><strong>盲派总思路</strong>：先看做功，再看象；做功先从日柱入手（合→生→势→日支），不看旺衰、只讲功神和废神。</li><li><strong>实战 8 步</strong>：看格局→定核心功神→辨虚实→看阴阳形气→定象→看大运→断流年→验六亲婚姻。</li><li><strong>示范真盘（戊午 乙丑 己亥 辛未）</strong>：辛食神制杀、丑未冲为功；乙杀透月令制不净且比劫旺，不当官而是软件工程师。</li><li><strong>运年应期</strong>：原局是车、大运是路；辰运破丑未冲打工平平，己巳运自坐马星、己丑年丑未冲开门户出国。</li></ol>
+<hr>
+<h2 id="盘">盘</h2>
+<div class="ichart"><span class="lb">乾造</span><div class="cols"><div class="c"><div class="p">年</div><span class="a w-tu">戊</span><span class="b w-huo">午</span></div><div class="c"><div class="p">月</div><span class="a w-mu">乙</span><span class="b w-tu">丑</span></div><div class="c day"><div class="p">日</div><span class="a w-tu">己</span><span class="b w-shui">亥</span></div><div class="c"><div class="p">时</div><span class="a w-jin">辛</span><span class="b w-tu">未</span></div></div></div>
+<p><strong>大运</strong>（1978 起运）：丙寅｜丁卯｜戊辰｜己巳｜庚午｜辛未｜壬申｜癸酉</p>
+<p><strong>十神与宫位</strong>：<strong>己土日主</strong>；戊＝劫财｜乙＝七杀｜辛＝食神｜午＝偏印（禄）｜丑＝比肩（食伤库、父母宫）｜亥＝正财（夫妻宫）｜未＝比肩（杀库、门户）。</p>
+<p><strong>命主真实背景</strong>：1978 年生，大学毕业，高科技企业软件工程师，收入稳定；欲出国，断 2009 年可出国；断父母婚姻不好有离婚之象，结果父母 1989 年已离婚。</p>
+<hr>
+<h2 id="第一步-来意-见-来意-篇">第一步：来意（见<q class="yw">来意</q>篇）</h2>
+<p>命主是<strong>本人来测</strong>，核心来意是问<strong>事业发展与能否出国</strong>（同时顺带验过往学历、工作、婚姻、父母）。</p>
+<p>按<q class="yw">来意</q>篇的顺序，先定清问的是什么事、原局优先，再按盲派总纲看原局有没有做功、功在哪里、象落哪里。</p>
+<hr>
+<h2 id="第二步-问诊单-见-问诊单-篇">第二步：问诊单（见<q class="yw">问诊单</q>篇）</h2>
+<p>开盘之前，按问诊单确认四项基本信息：</p>
+<div class="tw"><table><thead><tr><th>先问</th><th>这一盘为什么要确认</th></tr></thead><tbody><tr><td>出生时间准不准</td><td>时柱辛未是全盘制杀做功与门户所在，时辰错了功就散了</td></tr><tr><td class="nw">本人还是替人</td><td>本人来测，以日主为核心看自身事业与六亲</td></tr><tr><td>多大年纪、现在走哪步运</td><td>1978 年生，当前正交己巳大运，决定应期落点</td></tr><tr><td class="nw">现在大概情况</td><td>高科技企业、欲出国——用来核对原局做功与行业取象</td></tr></tbody></table></div>
+<hr>
+<h2 id="第三步-盲派入手总纲-先功后象-日柱入手">第三步：盲派入手总纲（先功后象、日柱入手）</h2>
+<blockquote><p>盲派总思路一句话：<strong>先看做功，再看象；做功先从日柱入手，不看旺衰、不论格局，只讲功神和废神</strong><span class="src">笔记·盲派断命思路与步骤</span><span class="src">初级·入手方法与命局层次</span>。</p></blockquote>
+<p>按盲派实战步骤先把原局骨架立起来<span class="src">中级·实战演示</span><span class="src">笔记·盲派断命思路与步骤</span>：</p>
+<div class="tw"><table><thead><tr><th>盲派步骤</th><th>这一盘怎么看</th><th>结论</th></tr></thead><tbody><tr><td><strong>1. 日柱入手</strong>（先干后支：合→生→势→日支）</td><td>日干己无合，时干透辛食神（生）；地支丑未冲、亥未拱、午亥暗合</td><td>日柱参与做功，以<strong>食神制杀</strong>与<strong>丑未冲</strong>为核心</td></tr><tr><td><strong>2. 定核心功神</strong></td><td>辛出于丑为食神，通过<strong>丑未冲</strong>与<strong>辛盖头未土</strong>去制杀（未为杀库、乙为七杀）</td><td><strong>食神制杀为功</strong>；但乙杀透月令制不净</td></tr><tr><td><strong>3. 辨格局与层次</strong></td><td>没形成包局，乙杀透月令制不好，比劫（戊、丑、未）偏旺</td><td><strong>不能当官</strong>，而是<strong>搞技术的命</strong>（层次在专业技术岗）</td></tr><tr><td><strong>4. 抓象（取象七原则）</strong></td><td>辛食神主头脑、技术；<strong>未中藏乙为集成电路，拱亥为数字、电脑运算</strong></td><td>精准落到<strong>软件工程师</strong></td></tr><tr><td><strong>5. 看大运与流年</strong></td><td>原局是车，大运是路；流年先论原局应期，再论大运应期</td><td>辰运破丑未冲＝无功打工；己巳运自坐马星、己丑年丑未冲开门户＝出国</td></tr></tbody></table></div>
+<hr>
+<h2 id="第四步-分事去各篇">第四步：分事去各篇</h2>
+<h3 id="4-1-职业与层次-见-职业-层次-篇">4.1 职业与层次（见<q class="yw">职业</q><q class="yw">层次</q>篇）</h3>
+<blockquote><p>原解：<q class="yw"><strong>食神制杀为功</strong>：辛出于丑为食神，主头脑、技术；通过丑未冲与辛盖头未土制杀。但<strong>乙杀透月令制不好，不能当官；比劫偏旺，是搞技术的命</strong>。<strong>未中藏乙为集成电路，拱亥为数字，电脑运算</strong>，故为软件工程师。</q><span class="src">高级·职业象法七·技术人员</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>用到的盲派规则</th><th>在哪一篇</th></tr></thead><tbody><tr><td>食神为技能、头脑；不成包局制局、比劫偏旺＝技术人员</td><td class="nw"><q class="yw">职业</q>篇</td></tr><tr><td>官杀制不净不能当官，转为技术饭碗</td><td class="nw"><q class="yw">官职</q><q class="yw">层次</q>篇</td></tr><tr><td>干支合象与化象：乙为线路、亥为数字运算</td><td><q class="yw">职业</q>篇<span class="src">中级·象的应用</span></td></tr></tbody></table></div>
+<h3 id="4-2-学历与工作起步-见-学业-财运-篇">4.2 学历与工作起步（见<q class="yw">学业</q><q class="yw">财运</q>篇）</h3>
+<blockquote><p>原解：<q class="yw"><strong>戊辰运</strong>：戊运读书，<strong>辰运破坏丑未冲，没有功，一直打工收入不多</strong>。<strong>辛巳（2001）参加工作</strong>，在外企做软件开发：<strong>食神到位，食神为饭碗</strong>。</q><span class="src">高级·职业象法七·技术人员</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>用到的盲派规则</th><th>在哪一篇</th></tr></thead><tbody><tr><td>大运破原局做功（辰破丑未冲）＝此运无功、打工平平</td><td><q class="yw">财运</q>篇<span class="src">中级·实战演示</span></td></tr><tr><td>食神为饭碗，流年辛食神到位＝参加工作应期</td><td><q class="yw">职业</q>篇<span class="src">初级·应期入门</span></td></tr></tbody></table></div>
+<h3 id="4-3-父母与寿元-见-父母-寿元-篇">4.3 父母与寿元（见<q class="yw">父母</q><q class="yw">寿元</q>篇）</h3>
+<blockquote><p>原解：<q class="yw"><strong>亥水为财为父，丑为父母宫</strong>；走辰运<strong>星宫同入墓</strong>，<strong>甲申（2004）年甲代表亥（父星）上天，父离世</strong>（父得胰腺囊肿去世）。<strong>午亥合，午为母，但丑午穿，父母会离婚</strong>（结果父母 1989 年已离婚）。</q><span class="src">高级·职业象法七·技术人员</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>用到的盲派规则</th><th>在哪一篇</th></tr></thead><tbody><tr><td>看六亲<strong>以宫位为主、星位为辅</strong>；财星为父、印星为母，丑为父母宫</td><td><q class="yw">父母</q>篇<span class="src">初级·宫位取象与吉凶</span></td></tr><tr><td>辰运父星（亥）与父母宫（丑）<strong>星宫同入墓</strong>，流年虚透/引动为应期</td><td><q class="yw">寿元</q>篇<span class="src">初级·婚姻与看寿入门</span></td></tr><tr><td>丑午相穿（伤杀力最大），父母星宫受穿＝父母离异</td><td><q class="yw">父母</q>篇<span class="src">初级·相穿</span></td></tr></tbody></table></div>
+<h3 id="4-4-婚姻与子女-见-感情-婚姻-子女-篇">4.4 婚姻与子女（见<q class="yw">感情</q><q class="yw">婚姻</q><q class="yw">子女</q>篇）</h3>
+<blockquote><p>原解：<q class="yw"><strong>甲申（2004）处对象并同居</strong>：甲代表亥合到自己，申穿动夫妻宫星。<strong>丙戌（2006）结婚</strong>：辰运亥在墓中，流年戌冲开墓库。<strong>丁亥（2007）生女儿</strong>。</q><span class="src">高级·职业象法七·技术人员</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>用到的盲派规则</th><th>在哪一篇</th></tr></thead><tbody><tr><td>夫妻宫亥被流年合动、穿动＝恋爱同居应期</td><td class="nw"><q class="yw">感情</q><q class="yw">婚姻</q>篇</td></tr><tr><td>夫妻宫在大运入墓，流年冲开墓库（辰戌冲）＝结婚应期</td><td><q class="yw">婚姻</q>篇<span class="src">高级·婚姻宫与结婚应期</span></td></tr><tr><td>流年引动子女/财官之象＝生育应期</td><td class="nw"><q class="yw">子女</q>篇</td></tr></tbody></table></div>
+<h3 id="4-5-出国与出行-见-出行-篇">4.5 出国与出行（见<q class="yw">出行</q>篇）</h3>
+<blockquote><p>原解：<q class="yw"><strong>己巳运</strong>：己巳为日主坐下印来冲财，旺财大运，<strong>自坐马星表示出国</strong>。<strong>己丑（2009）出国</strong>：<strong>丑未冲开门户</strong>，食神制杀做功。</q><span class="src">高级·职业象法七·技术人员</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>用到的盲派规则</th><th>在哪一篇</th></tr></thead><tbody><tr><td>盲派驿马查法：亥日见巳为驿马（亥卯未马在巳酉丑），大运自坐马星主远行出国</td><td><q class="yw">出行</q>篇<span class="src">中级·神煞类象</span></td></tr><tr><td>时柱未为门户，己丑年丑未冲开门户＝出国应期</td><td><q class="yw">出行</q>篇<span class="src">初级·宫位取象与吉凶</span></td></tr></tbody></table></div>
+<hr>
+<h2 id="第五步-拿年龄尺与层次尺核对-见-人生年龄-层次-篇">第五步：拿年龄尺与层次尺核对（见<q class="yw">人生年龄</q><q class="yw">层次</q>篇）</h2>
+<div class="tw"><table><thead><tr><th>盲派断语</th><th>落在哪一年 / 几岁</th><th>真实反馈与常识核对</th><th>核对</th></tr></thead><tbody><tr><td>父母离婚（丑午穿）</td><td>1989 年（11 岁）</td><td>命主反馈父母 1989 年已离婚，符合童年家庭变故</td><td class="nw">✔</td></tr><tr><td>戊运读书、辛巳年工作</td><td>2001 年（23 岁）</td><td>大学毕业进入外企做软件开发，符合毕业求职年龄</td><td class="nw">✔</td></tr><tr><td>父亲去世（星宫入墓）</td><td>2004 甲申年（26 岁）</td><td>父亲胰腺囊肿去世，年龄在现实可能范围内</td><td class="nw">✔</td></tr><tr><td>恋爱同居 → 结婚 → 生女</td><td>2004（26 岁）→ 2006（28 岁）→ 2007（29 岁）</td><td>26–29 岁恋爱结婚生女，完全贴合当代人生节奏</td><td class="nw">✔</td></tr><tr><td>己巳运己丑年出国</td><td>2009 年（31 岁）</td><td>31 岁高技术人才外派/出国，收入稳定，合情合理</td><td class="nw">✔</td></tr><tr><td>层次：软件工程师、非官贵</td><td class="nw">全盘定性</td><td>乙杀透月令制不净、比劫偏旺、不成包局 ⇒ 技术人才而非大官，与反馈完全一致</td><td class="nw">✔</td></tr></tbody></table></div>
+<p>⭐ <strong>每一条都对得上</strong>：从做功定层次，到取象定职业，再到运年定应期，全部落在现实生活里说得通的年龄与身份上。</p>
+<hr>
+<h2 id="第六步-一盘断完-盲派实战-8-步速览">第六步：一盘断完，盲派实战 8 步速览</h2>
+<p>这一盘实际把盲派<strong>实战 8 步</strong><span class="src">中级·实战演示</span>和断事图各篇全部串了一遍：</p>
+<div class="tw"><table><thead><tr><th>盲派实战 8 步</th><th>这一盘对应做了什么</th><th>用到的断事图篇</th></tr></thead><tbody><tr><td class="nw">1. 看格局</td><td>不成包局，比劫偏旺，非官贵格</td><td class="nw">层次、官职</td></tr><tr><td>2. 定核心功神</td><td>辛食神制杀，丑未冲为核心做功</td><td class="nw">职业、财运</td></tr><tr><td class="nw">3. 辨虚实</td><td>乙杀透月令制不净；辛食神从丑出为实</td><td class="nw">职业、层次</td></tr><tr><td>4. 看阴阳形气</td><td>亥水与未中乙木组合，偏技术运算</td><td class="nw">职业</td></tr><tr><td class="nw">5. 定象</td><td>食神＋乙线路＋亥数字＝软件工程师</td><td class="nw">职业</td></tr><tr><td class="nw">6. 看大运</td><td>辰运破丑未冲打工平平；己巳运自坐马星旺财</td><td class="nw">财运、出行</td></tr><tr><td class="nw">7. 断流年</td><td>辛巳工作、甲申父逝恋爱、丙戌冲库结婚、己丑冲门户出国</td><td>寿元、婚姻、出行</td></tr><tr><td>8. 验六亲、婚姻</td><td>丑午穿父母离、亥财父星入辰墓、戌冲辰婚成</td><td>父母、婚姻、子女</td></tr></tbody></table></div>
+<hr>
+<h2 id="读完这一篇-你能做什么">读完这一篇，你能做什么</h2>
+<ol><li>拿到一个盘，按<strong>来意 → 问诊单 → 盲派总纲（先功后象、日柱入手）→ 分事去各篇 → 年龄尺与层次尺核对</strong>的顺序走。</li><li>牢记盲派核心纪律：<strong>不看旺衰、不找用神，先抓功神，再取象，再看运年破不破原局之功</strong>。</li><li>流年应期优先看<strong>原局做功部位与核心字有没有到位、有没有被冲开或破坏</strong>（如辰运破丑未冲、丙戌冲开辰墓、己丑冲开门户）。</li><li>用现实年龄尺与层次尺做最后一道检验，确保每一条断语都落地。</li></ol><p style="margin:40px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)">延伸：<a href="https://nevergiveup0618.github.io/mangpai-course/" style="color:var(--acc)">盲派八字（课程·题库）</a>　<a href="https://nevergiveup0618.github.io/liuren-course/" style="color:var(--acc)">六壬神课（课程·案例）</a></p><p style="margin:22px 0 0"><a href="lian.html?ch=sf" style="display:inline-block;padding:10px 22px;border-radius:22px;background:var(--acc);color:#fff;text-decoration:none;font-size:15px">练这一篇 ›</a></p></main><script>(function(){var b=document.getElementById("themeBtn");if(!b)return;var r=document.documentElement;function e(){var t=r.getAttribute("data-theme");if(t)return t;return(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}function p(){b.textContent=e()==="dark"?"☀ 白":"☾ 黑"}b.addEventListener("click",function(){var n=e()==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("xy_theme",n)}catch(x){}p()});p()})();</script><div style="max-width:720px;margin:0 auto;padding:0 16px 40px"><button id="rdBtn" type="button" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--acc);font-size:15px"></button></div><script>(function(){var k="示范",b=document.getElementById("rdBtn");function g(){try{return JSON.parse(localStorage.getItem("ds-read")||"{}")}catch(e){return{}}}function p(){var on=!!g()[k];b.textContent=on?"✓ 已读（点一下取消）":"☐ 标记为已读";b.style.background=on?"var(--acc)":"transparent";b.style.color=on?"#fff":"var(--acc)"}b.onclick=function(){var r=g();if(r[k])delete r[k];else r[k]=Date.now();try{localStorage.setItem("ds-read",JSON.stringify(r))}catch(e){}p()};p()})();</script></body></html>
