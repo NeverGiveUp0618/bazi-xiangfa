@@ -1,0 +1,342 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>断事图 · 玄学与修行：有没有这方面的缘分、适不适合学、会不会出家 · 象义随身</title><script>(function(){try{var t=localStorage.getItem("xy_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><style>
+:root{
+  --bg:#f5f2eb; --card:#fffdf9; --ink:#2b2723; --ink2:#59534b; --muted:#8c8478;
+  --line:#e6dfd2; --acc:#a84e36; --acc-soft:#f7ece8; --soft:#efeae0; --th:#f3eee4;
+  --ok:#367550; --ok-soft:#e7f3ec; --bazi:#9c4a32; --liuren:#49598f;
+  --shadow:0 1px 2px rgba(45,35,20,.05), 0 6px 18px rgba(45,35,20,.045);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+    --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+    --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+    --shadow:0 2px 8px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+  --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+  --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+  --shadow:0 2px 8px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;max-width:100%;overflow-x:clip}
+body{
+  margin:0;max-width:100%;overflow-x:clip;background:var(--bg);color:var(--ink);
+  font:15.5px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+main{width:100%;max-width:760px;margin:0 auto;padding:0 16px 88px}
+
+/* 顶栏 */
+.top{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:saturate(1.5) blur(12px);-webkit-backdrop-filter:saturate(1.5) blur(12px);
+  border-bottom:1px solid var(--line);padding:10px 14px;
+  display:flex;gap:8px;align-items:center;
+}
+.top a{color:var(--ink2);text-decoration:none;font-size:13.5px;white-space:nowrap}
+.top b{flex:1;text-align:center;font-size:15px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-act{display:flex;align-items:center;gap:6px;flex:none}
+.top-pill{
+  padding:4px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc)!important;
+  font-size:12px!important;font-weight:600;text-decoration:none;
+}
+.theme-btn{
+  border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);
+  font-size:12px;padding:4px 10px;cursor:pointer;font-family:inherit;white-space:nowrap;
+}
+
+/* 文章抬头 */
+.hero{margin:18px 0 12px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.hero-meta{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.hero small{letter-spacing:.18em;color:var(--acc);font-size:11.5px;font-weight:600}
+.hero-badge{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+.hero h1{margin:4px 0 4px;font-family:"Noto Serif SC",Songti SC,serif;font-size:24px;font-weight:600;letter-spacing:.05em;color:var(--ink);line-height:1.35}
+.hero p{margin:0;color:var(--ink2);font-size:14px;line-height:1.6}
+
+/* 导读折叠条（收起冗长前言） */
+.preface-fold{margin:10px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);overflow:hidden}
+.preface-fold>summary{
+  cursor:pointer;list-style:none;padding:9px 13px;font-size:13px;color:var(--ink2);
+  display:flex;align-items:center;justify-content:space-between;font-weight:500;
+}
+.preface-fold>summary::-webkit-details-marker{display:none}
+.preface-fold>summary::after{content:"展开 ▾";font-size:11.5px;color:var(--muted)}
+.preface-fold[open]>summary::after{content:"收起 ▴"}
+.preface-body{padding:2px 13px 12px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.preface-body blockquote{margin:6px 0 0;padding:0;background:none}
+.preface-body p{margin:6px 0;font-size:13.5px;color:var(--ink2)}
+
+/* 吸顶学习模式条：极简速读 / 完整深读 / 只看八字 / 只看六壬 */
+.study-bar{
+  position:sticky;top:46px;z-index:15;
+  margin:0 -16px 14px;padding:8px 16px;
+  background:color-mix(in srgb,var(--bg) 94%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;
+}
+.study-bar::-webkit-scrollbar{display:none}
+.sbtn{
+  flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:500;cursor:pointer;
+  font-family:inherit;white-space:nowrap;transition:all .15s;
+}
+.sbtn.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.sbtn-sp{margin-left:auto}
+.sbtn-ghost{background:transparent;border-style:dashed;color:var(--muted);font-size:12px}
+
+/* 核心速记卡（置顶高亮） */
+.brief-card{
+  margin:0 0 14px;padding:15px 16px 13px;border-radius:var(--radius);
+  background:var(--card);border:1px solid color-mix(in srgb,var(--acc) 32%,var(--line));
+  border-top:3px solid var(--acc);box-shadow:var(--shadow);
+}
+.brief-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.brief-hd b{font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;color:var(--acc);letter-spacing:.04em}
+.brief-hd span{font-size:11.5px;color:var(--muted)}
+.brief-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.brief-list li{
+  display:flex;align-items:flex-start;gap:9px;font-size:14.5px;line-height:1.68;
+  padding:7px 10px;border-radius:9px;background:var(--soft);color:var(--ink);
+}
+.brief-list li i{
+  flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;
+  display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;
+  background:var(--acc);color:#fff;
+}
+
+/* 可折叠模块卡片 */
+.sec-card{
+  margin:10px 0;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--card);box-shadow:var(--shadow);overflow:hidden;
+}
+.sec-card[data-hidden="1"]{display:none}
+.sec-card>summary{
+  cursor:pointer;list-style:none;padding:13px 15px;
+  display:flex;align-items:center;gap:9px;user-select:none;
+  transition:background .15s;
+}
+.sec-card>summary::-webkit-details-marker{display:none}
+.sec-card>summary:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.sec-card[open]>summary{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 50%,var(--card))}
+.sec-tag{
+  flex:none;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;
+  background:var(--soft);color:var(--ink2);
+}
+.sec-card.k-bazi .sec-tag{background:color-mix(in srgb,var(--bazi) 14%,transparent);color:var(--bazi)}
+.sec-card.k-liuren .sec-tag{background:color-mix(in srgb,var(--liuren) 14%,transparent);color:var(--liuren)}
+.sec-card.k-case .sec-tag{background:var(--ok-soft);color:var(--ok)}
+.sec-ttl{flex:1;min-width:0;font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;font-weight:600;color:var(--ink);line-height:1.4}
+.sec-cnt{flex:none;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sec-ar{flex:none;font-size:16px;color:var(--muted);transition:transform .18s}
+.sec-card[open]>summary .sec-ar{transform:rotate(90deg);color:var(--acc)}
+.sec-body{padding:12px 15px 16px}
+.sec-body>:first-child{margin-top:0}
+.sec-body>:last-child{margin-bottom:0}
+
+/* 正文与表格（紧凑清晰、出处弱化） */
+h2{font-family:"Noto Serif SC",Songti SC,serif;font-size:18px;font-weight:600;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--ink)}
+h3{font-size:15.5px;font-weight:600;margin:20px 0 8px;color:var(--ink);line-height:1.45}
+h3::before{content:"";display:inline-block;width:3.5px;height:13px;border-radius:2px;background:var(--acc);margin-right:7px;vertical-align:-1px;opacity:.8}
+p,li{font-size:15px;line-height:1.78;color:var(--ink);overflow-wrap:anywhere;word-break:break-word;margin:8px 0}
+ul,ol{padding-left:1.3em;margin:8px 0}
+li{margin:4px 0}
+strong{color:var(--ink);font-weight:600}
+blockquote{margin:10px 0;padding:10px 13px;background:var(--soft);border-left:3px solid var(--line);border-radius:0 8px 8px 0;color:var(--ink2)}
+blockquote p,blockquote li{margin:4px 0;font-size:14px;color:var(--ink2);line-height:1.7}
+pre{
+  max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  margin:10px 0;padding:10px 12px;background:var(--soft);border:1px solid var(--line);
+  border-radius:8px;font-family:inherit;font-size:13.5px;line-height:1.7;color:var(--ink);
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre code{font-family:inherit;font-size:inherit;white-space:inherit;background:none;padding:0}
+.src-tag{display:inline-block;font-size:11.5px;color:var(--muted);background:var(--soft);padding:0 6px;border-radius:4px;margin:0 2px;vertical-align:1px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+th{background:var(--th);color:var(--ink2);text-align:left;font-weight:600;font-size:12.5px;white-space:normal}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);min-width:4em;overflow-wrap:anywhere;word-break:break-word}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{min-width:4.5em;font-weight:500}
+table.has-src th:last-child,table.has-src td:last-child{font-size:12px;color:var(--muted);min-width:5.5em;max-width:10em}
+
+/* 手机端多列长表自动转为全宽规则卡：彻底告别 4 列挤成竖条面条 */
+@media (max-width:679px){
+  .tw.rtable{border:0;background:transparent;overflow:visible;margin:8px 0}
+  .tw.rtable table,.tw.rtable tbody{display:block;width:100%}
+  .tw.rtable thead{display:none}
+  .tw.rtable tr{
+    display:block;margin:0 0 8px;padding:10px 12px;
+    background:var(--bg);border:1px solid var(--line);border-radius:11px;
+  }
+  .tw.rtable tr:last-child{margin-bottom:0}
+  .tw.rtable td{
+    display:block;padding:3px 0;border:0;min-width:0!important;max-width:none!important;
+    font-size:14px;line-height:1.68;
+  }
+  .tw.rtable td:first-child{
+    font-size:14.5px;font-weight:600;color:var(--acc);
+    padding:0 0 5px;margin-bottom:4px;border-bottom:1px dashed var(--line);
+  }
+  .tw.rtable td:not(:first-child)::before{
+    content:attr(data-lb);display:inline-block;margin-right:6px;
+    padding:0 6px;border-radius:5px;background:var(--soft);color:var(--ink2);
+    font-size:11px;font-weight:600;vertical-align:1px;
+  }
+  .tw.rtable table.has-src td:last-child{
+    margin-top:4px;padding-top:4px;font-size:11.5px;color:var(--muted);
+  }
+  .tw.rtable table.has-src td:last-child::before{
+    background:transparent;padding:0;color:var(--muted);font-weight:400;content:"出处：";
+  }
+}
+
+/* 二级子节折叠卡（###）：长模块清爽分层，点哪节展哪节 */
+.sub-card{
+  margin:8px 0;border:1px solid var(--line);border-radius:11px;
+  background:var(--card);overflow:hidden;
+}
+.sub-card>summary{
+  cursor:pointer;list-style:none;padding:10px 12px;
+  display:flex;align-items:center;gap:8px;user-select:none;
+  font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.4;
+}
+.sub-card>summary::-webkit-details-marker{display:none}
+.sub-card>summary::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--acc);opacity:.75;flex:none}
+.sub-card>summary .sub-ttl{flex:1;min-width:0}
+.sub-card>summary .sub-cnt{flex:none;font-size:11px;font-weight:400;color:var(--muted)}
+.sub-card>summary .sub-ar{flex:none;font-size:14px;color:var(--muted);transition:transform .16s}
+.sub-card[open]>summary{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 45%,var(--card))}
+.sub-card[open]>summary .sub-ar{transform:rotate(90deg);color:var(--acc)}
+.sub-body{padding:10px 12px 12px}
+.sub-body>:first-child{margin-top:0}
+.sub-body>:last-child{margin-bottom:0}
+
+/* 顶部重要提示条（如医学免责提示） */
+.warn-banner{
+  margin:0 0 12px;padding:9px 13px;border-radius:10px;
+  background:var(--acc-soft);border-left:3.5px solid var(--acc);
+  font-size:13px;line-height:1.6;color:var(--ink2);
+}
+.warn-banner p{margin:0;font-size:13px;color:var(--ink2)}
+
+/* 问诊单搜索框 */
+.wz-sch{margin:0 0 12px}
+.wz-sch input{
+  width:100%;height:42px;border:1px solid var(--line);border-radius:12px;
+  background:var(--card);color:var(--ink);padding:0 14px;font-size:14.5px;outline:0;
+  box-shadow:var(--shadow);
+}
+.wz-sch input:focus{border-color:var(--acc)}
+
+/* 底部行动卡（已读 + 马上刷题 + 上下篇） */
+.foot-card{
+  margin:22px 0 0;padding:16px;border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.foot-acts{display:flex;gap:10px;flex-wrap:wrap}
+.foot-btn{
+  flex:1;min-width:130px;padding:11px 14px;border-radius:11px;font-size:14.5px;font-weight:600;
+  text-align:center;text-decoration:none;cursor:pointer;font-family:inherit;
+  border:1px solid var(--line);background:var(--soft);color:var(--ink);transition:all .15s;
+}
+.foot-btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.foot-btn.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.pager a{font-size:13px;color:var(--ink2);text-decoration:none;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pager a:hover{color:var(--acc)}
+.ext-links{margin:16px 2px 0;font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.ext-links a{color:var(--acc);text-decoration:none}
+</style></head><body><div class="top"><a href="index.html">‹ 断事图</a><b>玄学与修行</b><div class="top-act"><a class="top-pill" href="lian.html?ch=xs">练 18 题</a><button type="button" class="theme-btn" id="themeBtn">☾ 黑</button></div></div><main><div class="hero"><div class="hero-meta"><small>断事图</small><span class="hero-badge">18 道自测题</span></div><h1>玄学与修行</h1><p>有没有这方面的缘分、适不适合学、会不会出家</p></div><div class="study-bar" role="toolbar" aria-label="阅读模式"><button type="button" class="sbtn on" data-mode="quick">⚡ 极简速读</button><button type="button" class="sbtn" data-mode="full">完整深读</button><button type="button" class="sbtn" data-mode="bazi">只看八字</button><button type="button" class="sbtn" data-mode="liuren">只看六壬</button><button type="button" class="sbtn sbtn-ghost sbtn-sp" id="togAll">全部展开</button></div><section class="brief-card"><div class="brief-hd"><b>⚡ 核心速记（先抓这 6 条）</b><span>30 秒掌握</span></div><ol class="brief-list"><li><i>1</i><span>**干支玄学象**：丁（神秘玄学、天干丁越多越好）与癸（玄学、智业、算命师）；丑酉为纯阴之物主玄学隐学；子为万物之源爱寻根问底；丁丑＝盲派。</span></li><li><i>2</i><span>**空亡与墓库**：盲派只讲五神煞（禄、刃、墓、马、空）；所用之神旺相而空亡主务虚、佛道、玄学、五术；伤官食神库可解为寺庙或学校。</span></li><li><i>3</i><span>**谋生与水平**：郝金阳造以癸为玄学、庚伤官生财为算命师；透干变实可能喜玄学但不懂；玄学之字穿主位则命学水平不行。</span></li><li><i>4</i><span>**盲派天命观**：不讲日主旺衰与用忌；命定难改但可减凶（如自首减轻、找制起坏作用之字的人）。</span></li><li><i>5</i><span>**常识提醒**：遇到昏昏沉沉、没精神、吃得多还瘦，先劝去医院查，再说别的。</span></li><li><i>6</i><span>**六壬**：蛇鬼旺而入传主惊怪；天空空亡可作虚惊；病课有明确脏腑病象，应先从病理取，不可轻断鬼祟。</span></li></ol></section><details class="sec-card k-common" id="一-常识-修行与玄学的几种样子" data-kind="common"><summary><span class="sec-tag">常识</span><span class="sec-ttl">常识：修行与玄学的几种样子</span><span class="sec-cnt">3 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><details class="sub-card" open><summary><span class="sub-ttl">1.1 宗教与修行</span><span class="sub-cnt">4 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw"><table><thead><tr><th>样子</th><th>例子</th></tr></thead><tbody><tr><td class="nw"><strong>信仰</strong></td><td>信佛、信道、信基督等，平时烧香礼拜</td></tr><tr><td class="nw"><strong>居士</strong></td><td>在家修行，吃斋念佛</td></tr><tr><td class="nw"><strong>出家</strong></td><td>剃度为僧尼、入道观</td></tr><tr><td class="nw"><strong>爱好</strong></td><td>喜欢读经、打坐、禅修，但不出家</td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">1.2 玄学</span><span class="sub-cnt">4 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw"><table><thead><tr><th>样子</th><th>例子</th></tr></thead><tbody><tr><td class="nw"><strong>职业</strong></td><td>算命、看风水、择日、起名，以此谋生</td></tr><tr><td class="nw"><strong>兼职</strong></td><td>本职之外<q class="yw">给别人看看事</q></td></tr><tr><td class="nw"><strong>学习、研究</strong></td><td>学命理、研究易经</td></tr><tr><td class="nw"><strong>民间信仰</strong></td><td>神婆、看香、<q class="yw">跟东西</q><q class="yw">冲撞</q>之类的说法</td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">1.3 为什么走上这条路（常识里的几种）</span><span class="sub-cnt">4 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><ul><li>天生有兴趣、直觉强</li><li><strong>经历挫折</strong>（离婚、大病、亲人去世）后转向</li><li>家里传承</li><li>为了谋生</li></ul>
+<p>💡 <strong>断命要点</strong>：现实里走向宗教或玄学的人，除了天生直觉强、家里传承，经历重大挫折后转向也很常见；看盘时要把<q class="yw">爱好</q><q class="yw">职业谋生</q><q class="yw">信仰修行</q>区分开。</p></div></details></div></details><details class="sec-card k-bazi" id="二-八字怎么对上" data-kind="bazi" open><summary><span class="sec-tag">八字</span><span class="sec-ttl">八字怎么对上</span><span class="sec-cnt">4 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><details class="sub-card" open><summary><span class="sub-ttl">2.1 干支里的玄学与寺庙类象</span><span class="sub-cnt">6 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><p>盲派主要从<strong>十天干、十二地支与干支组合</strong>本身的类象看玄学、宗教与寺庙：</p>
+<div class="tw rtable"><table class="has-src"><thead><tr><th>干支</th><th>象义与断法</th><th>出处</th></tr></thead><tbody><tr><td class="nw">⭐ <strong>丁</strong></td><td data-lb="干支">阴火，主<strong>神秘、文化、思想、医道、玄学、神学、香火</strong>；<q class="yw"><strong>搞玄学，天干中丁越多越好</strong>，丁是神秘之字</q></td><td data-lb="象义与断法"><span class="src">中级·干支类象</span><span class="src">中级·赵宇实战集</span></td></tr><tr><td class="nw">⭐ <strong>癸</strong></td><td data-lb="干支">雨露、泉水、<strong>玄学、智业、谋略</strong>，职业可落<strong>算命师</strong></td><td data-lb="象义与断法"><span class="src">中级·干支类象</span><span class="src">高级·职业象法一</span></td></tr><tr><td data-lb="干支">⭐ <strong>丑、酉（纯阴之物）</strong></td><td data-lb="象义与断法"><strong>丑酉为阴中之阴</strong>，主牢狱、黑社会、坟墓、<strong>玄学、隐学</strong>；丑主玄学、抽象、目盲；酉主寺院、隐学、玄学</td><td data-lb="出处"><span class="src">中级·干支类象</span><span class="src">高级·职业象法一</span></td></tr><tr><td class="nw">⭐ <strong>子</strong></td><td data-lb="干支">北方为玄武之地、紫微星之处、万物之源；<strong>有子的人喜欢寻根问底、追溯渊源</strong>，主<strong>玄学、哲学</strong></td><td data-lb="象义与断法"><span class="src">中级·赵宇实战集</span><span class="src">高级·职业象法一</span></td></tr><tr><td class="nw">⭐ <strong>丁丑</strong></td><td data-lb="干支">六十干支自身象：<strong>丁丑＝盲派</strong></td><td data-lb="象义与断法"><span class="src">中级·干支类象</span><span class="src">中级·象的应用</span></td></tr><tr><td data-lb="干支"><strong>寺庙、道观之象</strong></td><td data-lb="象义与断法"><strong>戊</strong>＝寺院、古董；<strong>寅</strong>＝神龛、堂庙、寺庙；<strong>巳</strong>＝务虚、玄学、道观、寺观；<strong>酉</strong>＝寺院；<strong>戌</strong>＝庙宇、古物</td><td data-lb="出处"><span class="src">中级·干支类象</span><span class="src">高级·职业象法一</span></td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">2.2 空亡与墓库：务虚、佛道、寺庙</span><span class="sub-cnt">4 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><p>盲派认为传统命书里的神煞（天乙贵人、华盖、孤辰寡宿等）实际应验率不高，<strong>盲派只讲五个神煞：禄神、羊刃、墓库、驿马、空亡</strong><span class="src">中级·神煞类象</span>。其中与玄学、宗教直接对应的是<strong>空亡</strong>和<strong>墓库</strong>：</p>
+<div class="tw rtable"><table class="has-src"><thead><tr><th>规则</th><th>断</th><th>出处</th></tr></thead><tbody><tr><td data-lb="规则">⭐ <strong>空亡主务虚、佛道、玄学</strong></td><td data-lb="断"><q class="yw"><strong>命中所用之神旺相而空亡</strong>，主性格气度宽大，个性超凡脱俗，能成就于<strong>务虚之事业，如佛道、玄学、五术、气功、艺术</strong>等领域</q>；空亡类象：<strong>务虚、玄学、空物、挂名、气、象、影子</strong></td><td data-lb="出处"><span class="src">中级·神煞类象</span></td></tr><tr><td class="nw"><strong>空亡查法</strong></td><td data-lb="规则">以日柱或年柱为主，观他支见者为空亡（原局无、大运来也算空亡，流年不讲空亡）</td><td data-lb="断"><span class="src">中级·神煞类象</span></td></tr><tr><td class="nw"><strong>伤官、食神库</strong></td><td data-lb="规则"><q class="yw"><strong>伤官、食神库可理解成寺庙或学校</strong></q></td><td data-lb="断"><span class="src">中级·神煞类象</span></td></tr><tr><td class="nw"><strong>空亡信佛例</strong></td><td data-lb="规则">苏永利造（<code>癸卯 丁巳 丁巳 壬午</code>）：<strong>巳火空亡</strong>，表示搞玄学、佛道、易学等；巳为母逢空，<strong>母信佛</strong></td><td data-lb="断"><span class="src">中级·神煞类象</span></td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">2.3 搞玄学、算命谋生与水平高低</span><span class="sub-cnt">6 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table class="has-src"><thead><tr><th>现实</th><th>盘上与盲派原解</th><th>出处</th></tr></thead><tbody><tr><td data-lb="现实">⭐ <strong>盲派先师（算命师）</strong></td><td data-lb="盘上与盲派原解"><strong>郝金阳先生</strong>（乾：<code>庚午 癸未 己卯 丙寅</code>）：丙配癸如眼与瞳仁，火土太燥癸水焦干，己丑年被炸双目失明；为何是算命师？<strong>癸为玄学</strong>，又庚伤官为技能，伤官生财，一生以此为生</td><td data-lb="出处"><span class="src">高级·职业象法一</span><span class="src">专题·象法</span></td></tr><tr><td data-lb="现实">⭐ <strong>搞玄学（头脑好、手拙）</strong></td><td data-lb="盘上与盲派原解">乾造 <code>丁未 壬子 丁巳 辛亥</code>：天干见两丁、地支见子，<strong>未食穿子</strong>，思想在琢磨万物之源，故搞玄学；满盘无形之气、唯辛为形虚透，手拙而头脑好</td><td data-lb="出处"><span class="src">中级·赵宇实战集</span></td></tr><tr><td class="nw"><strong>盲派学问</strong></td><td data-lb="现实">乾造 <code>丁未 辛亥 乙巳 丁丑</code>：丁为食神主学问，<strong>丑是盲派</strong></td><td data-lb="盘上与盲派原解"><span class="src">中级·象的应用</span></td></tr><tr><td data-lb="现实"><strong>靠玄学取阴财致富</strong></td><td data-lb="盘上与盲派原解"><strong>王庆造</strong>（乾：<code>癸丑 乙卯 丙午 辛卯</code>）：辛从丑中出，丙辛合制辛得丑财库，<strong>丑为玄学</strong>，取阴财而富（吃西瓜肉、丢西瓜皮）</td><td data-lb="出处"><span class="src">中级·象的应用</span></td></tr><tr><td data-lb="现实">⭐ <strong>喜玄学但不懂</strong></td><td data-lb="盘上与盲派原解">坤造 <code>癸卯 己未 癸亥 乙卯</code>：<strong>喜玄学但不懂</strong>——因癸是子，但<strong>透干变实了</strong>（玄学喜虚不喜实）</td><td data-lb="出处"><span class="src">中级·赵宇实战集</span></td></tr><tr><td data-lb="现实">⭐ <strong>命学水平不行</strong></td><td data-lb="盘上与盲派原解">坤造 <code>乙未 乙酉 丙戌 庚寅</code>：<strong>酉表玄学，穿了主位（酉戌穿）</strong>，表示<strong>命学水平不行</strong>；乙庚合印变财，夏老不教她</td><td data-lb="出处"><span class="src">中级·象的应用</span></td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">2.4 盲派的天命观、论命立场与化解观</span><span class="sub-cnt">3 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table class="has-src"><thead><tr><th>立场 / 规则</th><th>盲派原话与说明</th><th>出处</th></tr></thead><tbody><tr><td data-lb="立场 / 规则">⭐ <strong>反对旺衰用忌</strong></td><td data-lb="盲派原话与说明">盲派夏仲奇、郝金阳一脉不用日主旺衰、不找用忌：<q class="yw">将八字中各种复杂的关系简单地区分为『用』与『忌』，就如同将生活中所遇到的人分为朋友或敌人一样，十分荒谬</q></td><td data-lb="出处"><span class="src">专题·命术轶闻</span></td></tr><tr><td class="nw"><strong>天命观</strong></td><td data-lb="立场 / 规则">人命之根本生而定之，后天努力只起微小作用；夏仲奇断小戚牢狱：<q class="yw"><strong>命定的是改不了的</strong>，这里有前因后果</q>，但<strong>自首可以判得轻些</strong></td><td data-lb="盲派原话与说明"><span class="src">专题·命术轶闻</span></td></tr><tr><td class="nw"><strong>解灾思路</strong></td><td data-lb="立场 / 规则"><q class="yw"><strong>解灾的绝招：找八字中制你忌神（起坏作用的字）的人</strong></q></td><td data-lb="盲派原话与说明"><span class="src">笔记·盲派断命思路与步骤</span><span class="src">专题·体用与宾主作用</span></td></tr></tbody></table></div>
+<p>⚠️ <strong>常识提醒</strong>：遇到<q class="yw">昏昏沉沉、没精神、吃得多还瘦</q>，<strong>先劝去医院查</strong>（甲亢、糖尿病、抑郁都可能是这个样子），再说别的。</p></div></details></div></details><details class="sec-card k-liuren" id="三-六壬怎么看" data-kind="liuren" open><summary><span class="sec-tag">六壬</span><span class="sec-ttl">六壬怎么看</span><span class="sec-cnt">6 条</span><span class="sec-ar">›</span></summary><div class="sec-body"><div class="tw rtable"><table class="has-src"><thead><tr><th>看什么</th><th>原话 / 断</th><th>出处</th></tr></thead><tbody><tr><td class="nw"><strong>螣蛇</strong></td><td data-lb="看什么"><q class="yw">凡事造衅发端者……<strong>惊恐、怪异</strong></q></td><td class="nw">第9、12课</td></tr><tr><td class="nw"><strong>天空</strong></td><td class="nw"><q class="yw"><strong>作人间之诈神</strong></q></td><td class="nw">第9课</td></tr><tr><td data-lb="看什么">⭐ 蛇鬼、天空</td><td data-lb="原话 / 断"><q class="yw"><strong>蛇鬼旺而入传，主惊怪；天空空亡可作虚惊；若病课有明确脏腑病象，应先从病理取，不可轻断鬼祟</strong></q></td><td class="nw">象法速查</td></tr><tr><td class="nw">例73</td><td data-lb="看什么">蛇墓加支、天后为鬼，昏沉不醒——是<q class="yw"><strong>女祟</strong></q>缠身，非重症；有制有救，<strong>祭送后可安</strong></td><td data-lb="原话 / 断">通解下 p50</td></tr><tr><td class="nw">例72</td><td data-lb="看什么">病由路上遇孝服妇人、出言轻亵而起；<strong>宜祭祷并服补剂</strong></td><td data-lb="原话 / 断">通解下 p49</td></tr><tr><td class="nw">华盖</td><td data-lb="看什么">例132：墓和华盖一起把我盖住，蒙冤难辩</td><td class="nw">毕法赋</td></tr></tbody></table></div>
+<p>⚠️ 六壬这几例都是<strong>古人的占病记录</strong>，原书照录；<strong>现代遇到同类情况先就医</strong>。</p></div></details><details class="sec-card k-case" id="四-案例" data-kind="case"><summary><span class="sec-tag">案例</span><span class="sec-ttl">案例</span><span class="sec-cnt">2 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><details class="sub-card" open><summary><span class="sub-ttl">八字</span><span class="sub-cnt">7 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><ul><li><strong>郝金阳先生</strong>（乾：<code>庚午 癸未 己卯 丙寅</code>）：癸为玄学、庚伤官为技能，伤官生财，一代盲派算命先师<span class="src">高级·职业象法一</span><span class="src">专题·象法</span></li><li><strong>苏永利造</strong>（<code>癸卯 丁巳 丁巳 壬午</code>）：巳火空亡，搞玄学、佛道、易学；巳为母逢空，母信佛<span class="src">中级·神煞类象</span></li><li><strong>未食穿子搞玄学</strong>（乾：<code>丁未 壬子 丁巳 辛亥</code>）：两丁透干、未食穿子琢磨万物之源，手拙而头脑好<span class="src">中级·赵宇实战集</span></li><li><strong>丁丑盲派学问</strong>（乾：<code>丁未 辛亥 乙巳 丁丑</code>）：丁食神主学问，丑为盲派<span class="src">中级·象的应用</span></li><li><strong>王庆造取阴财</strong>（乾：<code>癸丑 乙卯 丙午 辛卯</code>）：丙辛合制辛得丑财库，丑为玄学，取阴财致富<span class="src">中级·象的应用</span></li><li><strong>喜玄学但不懂</strong>（坤：<code>癸卯 己未 癸亥 乙卯</code>）：癸是子但透干变实，喜玄学但不懂<span class="src">中级·赵宇实战集</span></li><li><strong>命学水平不行</strong>（坤：<code>乙未 乙酉 丙戌 庚寅</code>）：酉表玄学穿主位戌，水平不行，夏老不教她<span class="src">中级·象的应用</span></li></ul></div></details><details class="sub-card"><summary><span class="sub-ttl">六壬（题号对应六壬神课课例）</span><span class="sub-cnt">1 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><ul><li>例72、例73、例132</li></ul></div></details></div></details><details class="sec-card k-check" id="五-开盘确认与先断后验" data-kind="check"><summary><span class="sec-tag">问诊</span><span class="sec-ttl">开盘确认与先断后验</span><span class="sec-cnt">4 条</span><span class="sec-ar">›</span></summary><div class="sec-body"><p><strong>开口前只确认下面几件</strong>（盘上看不出来，或是问法不同方法就不同）：</p>
+<div class="tw rtable"><table><thead><tr><th>先确认</th><th>为什么</th><th>不确认会错在哪</th></tr></thead><tbody><tr><td data-lb="先确认"><strong>问的是爱好、职业，还是出家</strong></td><td data-lb="为什么">1.1、1.2：样子不同</td><td data-lb="不确认会错在哪">把爱好佛法断成要出家</td></tr></tbody></table></div>
+<p><strong>其余的不要先问，先看盘、先开口，再用对方的反应验证</strong>：</p>
+<div class="tw rtable"><table><thead><tr><th>盘上先看</th><th>先怎么说（一句话，让对方点头或摇头）</th><th>为什么</th></tr></thead><tbody><tr><td data-lb="盘上先看">转向的契机（大的挫折）</td><td data-lb="先怎么说（一句话，让对方点头或摇头）">“这两三年有一次大的挫折，之后你开始转向这一块。”</td><td data-lb="为什么">1.3：挫折常是转向的契机</td></tr><tr><td class="nw">身体</td><td data-lb="盘上先看">“先把身体查一下，排除病。”</td><td data-lb="先怎么说（一句话，让对方点头或摇头）">2.4、三：先排除器质性疾病，别把病说成<q class="yw">跟东西</q></td></tr><tr><td class="nw">家里阻力</td><td data-lb="盘上先看">“家里人对你这条路不太赞成。”</td><td data-lb="先怎么说（一句话，让对方点头或摇头）">出家、学玄学常有家庭阻力</td></tr></tbody></table></div>
+<p>⚠️ <strong>分寸</strong>：盘上断得出的先说，别把<q class="yw">断</q>变成<q class="yw">审</q>；对方接不上的，回头检查盘，不要追着解释。</p></div></details><section class="foot-card"><div class="foot-acts"><button id="rdBtn" type="button" class="foot-btn" data-k="玄学">☐ 标记为已读</button><a class="foot-btn pri" href="lian.html?ch=xs">马上练这一篇（18 题）›</a></div><div class="pager"><a href="qr.html">‹ 上一篇：求人办事</a><a href="hj.html">下一篇：化解 ›</a></div></section><div class="ext-links"><span>延伸：</span><a href="https://nevergiveup0618.github.io/mangpai-course/">盲派八字（课程·题库）</a><a href="https://nevergiveup0618.github.io/liuren-course/">六壬神课（课程·案例）</a></div></main><script>(function(){var b=document.getElementById("themeBtn");if(!b)return;var r=document.documentElement;function e(){var t=r.getAttribute("data-theme");if(t)return t;return(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}function p(){b.textContent=e()==="dark"?"☀ 白":"☾ 黑"}b.addEventListener("click",function(){var n=e()==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("xy_theme",n)}catch(x){}p()});p()})();</script><script>
+(function(){
+  var KEY_MODE='ds_study_mode';
+  var cards=[].slice.call(document.querySelectorAll('.sec-card'));
+  var btns=[].slice.call(document.querySelectorAll('.sbtn[data-mode]'));
+  function setSubs(card, openAll){
+    var subs=[].slice.call(card.querySelectorAll('.sub-card'));
+    subs.forEach(function(s, idx){ s.open = openAll ? true : (idx === 0); });
+  }
+  function applyMode(m){
+    btns.forEach(function(b){b.classList.toggle('on',b.dataset.mode===m)});
+    cards.forEach(function(c){
+      var k=c.dataset.kind||'other';
+      var show=true;
+      if(m==='bazi') show=(k==='bazi'||k==='summary');
+      else if(m==='liuren') show=(k==='liuren'||k==='summary');
+      c.dataset.hidden=show?'0':'1';
+      if(show){
+        if(m==='full'){ c.open=true; setSubs(c,true); }
+        else if(m==='bazi'){ c.open=(k==='bazi'); setSubs(c,false); }
+        else if(m==='liuren'){ c.open=(k==='liuren'); setSubs(c,false); }
+        else { c.open=(k==='bazi'||k==='liuren'||k==='core'); setSubs(c,false); }
+      }
+    });
+    var tog=document.getElementById('togAll');
+    if(tog) tog.textContent=(m==='full')?'全部收起':'全部展开';
+    try{localStorage.setItem(KEY_MODE,m)}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){applyMode(b.dataset.mode)})});
+  var tog=document.getElementById('togAll');
+  if(tog){
+    tog.addEventListener('click',function(){
+      var vis=cards.filter(function(c){return c.dataset.hidden!=='1'});
+      var allSubs=[].concat.apply([],vis.map(function(c){return [].slice.call(c.querySelectorAll('.sub-card'))}));
+      var anyClosed=vis.some(function(c){return !c.open})||allSubs.some(function(s){return !s.open});
+      vis.forEach(function(c){c.open=anyClosed});
+      allSubs.forEach(function(s){s.open=anyClosed});
+      tog.textContent=anyClosed?'全部收起':'全部展开';
+    });
+  }
+  var wzq=document.getElementById('wzq');
+  if(wzq){
+    wzq.addEventListener('input',function(){
+      var kw=wzq.value.trim();
+      cards.forEach(function(c){
+        var hit=!kw||c.textContent.indexOf(kw)>=0;
+        c.dataset.hidden=hit?'0':'1';
+        if(kw&&hit) c.open=true;
+      });
+    });
+  }
+  if(btns.length){
+    var init='quick';
+    try{var sv=localStorage.getItem(KEY_MODE);if(sv&&['quick','full','bazi','liuren'].indexOf(sv)>=0)init=sv}catch(e){}
+    if((init==='bazi'&&!cards.some(function(c){return c.dataset.kind==='bazi'}))||
+       (init==='liuren'&&!cards.some(function(c){return c.dataset.kind==='liuren'}))){
+      init='quick';
+    }
+    applyMode(init);
+  }
+  var rb=document.getElementById('rdBtn');
+  if(rb){
+    var k=rb.dataset.k;
+    function g(){try{return JSON.parse(localStorage.getItem('ds-read')||'{}')}catch(e){return{}}}
+    function paint(){
+      var on=!!g()[k];
+      rb.textContent=on?'✓ 已掌握（再点取消）':'☐ 标记为已读';
+      rb.classList.toggle('done',on);
+    }
+    rb.onclick=function(){
+      var r=g(); if(r[k]) delete r[k]; else r[k]=Date.now();
+      try{localStorage.setItem('ds-read',JSON.stringify(r))}catch(e){}
+      paint();
+    };
+    paint();
+  }
+})();
+</script></body></html>

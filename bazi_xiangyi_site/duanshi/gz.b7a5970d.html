@@ -1,0 +1,363 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>断事图 · 官职：这个人能当多大的官 · 象义随身</title><script>(function(){try{var t=localStorage.getItem("xy_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><style>
+:root{
+  --bg:#f5f2eb; --card:#fffdf9; --ink:#2b2723; --ink2:#59534b; --muted:#8c8478;
+  --line:#e6dfd2; --acc:#a84e36; --acc-soft:#f7ece8; --soft:#efeae0; --th:#f3eee4;
+  --ok:#367550; --ok-soft:#e7f3ec; --bazi:#9c4a32; --liuren:#49598f;
+  --shadow:0 1px 2px rgba(45,35,20,.05), 0 6px 18px rgba(45,35,20,.045);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+    --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+    --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+    --shadow:0 2px 8px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+  --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+  --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+  --shadow:0 2px 8px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;max-width:100%;overflow-x:clip}
+body{
+  margin:0;max-width:100%;overflow-x:clip;background:var(--bg);color:var(--ink);
+  font:15.5px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+main{width:100%;max-width:760px;margin:0 auto;padding:0 16px 88px}
+
+/* 顶栏 */
+.top{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:saturate(1.5) blur(12px);-webkit-backdrop-filter:saturate(1.5) blur(12px);
+  border-bottom:1px solid var(--line);padding:10px 14px;
+  display:flex;gap:8px;align-items:center;
+}
+.top a{color:var(--ink2);text-decoration:none;font-size:13.5px;white-space:nowrap}
+.top b{flex:1;text-align:center;font-size:15px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-act{display:flex;align-items:center;gap:6px;flex:none}
+.top-pill{
+  padding:4px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc)!important;
+  font-size:12px!important;font-weight:600;text-decoration:none;
+}
+.theme-btn{
+  border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);
+  font-size:12px;padding:4px 10px;cursor:pointer;font-family:inherit;white-space:nowrap;
+}
+
+/* 文章抬头 */
+.hero{margin:18px 0 12px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.hero-meta{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.hero small{letter-spacing:.18em;color:var(--acc);font-size:11.5px;font-weight:600}
+.hero-badge{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+.hero h1{margin:4px 0 4px;font-family:"Noto Serif SC",Songti SC,serif;font-size:24px;font-weight:600;letter-spacing:.05em;color:var(--ink);line-height:1.35}
+.hero p{margin:0;color:var(--ink2);font-size:14px;line-height:1.6}
+
+/* 导读折叠条（收起冗长前言） */
+.preface-fold{margin:10px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);overflow:hidden}
+.preface-fold>summary{
+  cursor:pointer;list-style:none;padding:9px 13px;font-size:13px;color:var(--ink2);
+  display:flex;align-items:center;justify-content:space-between;font-weight:500;
+}
+.preface-fold>summary::-webkit-details-marker{display:none}
+.preface-fold>summary::after{content:"展开 ▾";font-size:11.5px;color:var(--muted)}
+.preface-fold[open]>summary::after{content:"收起 ▴"}
+.preface-body{padding:2px 13px 12px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.preface-body blockquote{margin:6px 0 0;padding:0;background:none}
+.preface-body p{margin:6px 0;font-size:13.5px;color:var(--ink2)}
+
+/* 吸顶学习模式条：极简速读 / 完整深读 / 只看八字 / 只看六壬 */
+.study-bar{
+  position:sticky;top:46px;z-index:15;
+  margin:0 -16px 14px;padding:8px 16px;
+  background:color-mix(in srgb,var(--bg) 94%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;
+}
+.study-bar::-webkit-scrollbar{display:none}
+.sbtn{
+  flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:500;cursor:pointer;
+  font-family:inherit;white-space:nowrap;transition:all .15s;
+}
+.sbtn.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.sbtn-sp{margin-left:auto}
+.sbtn-ghost{background:transparent;border-style:dashed;color:var(--muted);font-size:12px}
+
+/* 核心速记卡（置顶高亮） */
+.brief-card{
+  margin:0 0 14px;padding:15px 16px 13px;border-radius:var(--radius);
+  background:var(--card);border:1px solid color-mix(in srgb,var(--acc) 32%,var(--line));
+  border-top:3px solid var(--acc);box-shadow:var(--shadow);
+}
+.brief-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.brief-hd b{font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;color:var(--acc);letter-spacing:.04em}
+.brief-hd span{font-size:11.5px;color:var(--muted)}
+.brief-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.brief-list li{
+  display:flex;align-items:flex-start;gap:9px;font-size:14.5px;line-height:1.68;
+  padding:7px 10px;border-radius:9px;background:var(--soft);color:var(--ink);
+}
+.brief-list li i{
+  flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;
+  display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;
+  background:var(--acc);color:#fff;
+}
+
+/* 可折叠模块卡片 */
+.sec-card{
+  margin:10px 0;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--card);box-shadow:var(--shadow);overflow:hidden;
+}
+.sec-card[data-hidden="1"]{display:none}
+.sec-card>summary{
+  cursor:pointer;list-style:none;padding:13px 15px;
+  display:flex;align-items:center;gap:9px;user-select:none;
+  transition:background .15s;
+}
+.sec-card>summary::-webkit-details-marker{display:none}
+.sec-card>summary:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.sec-card[open]>summary{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 50%,var(--card))}
+.sec-tag{
+  flex:none;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;
+  background:var(--soft);color:var(--ink2);
+}
+.sec-card.k-bazi .sec-tag{background:color-mix(in srgb,var(--bazi) 14%,transparent);color:var(--bazi)}
+.sec-card.k-liuren .sec-tag{background:color-mix(in srgb,var(--liuren) 14%,transparent);color:var(--liuren)}
+.sec-card.k-case .sec-tag{background:var(--ok-soft);color:var(--ok)}
+.sec-ttl{flex:1;min-width:0;font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;font-weight:600;color:var(--ink);line-height:1.4}
+.sec-cnt{flex:none;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sec-ar{flex:none;font-size:16px;color:var(--muted);transition:transform .18s}
+.sec-card[open]>summary .sec-ar{transform:rotate(90deg);color:var(--acc)}
+.sec-body{padding:12px 15px 16px}
+.sec-body>:first-child{margin-top:0}
+.sec-body>:last-child{margin-bottom:0}
+
+/* 正文与表格（紧凑清晰、出处弱化） */
+h2{font-family:"Noto Serif SC",Songti SC,serif;font-size:18px;font-weight:600;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--ink)}
+h3{font-size:15.5px;font-weight:600;margin:20px 0 8px;color:var(--ink);line-height:1.45}
+h3::before{content:"";display:inline-block;width:3.5px;height:13px;border-radius:2px;background:var(--acc);margin-right:7px;vertical-align:-1px;opacity:.8}
+p,li{font-size:15px;line-height:1.78;color:var(--ink);overflow-wrap:anywhere;word-break:break-word;margin:8px 0}
+ul,ol{padding-left:1.3em;margin:8px 0}
+li{margin:4px 0}
+strong{color:var(--ink);font-weight:600}
+blockquote{margin:10px 0;padding:10px 13px;background:var(--soft);border-left:3px solid var(--line);border-radius:0 8px 8px 0;color:var(--ink2)}
+blockquote p,blockquote li{margin:4px 0;font-size:14px;color:var(--ink2);line-height:1.7}
+pre{
+  max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  margin:10px 0;padding:10px 12px;background:var(--soft);border:1px solid var(--line);
+  border-radius:8px;font-family:inherit;font-size:13.5px;line-height:1.7;color:var(--ink);
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre code{font-family:inherit;font-size:inherit;white-space:inherit;background:none;padding:0}
+.src-tag{display:inline-block;font-size:11.5px;color:var(--muted);background:var(--soft);padding:0 6px;border-radius:4px;margin:0 2px;vertical-align:1px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+th{background:var(--th);color:var(--ink2);text-align:left;font-weight:600;font-size:12.5px;white-space:normal}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);min-width:4em;overflow-wrap:anywhere;word-break:break-word}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{min-width:4.5em;font-weight:500}
+table.has-src th:last-child,table.has-src td:last-child{font-size:12px;color:var(--muted);min-width:5.5em;max-width:10em}
+
+/* 手机端多列长表自动转为全宽规则卡：彻底告别 4 列挤成竖条面条 */
+@media (max-width:679px){
+  .tw.rtable{border:0;background:transparent;overflow:visible;margin:8px 0}
+  .tw.rtable table,.tw.rtable tbody{display:block;width:100%}
+  .tw.rtable thead{display:none}
+  .tw.rtable tr{
+    display:block;margin:0 0 8px;padding:10px 12px;
+    background:var(--bg);border:1px solid var(--line);border-radius:11px;
+  }
+  .tw.rtable tr:last-child{margin-bottom:0}
+  .tw.rtable td{
+    display:block;padding:3px 0;border:0;min-width:0!important;max-width:none!important;
+    font-size:14px;line-height:1.68;
+  }
+  .tw.rtable td:first-child{
+    font-size:14.5px;font-weight:600;color:var(--acc);
+    padding:0 0 5px;margin-bottom:4px;border-bottom:1px dashed var(--line);
+  }
+  .tw.rtable td:not(:first-child)::before{
+    content:attr(data-lb);display:inline-block;margin-right:6px;
+    padding:0 6px;border-radius:5px;background:var(--soft);color:var(--ink2);
+    font-size:11px;font-weight:600;vertical-align:1px;
+  }
+  .tw.rtable table.has-src td:last-child{
+    margin-top:4px;padding-top:4px;font-size:11.5px;color:var(--muted);
+  }
+  .tw.rtable table.has-src td:last-child::before{
+    background:transparent;padding:0;color:var(--muted);font-weight:400;content:"出处：";
+  }
+}
+
+/* 二级子节折叠卡（###）：长模块清爽分层，点哪节展哪节 */
+.sub-card{
+  margin:8px 0;border:1px solid var(--line);border-radius:11px;
+  background:var(--card);overflow:hidden;
+}
+.sub-card>summary{
+  cursor:pointer;list-style:none;padding:10px 12px;
+  display:flex;align-items:center;gap:8px;user-select:none;
+  font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.4;
+}
+.sub-card>summary::-webkit-details-marker{display:none}
+.sub-card>summary::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--acc);opacity:.75;flex:none}
+.sub-card>summary .sub-ttl{flex:1;min-width:0}
+.sub-card>summary .sub-cnt{flex:none;font-size:11px;font-weight:400;color:var(--muted)}
+.sub-card>summary .sub-ar{flex:none;font-size:14px;color:var(--muted);transition:transform .16s}
+.sub-card[open]>summary{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 45%,var(--card))}
+.sub-card[open]>summary .sub-ar{transform:rotate(90deg);color:var(--acc)}
+.sub-body{padding:10px 12px 12px}
+.sub-body>:first-child{margin-top:0}
+.sub-body>:last-child{margin-bottom:0}
+
+/* 顶部重要提示条（如医学免责提示） */
+.warn-banner{
+  margin:0 0 12px;padding:9px 13px;border-radius:10px;
+  background:var(--acc-soft);border-left:3.5px solid var(--acc);
+  font-size:13px;line-height:1.6;color:var(--ink2);
+}
+.warn-banner p{margin:0;font-size:13px;color:var(--ink2)}
+
+/* 问诊单搜索框 */
+.wz-sch{margin:0 0 12px}
+.wz-sch input{
+  width:100%;height:42px;border:1px solid var(--line);border-radius:12px;
+  background:var(--card);color:var(--ink);padding:0 14px;font-size:14.5px;outline:0;
+  box-shadow:var(--shadow);
+}
+.wz-sch input:focus{border-color:var(--acc)}
+
+/* 底部行动卡（已读 + 马上刷题 + 上下篇） */
+.foot-card{
+  margin:22px 0 0;padding:16px;border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.foot-acts{display:flex;gap:10px;flex-wrap:wrap}
+.foot-btn{
+  flex:1;min-width:130px;padding:11px 14px;border-radius:11px;font-size:14.5px;font-weight:600;
+  text-align:center;text-decoration:none;cursor:pointer;font-family:inherit;
+  border:1px solid var(--line);background:var(--soft);color:var(--ink);transition:all .15s;
+}
+.foot-btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.foot-btn.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.pager a{font-size:13px;color:var(--ink2);text-decoration:none;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pager a:hover{color:var(--acc)}
+.ext-links{margin:16px 2px 0;font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.ext-links a{color:var(--acc);text-decoration:none}
+</style></head><body><div class="top"><a href="index.html">‹ 断事图</a><b>官职</b><div class="top-act"><a class="top-pill" href="lian.html?ch=gz">练 34 题</a><button type="button" class="theme-btn" id="themeBtn">☾ 黑</button></div></div><main><div class="hero"><div class="hero-meta"><small>断事图</small><span class="hero-badge">34 道自测题</span></div><h1>官职</h1><p>这个人能当多大的官</p></div><div class="study-bar" role="toolbar" aria-label="阅读模式"><button type="button" class="sbtn on" data-mode="quick">⚡ 极简速读</button><button type="button" class="sbtn" data-mode="full">完整深读</button><button type="button" class="sbtn" data-mode="bazi">只看八字</button><button type="button" class="sbtn" data-mode="liuren">只看六壬</button><button type="button" class="sbtn sbtn-ghost sbtn-sp" id="togAll">全部展开</button></div><section class="brief-card"><div class="brief-hd"><b>⚡ 核心速记（先抓这 8 条）</b><span>30 秒掌握</span></div><ol class="brief-list"><li><i>1</i><span>**先分身份**：公务员、事业编、国企、军队、村干部是五种人。**村干部无行政级别**；体制内普通科员与掌实权的领导职务不同。</span></li><li><i>2</i><span>**能不能吃官饭**：核心必须有官、杀及印星（官杀主职务，印主权柄），且**必须有根**、**与主位关联**——官杀虚透只主名气，不在主位或制不净易走向取财。</span></li><li><i>3</i><span>**定级别**：盲派不死数次数，而看**有势无势、制用高于化用、制法效率（巳申合与库冲刑最高，克制最低）、制净程度与大运配合**。</span></li><li><i>4</i><span>**行政官 vs 国企**：官戴财帽大多是国有企业家，财戴官帽大多是管财的行政官员；日干合年月官主管理控制，合时官主被管理。</span></li><li><i>5</i><span>**正职还是副职**：中神落宾位主辅佐副职；官杀带病无制化、借象而用、过河拆桥运反生被制之官，均主副职或明升暗降。</span></li><li><i>6</i><span>**什么部门**：申酉做功＝法律法院；申酉丑寅、七杀合羊刃＝公安；羊刃七杀、戌火库＝军队执法；伤官官杀、阳制阴＝纪检；食神合印、伤官泄刃＝文职。</span></li><li><i>7</i><span>**稳不稳**：印为权怕大运坏印或摘官帽；原局被制之神逢运得助反局主丢官免职；大贵之命常伤六亲。</span></li><li><i>8</i><span>**六壬断「这一次」**：日辰虚实定荣枯，前后引从升迁；文职看青龙，武职看太常；青龙生日内调，日生青龙外调；离日干几位几年迁，离日支几辰几月迁。</span></li></ol></section><details class="sec-card k-common" id="一-常识-中国的官是怎么分级的" data-kind="common"><summary><span class="sec-tag">常识</span><span class="sec-ttl">常识：中国的官是怎么分级的</span><span class="sec-cnt">7 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><details class="sub-card" open><summary><span class="sub-ttl">1.1 公务员干部官不是一回事</span><span class="sub-cnt">6 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><p>平时说<q class="yw">当官</q>，其实混着三种人：</p>
+<div class="tw rtable"><table><thead><tr><th>说法</th><th>指谁</th><th>要点</th></tr></thead><tbody><tr><td class="nw"><strong>公务员</strong></td><td data-lb="说法">依法履行公职、纳入国家行政编制、由国家财政负担工资福利的工作人员</td><td data-lb="指谁">党委、人大、政府、政协、监委、法院、检察院、民主党派、群团机关里的在编人员都算。<strong>进门要考</strong>（国考、省考）</td></tr><tr><td class="nw"><strong>参公人员</strong></td><td data-lb="说法"><q class="yw">参照公务员法管理</q>的事业单位人员</td><td data-lb="指谁">如部分协会、中心、局属单位。待遇、级别比照公务员</td></tr><tr><td class="nw"><strong>事业编</strong></td><td data-lb="说法">学校、医院、科研院所等事业单位人员</td><td data-lb="指谁"><strong>不是公务员</strong>。校长、院长也有<q class="yw">行政级别</q>的说法（如副厅级高校），但那是单位的规格</td></tr><tr><td class="nw"><strong>国企干部</strong></td><td data-lb="说法">国有企业管理人员</td><td data-lb="指谁">部分央企、省属国企的负责人有对应的行政级别，但身份是企业人员</td></tr><tr><td class="nw"><strong>村干部</strong></td><td data-lb="说法">村党支部书记、村委会主任等</td><td data-lb="指谁"><strong>不是公务员，没有行政级别</strong>。村委会是群众自治组织</td></tr><tr><td class="nw"><strong>军官</strong></td><td class="nw">现役军官</td><td data-lb="说法">有自己的职务等级和军衔，与地方级别怎么对应说法不一，以本人讲的职务为准</td></tr></tbody></table></div>
+<p>💡 <strong>断命要点</strong>：在体制内工作不等于掌实权当大官——普通科员只是领工资的公职人员，副科级以上领导职务才算真正带实权的<q class="yw">官</q>。盲派看公职与官职也分得很细：有印有官与主位关联主有公家单位，但是否掌实权、级别多大，还要看官杀印星是否有根、做功方式与效率高低<span class="src">中级·官命看法</span><span class="src">高级·职业象法新解·公务员</span>。</p></div></details><details class="sub-card"><summary><span class="sub-ttl">1.2 两条线：领导职务和职级</span><span class="sub-cnt">9 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><p>2019 年起公务员实行<q class="yw"><strong>职务与职级并行</strong></q>，一个人身上有两条线：</p>
+<p><strong>① 领导职务</strong>（管人管事、有实权的位子），从高到低十个层次：</p>
+<div class="tw rtable"><table><thead><tr><th>层次</th><th>正职</th><th>副职</th></tr></thead><tbody><tr><td class="nw">国家级</td><td class="nw">国家级正职</td><td class="nw">国家级副职</td></tr><tr><td class="nw">省部级</td><td data-lb="层次">省部级正职（省长、部长）</td><td data-lb="正职">省部级副职（副省长、副部长）</td></tr><tr><td class="nw">厅局级</td><td data-lb="层次">厅局级正职（地级市长、厅长）</td><td data-lb="正职">厅局级副职（副市长、副厅长）</td></tr><tr><td class="nw">县处级</td><td data-lb="层次">县处级正职（县长、处长）</td><td data-lb="正职">县处级副职（副县长、副处长）</td></tr><tr><td class="nw">乡科级</td><td data-lb="层次">乡科级正职（乡镇长、科长）</td><td data-lb="正职">乡科级副职（副乡镇长、副科长）</td></tr></tbody></table></div>
+<p><strong>② 职级</strong>（只定待遇、不带实权），综合管理类从高到低：</p>
+<div class="tw"><table><thead><tr><th>职级</th><th>大致相当于</th></tr></thead><tbody><tr><td>一级、二级巡视员</td><td>厅局级正职、副职的待遇</td></tr><tr><td>一级至四级调研员</td><td>县处级正职、副职的待遇</td></tr><tr><td>一级至四级主任科员</td><td>乡科级正职、副职的待遇</td></tr><tr><td>一级、二级科员</td><td class="nw">科员</td></tr></tbody></table></div>
+<p>💡 <strong>断命要点</strong>：职级是<q class="yw"><strong>有级别、没位子</strong></q>——工资待遇上去了，但不管人不管事。很多人到了年纪从领导岗位退下来改任职级，或者一直升不上领导职务就走职级。这正好是命理里<q class="yw"><strong>有名无实</strong></q>那一类情况的现实样子（见二·3<q class="yw">实职还是虚职</q>）。</p></div></details><details class="sub-card"><summary><span class="sub-ttl">1.3 常见职位对应什么级别</span><span class="sub-cnt">9 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table><thead><tr><th>级别</th><th>常见职位（地方）</th><th>常见职位（中央、省直）</th></tr></thead><tbody><tr><td class="nw"><strong>正部级</strong></td><td data-lb="级别">省委书记、省长、直辖市市长</td><td data-lb="常见职位（地方）">部长、主任（国务院组成部门）</td></tr><tr><td class="nw"><strong>副部级</strong></td><td data-lb="级别">副省长、省委常委；<strong>副省级城市</strong>（如深圳、宁波、厦门、青岛、大连等）的市委书记、市长</td><td class="nw">副部长</td></tr><tr><td class="nw"><strong>正厅级</strong></td><td data-lb="级别"><strong>地级市</strong>市委书记、市长；省直厅局的厅长、局长</td><td data-lb="常见职位（地方）">部委的司长、局长</td></tr><tr><td class="nw"><strong>副厅级</strong></td><td data-lb="级别">地级市副市长、市委常委</td><td class="nw">副司长</td></tr><tr><td class="nw"><strong>正处级</strong></td><td data-lb="级别"><strong>县</strong>委书记、县长、县级市市长、市辖区区长；地级市的局长</td><td class="nw">处长</td></tr><tr><td class="nw"><strong>副处级</strong></td><td data-lb="级别">副县长、县委常委；地级市的副局长</td><td class="nw">副处长</td></tr><tr><td class="nw"><strong>正科级</strong></td><td data-lb="级别"><strong>乡镇</strong>党委书记、乡镇长；县里的局长；市局里的科长</td><td data-lb="常见职位（地方）">科长（中央部委的科长、副处长级别会偏高，看具体单位规格）</td></tr><tr><td class="nw"><strong>副科级</strong></td><td data-lb="级别">副乡镇长；县局副局长；股长（部分地方）</td><td class="nw">副科长</td></tr><tr><td class="nw">—</td><td data-lb="级别">村支书、村主任（无行政级别）</td><td class="nw">—</td></tr></tbody></table></div>
+<p>⚠️ <strong>三个容易看错的地方</strong>：</p>
+<ol><li><strong>同一个名称，级别可以差很远</strong>。<q class="yw">局长</q>可以是正科（县局）、正处（市局）、正厅（省厅）、正部（国家局有的是副部级）。断盘时说<q class="yw">局长</q>不够，要说<q class="yw">哪一级的局长</q>。</li><li><strong>高配和低配</strong>。重要的县委书记有时由副厅级干部担任（高配），这时<q class="yw">县委书记</q>就是副厅。</li><li><strong>副省级城市</strong>的市长是副部级，比一般地级市长高半级。</li></ol></div></details><details class="sub-card"><summary><span class="sub-ttl">1.4 正职和副职、一把手和班子成员</span><span class="sub-cnt">3 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><ul><li>每一级都分<strong>正职</strong>和<strong>副职</strong>。正职是<q class="yw">一把手</q>或<q class="yw">主要负责人</q>，副职分管一块。</li><li>党政机关里，<strong>党委书记是一把手</strong>，同级行政首长（县长、市长）排第二。</li><li>副职能不能扶正，要看有没有正职位子空出来，常常卡很多年。</li></ul>
+<p>💡 <strong>断命要点</strong>：盲派资料里专门有正副职的判法（见二·4），如中神落宾位主辅佐他人之副职，以及走<q class="yw">明升暗降</q>之运导致<q class="yw">十年副职无实权</q>的真实案例<span class="src">中级·官命看法</span>——现实里这种人很多。</p></div></details><details class="sub-card"><summary><span class="sub-ttl">1.5 部门：管什么的官</span><span class="sub-cnt">7 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table><thead><tr><th>系统</th><th>包括</th><th>特点</th></tr></thead><tbody><tr><td class="nw"><strong>党委</strong></td><td data-lb="系统">党委本身、组织部、宣传部、统战部、政法委、办公室等</td><td data-lb="包括"><strong>组织部管干部的任免</strong>——管当官的人</td></tr><tr><td class="nw"><strong>政府</strong></td><td data-lb="系统">发改、财政、教育、卫健、国土、住建、交通、税务等</td><td data-lb="包括">管具体事务，财政、国土、发改这类管钱管地的部门实权大</td></tr><tr><td class="nw"><strong>政法</strong></td><td data-lb="系统">政法委、公安、检察院、法院、司法局</td><td data-lb="包括"><strong>执法、司法</strong>，管人身自由与案件</td></tr><tr><td class="nw"><strong>纪检监察</strong></td><td class="nw">纪委、监委</td><td data-lb="系统"><strong>管当官的人犯不犯错</strong>，可以对公职人员留置</td></tr><tr><td class="nw"><strong>人大、政协</strong></td><td data-lb="系统">各级人大常委会、政协</td><td data-lb="包括">地位高、实权相对小</td></tr><tr><td class="nw"><strong>军队、武警</strong></td><td data-lb="系统">军、师、旅、团、营、连</td><td data-lb="包括">有自己的职务等级和军衔</td></tr><tr><td class="nw"><strong>国企、金融</strong></td><td data-lb="系统">国有企业、国有银行</td><td data-lb="包括">有级别对照，管钱管业务</td></tr></tbody></table></div>
+<p><strong>军队</strong>有自己的职务等级（军、师、旅、团、营、连各分正副），军衔（少将、大校、上校……）又是另一套。和地方级别怎么对应，说法不一，<strong>断盘时以本人讲的职务为准</strong>，不要硬换算成地方级别。</p></div></details><details class="sub-card"><summary><span class="sub-ttl">1.6 怎么上去</span><span class="sub-cnt">4 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><ol><li><strong>进门</strong>：考公（国考、省考）、军转、选调生，或者从事业单位、国企调入。</li><li><strong>任职年限</strong>：提拔有最低年限，例如由副职提任正职，一般要在副职岗位干满两年；由下级正职提任上级副职，一般要在下级正职岗位干满三年；提任县处级领导职务，一般要有五年以上工龄。</li><li><strong>提拔程序</strong>：动议 → 民主推荐 → 考察 → 讨论决定 → <strong>任前公示</strong> → 任职。</li><li><strong>常见的上升路径</strong>：在本单位逐级提拔；下派基层挂职、任职再回来；交流到别的地方或部门（平调换岗，常常是提拔的前一步）。</li></ol>
+<p>💡 <strong>断命要点</strong>：现实里<q class="yw">升</q>和<q class="yw">调</q>常常连在一起——六壬资料里专门讲<strong>内调还是外调</strong>、<strong>几年几月迁</strong>（见三·4），断升迁时要把<q class="yw">位置变动</q>一起断。</p></div></details><details class="sub-card"><summary><span class="sub-ttl">1.7 怎么下来</span><span class="sub-cnt">6 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table><thead><tr><th>方式</th><th>是什么</th></tr></thead><tbody><tr><td class="nw"><strong>到龄退休</strong></td><td data-lb="方式">一般 60 岁退休，部分可延至 63–65 岁</td></tr><tr><td data-lb="方式"><strong>改任职级、退居二线</strong></td><td data-lb="是什么">不再担任领导职务，保留待遇</td></tr><tr><td class="nw"><strong>免职、调整</strong></td><td data-lb="方式">工作需要或不适宜担任现职</td></tr><tr><td class="nw"><strong>处分</strong></td><td data-lb="方式">政务处分六种：<strong>警告、记过、记大过、降级、撤职、开除</strong></td></tr><tr><td class="nw"><strong>留置</strong></td><td data-lb="方式">监察机关对涉嫌职务违法犯罪的公职人员采取的措施</td></tr><tr><td class="nw"><strong><q class="yw">双开</q></strong></td><td data-lb="方式">开除党籍、开除公职，常伴随移送司法</td></tr></tbody></table></div>
+<p>💡 <strong>断命要点</strong>：盲派资料指出，<strong>但凡大富大贵的八字，一般要伤六亲</strong><span class="src">初级·做功方式分类</span>；且大运流年一旦反局、摘官帽或坏印坏根，轻则免职退居闲职，重则因贪坐牢或遭凶灾<span class="src">中级·官命看法</span>——官和灾常常同一组字，断官运时要同时看会不会出事。</p></div></details></div></details><details class="sec-card k-bazi" id="二-八字怎么对上" data-kind="bazi" open><summary><span class="sec-tag">八字</span><span class="sec-ttl">八字怎么对上</span><span class="sec-cnt">6 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><blockquote><p>盲派断官命的核心在《官命看法》五条总纲与《做功方式分类》《制局通辨》。下面按<q class="yw">够不够得上 → 几级 → 实还是虚 → 正还是副 → 什么部门 → 会不会出事</q>排，每一步左边是现实情况，右边是盲派原话与出处。</p></blockquote>
+<details class="sub-card" open><summary><span class="sub-ttl">2.1 够不够得上官</span><span class="sub-cnt">6 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table class="has-src"><thead><tr><th>现实情况</th><th>盲派盘上看什么</th><th>出处</th></tr></thead><tbody><tr><td data-lb="现实情况">是不是吃<q class="yw">官饭</q>的人</td><td data-lb="盲派盘上看什么">⭐ <strong>核心必须有官、杀及印星</strong>：<q class="yw">官命的核心必须有官、杀及印星。官杀主职务，印主权柄。</q></td><td data-lb="出处"><span class="src">中级·官命看法</span></td></tr><tr><td data-lb="现实情况">哪几种组合能当官</td><td data-lb="盲派盘上看什么"><strong>六大官命组合</strong>：官杀配印、官杀配伤官、官杀配劫刃；印配财星、印配食伤、印配比禄。以上几种类型有做功的一般都有官职，官职大小看做功如何</td><td data-lb="出处"><span class="src">中级·官命看法</span></td></tr><tr><td data-lb="现实情况">是真有职务，还是只有名气</td><td data-lb="盲派盘上看什么">⭐ <strong>必须有根</strong>：<q class="yw">官命的官杀及印星不管如何做功，都必须有根。官杀虚当名气看。（注：官杀虚透，大运落实时，也易当官。）</q></td><td data-lb="出处"><span class="src">中级·官命看法</span></td></tr><tr><td data-lb="现实情况">官是不是自己的（当官还是发财）</td><td data-lb="盲派盘上看什么">⭐ <strong>必须有主位的字</strong>：<q class="yw">印星、官杀、伤食或财星做功，其中必须有主位的字，其它位置做功的话容易是发财的。做功做不好，也容易走向取财。</q></td><td data-lb="出处"><span class="src">中级·官命看法</span></td></tr><tr><td data-lb="现实情况">制不净、化不净</td><td data-lb="盲派盘上看什么"><q class="yw"><strong>命局中制不净的官杀当财看</strong></q>（不当官而发财）；<q class="yw"><strong>官杀有化但化不净，不主当官，也不当财看</strong></q></td><td data-lb="出处"><span class="src">初级·入手方法与命局层次</span><span class="src">初级·做功方式分类</span></td></tr><tr><td data-lb="现实情况">官杀吉的三种状态</td><td data-lb="盲派盘上看什么"><q class="yw">命局中的官杀在三种状态下为吉，即<strong>官杀被它神所制，或官杀被印所化，或官杀去制它神</strong>，此三者称为官杀有用或有功。</q></td><td data-lb="出处"><span class="src">初级·入手方法与命局层次</span></td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">2.2 当到几级（看气势、做功方式与效率）</span><span class="sub-cnt">10 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><p>盲派不机械套<q class="yw">几次功对应几级</q>，而是综合<strong>有势无势、做功方式、制法效率、制得干不干净、是否制库与原神、大运配合</strong>六条来定官阶高低：</p>
+<div class="tw rtable"><table class="has-src"><thead><tr><th>判据</th><th>盲派原话与要义</th><th>出处</th></tr></thead><tbody><tr><td data-lb="判据">⭐⭐ <strong>有势又有功</strong></td><td data-lb="盲派原话与要义">富贵八字必有两条：<strong>一是有势，二要做功</strong>。无势仅主位有功，或有势浪费只做小功，均为普通八字，官职不大</td><td data-lb="出处"><span class="src">初级·入手方法与命局层次</span></td></tr><tr><td data-lb="判据">⭐⭐ <strong>制用高于化用、生用</strong></td><td data-lb="盲派原话与要义"><q class="yw"><strong>制用结构做功大于化用结构</strong>，因制者为取得、占有之意，化者为转变、借力等方式</q>；<q class="yw"><strong>化用不如制用效率高，所以级别不大</strong></q>；用凶神（杀、劫、刃、枭）做功效率大于用吉神（禄、印、官）</td><td data-lb="出处"><span class="src">初级·做功方式分类</span><span class="src">中级·官命看法</span></td></tr><tr><td data-lb="判据">⭐⭐ <strong>制法效率排名</strong></td><td data-lb="盲派原话与要义"><strong>合制</strong>：巳申合最高，卯戌/卯申/午亥/巳酉次之，子丑/寅丑中，同党合制低，午未不制；<strong>冲刑制</strong>：丑未冲、辰戌冲、丑戌刑最高，寅申/巳亥次之，子午/卯酉再次；<strong>克制</strong>最低（围克例外）；<strong>穿制</strong>：酉戌、卯辰、子未、丑午穿而克效率高，申亥、寅巳为生穿不制</td><td data-lb="出处"><span class="src">初级·制局通辨</span><span class="src">笔记·制的效率与做功排名</span></td></tr><tr><td data-lb="判据">⭐ <strong>制官杀库与原神</strong></td><td data-lb="盲派原话与要义">制去官与官的原神（如巳申合制官原神、燥土制印库、印制官杀库），且制得干净与主位关联，主大官（厅级、省部级乃至国家领导人）</td><td data-lb="出处"><span class="src">中级·官命看法</span><span class="src">初级·入手方法与命局层次</span></td></tr><tr><td data-lb="判据">⭐ <strong>制不净、夹制、大运不配</strong></td><td data-lb="盲派原话与要义">任何一种<strong>夹制</strong>（夹冲、夹克、夹合、夹穿）都不能制死；<q class="yw">官的原神去不净</q>则级别不高（如正科级）；原局成<q class="yw">贼捕结构</q>若中年不走贼神运，只干到正处级</td><td data-lb="出处"><span class="src">初级·入手方法与命局层次</span><span class="src">中级·官命看法</span></td></tr></tbody></table></div>
+<p><strong>把常识和盲派命例并排</strong>：</p>
+<div class="tw rtable"><table><thead><tr><th>现实级别</th><th>盲派盘上的常见结构</th><th>盲派真例（详第四部分）</th></tr></thead><tbody><tr><td data-lb="现实级别">村干部（无级别）</td><td data-lb="盲派盘上的常见结构">坐下官库有权、禄上戴官帽、羊刃库制杀库，但受格局所限官小权大</td><td data-lb="盲派真例（详第四部分）"><span class="gz-run"><span class="a w-huo">丁</span><span class="a w-jin">庚</span><span class="a w-huo">丙</span><span class="a w-shui">癸</span><i>／</i><span class="b w-jin">酉</span><span class="b w-tu">戌</span><span class="b w-tu">辰</span><span class="b w-huo">巳</span></span>（大洋村村长，管上亿资产）</td></tr><tr><td class="nw"><strong>科级</strong></td><td data-lb="现实级别">官的原神去不净（夹冲制不净）、或印星做功不大、或伤官透干无制为病</td><td data-lb="盲派盘上的常见结构"><span class="gz-run"><span class="a w-mu">甲</span><span class="a w-huo">丙</span><span class="a w-tu">戊</span><span class="a w-shui">癸</span><i>／</i><span class="b w-huo">午</span><span class="b w-shui">子</span><span class="b w-huo">午</span><span class="b w-shui">亥</span></span>（正科）；<span class="gz-run"><span class="a w-shui">癸</span><span class="a w-mu">甲</span><span class="a w-jin">辛</span><span class="a w-shui">壬</span><i>／</i><span class="b w-tu">丑</span><span class="b w-shui">子</span><span class="b w-tu">丑</span><span class="b w-tu">辰</span></span>（税务局科级）</td></tr><tr><td class="nw"><strong>处级</strong></td><td data-lb="现实级别">化用做功（印化杀生身）、或去印得权但拱印分权制不净、或贼捕结构中年不走贼运</td><td data-lb="盲派盘上的常见结构"><span class="gz-run"><span class="a w-tu">戊</span><span class="a w-mu">甲</span><span class="a w-mu">甲</span><span class="a w-huo">丙</span><i>／</i><span class="b w-jin">申</span><span class="b w-shui">子</span><span class="b w-mu">寅</span><span class="b w-mu">寅</span></span>（正处）；<span class="gz-run"><span class="a w-huo">丁</span><span class="a w-shui">壬</span><span class="a w-jin">庚</span><span class="a w-shui">壬</span><i>／</i><span class="b w-shui">亥</span><span class="b w-shui">子</span><span class="b w-tu">辰</span><span class="b w-huo">午</span></span>（处长）</td></tr><tr><td class="nw"><strong>厅级</strong></td><td data-lb="现实级别">成党成势制官/制杀库/制印且大运配合到位（如辰运冲开坐下官库、贼捕结构走贼运）</td><td data-lb="盲派盘上的常见结构"><span class="gz-run"><span class="a w-tu">戊</span><span class="a w-shui">癸</span><span class="a w-jin">庚</span><span class="a w-huo">丁</span><i>／</i><span class="b w-shui">子</span><span class="b w-shui">亥</span><span class="b w-tu">戌</span><span class="b w-tu">丑</span></span>（公安厅长）；<span class="gz-run"><span class="a w-jin">庚</span><span class="a w-shui">壬</span><span class="a w-mu">乙</span><span class="a w-huo">丙</span><i>／</i><span class="b w-mu">寅</span><span class="b w-huo">午</span><span class="b w-jin">酉</span><span class="b w-tu">戌</span></span>（省政法委书记）</td></tr><tr><td class="nw"><strong>省部级及以上</strong></td><td data-lb="现实级别">强大气势制尽官与官之原神、财库制印库/比劫库、印制官杀库或印制食伤制净，且效率极高</td><td data-lb="盲派盘上的常见结构"><span class="gz-run"><span class="a w-tu">戊</span><span class="a w-mu">甲</span><span class="a w-huo">丁</span><span class="a w-mu">甲</span><i>／</i><span class="b w-tu">戌</span><span class="b w-mu">寅</span><span class="b w-mu">卯</span><span class="b w-tu">辰</span></span>（周恩来）；<span class="gz-run"><span class="a w-tu">戊</span><span class="a w-shui">壬</span><span class="a w-mu">乙</span><span class="a w-tu">己</span><i>／</i><span class="b w-tu">辰</span><span class="b w-tu">戌</span><span class="b w-tu">未</span><span class="b w-mu">卯</span></span>（朱镕基）；<span class="gz-run"><span class="a w-tu">戊</span><span class="a w-shui">壬</span><span class="a w-shui">癸</span><span class="a w-shui">壬</span><i>／</i><span class="b w-tu">辰</span><span class="b w-tu">戌</span><span class="b w-huo">巳</span><span class="b w-tu">戌</span></span>（李鹏）</td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">2.3 实职还是虚职、管人还是管钱</span><span class="sub-cnt">4 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table class="has-src"><thead><tr><th>现实情况</th><th>盲派盘上看什么</th><th>出处</th></tr></thead><tbody><tr><td class="nw"><strong>实职实权</strong></td><td data-lb="现实情况">官杀及印星<strong>有根</strong>且与主位关联做功</td><td data-lb="盲派盘上看什么"><span class="src">中级·官命看法</span></td></tr><tr><td data-lb="现实情况"><strong>虚职、名气、退居闲职</strong></td><td data-lb="盲派盘上看什么"><q class="yw"><strong>官杀虚当名气看</strong></q>（无根虚透不主实权，但大运落实时易当官）；大运冲破拱局（如未运冲丑拱不住）则升政协副主席、落为闲职</td><td data-lb="出处"><span class="src">中级·官命看法</span><span class="src">初级·做功方式分类</span></td></tr><tr><td data-lb="现实情况"><strong>管财的行政官 vs 国企老板</strong></td><td data-lb="盲派盘上看什么">⭐<q class="yw"><strong>官戴财帽子，以财为主，以财看象，大多是国有企业家。财戴官帽子，以官为主，以官看象，大多是行政官员，与财有关的官。戴什么帽子就以什么为主。</strong></q></td><td data-lb="出处"><span class="src">中级·官命看法</span></td></tr><tr><td data-lb="现实情况"><strong>管人 vs 被人管</strong></td><td data-lb="盲派盘上看什么"><q class="yw"><strong>日干合年月的官，表示管理与控制的意思，即我要管理、控制；日干合时上的官，表示被管理与被控制的意思。</strong></q></td><td data-lb="出处"><span class="src">中级·正局、反局</span></td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">2.4 正职还是副职</span><span class="sub-cnt">4 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table class="has-src"><thead><tr><th>维度</th><th>盲派规则与命例依据</th><th>出处</th></tr></thead><tbody><tr><td class="nw">⭐ <strong>中神落位</strong></td><td data-lb="维度">主位拱合官杀局，<strong>中神落在宾位（如月支）＝辅佐他人之职（副职）</strong>（例：<span class="gz-run"><span class="a w-shui">壬</span><span class="a w-tu">己</span><span class="a w-mu">乙</span><span class="a w-huo">丁</span><i>／</i><span class="b w-shui">子</span><span class="b w-jin">酉</span><span class="b w-tu">丑</span><span class="b w-tu">丑</span></span>、<span class="gz-run"><span class="a w-jin">庚</span><span class="a w-tu">己</span><span class="a w-mu">甲</span><span class="a w-tu">己</span><i>／</i><span class="b w-shui">子</span><span class="b w-mu">卯</span><span class="b w-tu">辰</span><span class="b w-huo">巳</span></span></td><td data-lb="盲派规则与命例依据"><span class="src">初级·入手方法与命局层次</span><span class="src">中级·官命看法</span></td></tr><tr><td data-lb="维度"><strong>官杀带病、无制化</strong></td><td data-lb="盲派规则与命例依据">月上七杀为忌，天干不透印、又无制杀之食伤，官职不大，为副职（例：<span class="gz-run"><span class="a w-shui">癸</span><span class="a w-mu">乙</span><span class="a w-tu">己</span><span class="a w-tu">己</span><i>／</i><span class="b w-huo">巳</span><span class="b w-mu">卯</span><span class="b w-huo">巳</span><span class="b w-huo">巳</span></span>，副处级）</td><td data-lb="出处"><span class="src">初级·做功方式分类</span></td></tr><tr><td class="nw"><strong>借象而用</strong></td><td data-lb="维度">日主坐禄与月令印库无直接关联，靠年上比肩坐印库借象为权，只能当副手（例：<span class="gz-run"><span class="a w-mu">甲</span><span class="a w-tu">戊</span><span class="a w-mu">甲</span><span class="a w-tu">己</span><i>／</i><span class="b w-tu">辰</span><span class="b w-tu">辰</span><span class="b w-mu">寅</span><span class="b w-huo">巳</span></span>，副乡长、党委副书记）</td><td data-lb="盲派规则与命例依据"><span class="src">高级·职业象法新解·公务员</span></td></tr><tr><td class="nw"><strong>大运明升暗降</strong></td><td data-lb="维度">过河拆桥之局，行运反生被制之宾位官杀，主<q class="yw">实升反降、无实权、十年副职</q>（例：<span class="gz-run"><span class="a w-mu">甲</span><span class="a w-shui">癸</span><span class="a w-jin">辛</span><span class="a w-tu">己</span><i>／</i><span class="b w-huo">午</span><span class="b w-jin">酉</span><span class="b w-mu">卯</span><span class="b w-shui">亥</span></span>，戊寅运由县财政局长调区财政局副局长）</td><td data-lb="盲派规则与命例依据"><span class="src">中级·官命看法</span></td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">2.5 什么部门</span><span class="sub-cnt">7 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table class="has-src"><thead><tr><th>现实部门</th><th>盲派盘上的组合</th><th>出处</th></tr></thead><tbody><tr><td data-lb="现实部门"><strong>检察、法院、法律</strong></td><td data-lb="盲派盘上的组合"><q class="yw">如出现<strong>申、酉两字做功</strong>，一般是检察、法院、法律有关的官职</q>；<strong>比劫羊刃库制印</strong>主公检法（法院院长）；<strong>羊刃合杀</strong>主公检法</td><td data-lb="出处"><span class="src">中级·官命看法</span><span class="src">初级·制局通辨</span></td></tr><tr><td class="nw"><strong>公安</strong></td><td data-lb="现实部门"><q class="yw">如出现<strong>申、酉、丑、寅</strong>字的组合做功，一般与公安部门的官</q>；<strong>七杀合羊刃</strong>为公安系统（申在坐下合卯刃为腰挎枪）；<strong>杀（或杀库）制伤官（或伤官库）</strong>为公检法</td><td data-lb="盲派盘上的组合"><span class="src">中级·官命看法</span><span class="src">初级·制局通辨</span></td></tr><tr><td data-lb="现实部门"><strong>执法部门、实权派、军队</strong></td><td data-lb="盲派盘上的组合"><q class="yw">出现<strong>羊刃与七杀组合</strong>，一般执法部门，实权派或军队部门的官</q>；七杀配羊刃/羊刃库、伤官制杀/杀库、<strong>火金组合</strong>、带<strong>戌土火库</strong>（火药、枪炮）做功，多为军官</td><td data-lb="出处"><span class="src">中级·官命看法</span><span class="src">专题·如何看军官</span><span class="src">高级·职业象法新解·部队军官</span></td></tr><tr><td class="nw"><strong>纪检、实权</strong></td><td data-lb="现实部门"><q class="yw">如出现<strong>伤官与官杀组合</strong>，一般为实权部门或纪检部门</q>；<strong>阳制阴局</strong>（甲丁制辰丑，辰丑为阴暗牢狱）多为公安、检察院或纪检部门</td><td data-lb="盲派盘上的组合"><span class="src">中级·官命看法</span><span class="src">高级·职业象法新解·公务员</span></td></tr><tr><td data-lb="现实部门"><strong>文官、思想文化</strong></td><td data-lb="盲派盘上的组合"><q class="yw"><strong>食神合印（佩印）</strong>为做带有思想文化性的行业。伤官食神旺者易搞文化或文官</q>；口诀：<q class="yw"><strong>伤官泄了羊刃，主文主笔、文官</strong></q></td><td data-lb="出处"><span class="src">中级·官命看法</span></td></tr><tr><td data-lb="现实部门"><strong>财政、税务、银行</strong></td><td data-lb="盲派盘上的组合">财库制印库（管财大官）；财印组合（如年上甲辰财印组合）主财政、税务；<strong>申金</strong>为金融、<strong>食神为财之原神</strong>为银行，且木放金收（卯酉、卯申、寅申、丑未）易为银行</td><td data-lb="出处"><span class="src">中级·官命看法</span><span class="src">高级·职业象法新解·公务员</span><span class="src">高级·职业象法新解·银行工作人员</span></td></tr><tr><td data-lb="现实部门"><strong>政府 vs 党委</strong></td><td data-lb="盲派盘上的组合">月令财星（如戊辰月令）主政府的官而非党的官</td><td data-lb="出处"><span class="src">中级·官命看法</span></td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">2.6 稳不稳、会不会出事</span><span class="sub-cnt">6 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table class="has-src"><thead><tr><th>现实情况</th><th>盲派盘上看什么</th><th>出处</th></tr></thead><tbody><tr><td class="nw"><strong>升官的应期</strong></td><td data-lb="现实情况">原局要制之字在运年受制或虚透、坐下官杀库逢运年刑冲开库（如辰运冲戌库）、合印合官到位</td><td data-lb="盲派盘上看什么"><span class="src">中级·官命看法</span><span class="src">初级·入手方法与命局层次</span></td></tr><tr><td data-lb="现实情况"><strong>坏印、摘官帽丢官</strong></td><td data-lb="盲派盘上看什么"><q class="yw">八字中<strong>印为用代表权力时，怕大运来坏印，坏印则丢官罢职</strong></q>；印戴官帽，大运流年合去官帽（<q class="yw">把官帽子摘了</q>）主丢官</td><td data-lb="出处"><span class="src">中级·官命看法</span></td></tr><tr><td data-lb="现实情况"><strong>反局免职、败落</strong></td><td data-lb="盲派盘上看什么">原局地支被制之神在大运透干无制或受生助，构成<strong>反局</strong>，主丢官、免职、双规或大败（例：<span class="gz-run"><span class="a w-mu">甲</span><span class="a w-huo">丁</span><span class="a w-shui">癸</span><span class="a w-shui">壬</span><i>／</i><span class="b w-huo">午</span><span class="b w-mu">卯</span><span class="b w-jin">酉</span><span class="b w-tu">戌</span></span>，癸酉运反局被免职）</td><td data-lb="出处"><span class="src">初级·入手方法与命局层次</span><span class="src">中级·官命看法</span></td></tr><tr><td data-lb="现实情况"><strong>贪财入狱、坏根</strong></td><td data-lb="盲派盘上看什么">坐下之根或比劫库被运冲坏、官局被运穿破，主因贪财入狱（例：<span class="gz-run"><span class="a w-shui">壬</span><span class="a w-huo">丙</span><span class="a w-shui">壬</span><span class="a w-huo">丁</span><i>／</i><span class="b w-shui">子</span><span class="b w-huo">午</span><span class="b w-tu">辰</span><span class="b w-tu">未</span></span>，庚戌运冲坏辰库因贪入狱；坤造<span class="gz-run"><span class="a w-shui">壬</span><span class="a w-tu">戊</span><span class="a w-tu">己</span><span class="a w-shui">癸</span><i>／</i><span class="b w-tu">辰</span><span class="b w-jin">申</span><span class="b w-shui">亥</span><span class="b w-jin">酉</span></span>，癸卯运坏局贪污坐牢）</td><td data-lb="出处"><span class="src">中级·官命看法</span></td></tr><tr><td data-lb="现实情况"><strong>穿禄损寿、官灾</strong></td><td data-lb="盲派盘上看什么">七杀穿禄（如寅巳穿）主损寿或官灾牢狱；老年穿禄主凶死</td><td data-lb="出处"><span class="src">初级·制局通辨</span><span class="src">初级·做功方式分类</span></td></tr><tr><td class="nw"><strong>官高伤六亲</strong></td><td data-lb="现实情况"><q class="yw"><strong>但凡大富大贵的八字，一般要伤六亲的</strong>。因为这类八字有旺于一方的势，会制去弱的另一方，被制方所主的六亲就不伤则残。</q></td><td data-lb="盲派盘上看什么"><span class="src">初级·做功方式分类</span></td></tr></tbody></table></div></div></details></div></details><details class="sec-card k-liuren" id="三-六壬怎么看" data-kind="liuren" open><summary><span class="sec-tag">六壬</span><span class="sec-ttl">六壬怎么看</span><span class="sec-cnt">5 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><blockquote><p>六壬是<strong>一事一课</strong>：问的是<q class="yw">这次能不能升</q><q class="yw">什么时候调</q>，不是一辈子当多大的官。所以六壬这边没有<q class="yw">几次功几级</q>，看的是<strong>这一次</strong>的前景、升迁、进退、文武、应期。</p></blockquote>
+<details class="sub-card" open><summary><span class="sub-ttl">3.1 主线：日辰虚实</span><span class="sub-ar">›</span></summary><div class="sub-body"><blockquote><p><q class="yw"><strong>欲问前程有与无，日辰虚实定荣枯。临官帝旺干支遇，爵禄峥嵘任帝都。</strong></q><br>注：看事业、官运<strong>以日干支为核心</strong>，日干支上临<strong>日禄、帝旺</strong>，或日干支及其上神<strong>得时令</strong>，都象征事业发达。<strong>日为身，辰为任</strong>，<strong>最忌落空乘空</strong>，干支俱忌刑冲破害。<span class="src">第 21 课二·1</span></p></blockquote>
+<p><strong>对照现实</strong>：日＝这个人，辰＝他的<strong>职位</strong>。日辰旺＝人和位子都稳；辰落空＝位子不实（虚职、挂名、悬而未决）。</p></div></details><details class="sub-card"><summary><span class="sub-ttl">3.2 升迁的标志：引从</span><span class="sub-cnt">3 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><blockquote><p><q class="yw">如遇<strong>初传居干前为引，末传居干后为从</strong>，直此<strong>必升迁官职</strong>。</q><span class="src">第 21 课二·2；毕法赋第 1 法<q class="yw">前后引从升迁吉</q></span></p></blockquote>
+<div class="tw rtable"><table><thead><tr><th>格</th><th>怎么成</th><th>主</th></tr></thead><tbody><tr><td class="nw">前后引从</td><td data-lb="格">初传在日干前、末传在日干后</td><td class="nw">升迁</td></tr><tr><td data-lb="格">拱贵引从天干格</td><td data-lb="怎么成">初末引从日干，且拱住贵人</td><td class="nw">升迁官职</td></tr><tr><td data-lb="格">两贵引从天干格</td><td data-lb="怎么成">初传昼贵、末传夜贵引从</td><td data-lb="主"><strong>上司提拔或两处贵人引荐</strong></td></tr></tbody></table></div>
+<p><strong>对照现实</strong>：1.6 讲的<q class="yw">民主推荐、考察</q>需要有人推、有人保——<q class="yw">两贵引从</q>就是两处有人说话。</p></div></details><details class="sub-card"><summary><span class="sub-ttl">3.3 三传进退</span><span class="sub-ar">›</span></summary><div class="sub-body"><blockquote><p><q class="yw"><strong>三传退间蛇倒拔，三传引进龙飞天。将逢内战官超转，德禄天门名显传。</strong></q><span class="src">第 21 课二·3</span></p></blockquote>
+<p>三传进＝往上走，三传退＝往下走或原地。</p></div></details><details class="sub-card"><summary><span class="sub-ttl">3.4 文职武职、内调外调、应期</span><span class="sub-cnt">5 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><blockquote><p><q class="yw">占<strong>文职以青龙为类神</strong>……<strong>青龙生日为内部调动，日生青龙为外调</strong>……<strong>离日干几位是几年迁，离日支几辰是几月迁升</strong>。</q><span class="src">第 21 课二·4–5</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>现实</th><th>六壬看什么</th></tr></thead><tbody><tr><td>文职（行政、党务、文教）</td><td class="nw"><strong>青龙</strong></td></tr><tr><td>武职（公安、军队、执法）</td><td class="nw"><strong>太常</strong></td></tr><tr><td>本单位内部提拔、调整</td><td>龙常<strong>生日、比日、克日</strong> ⇒ 内调</td></tr><tr><td>交流到别的地方、部门</td><td>日<strong>生、克</strong>龙常 ⇒ 外调</td></tr><tr><td class="nw">几年、几月</td><td>龙常离日干几位＝几年；离日支几辰＝几月</td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">3.5 升迁路上的吉凶格（仕宦章补充）</span><span class="sub-cnt">14 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><blockquote><p><span class="src">通解上 p238–239–254</span></p></blockquote>
+<div class="tw rtable"><table><thead><tr><th>盘上</th><th>断</th></tr></thead><tbody><tr><td data-lb="盘上"><strong>六阳数足</strong>（干支四课三传皆阳）</td><td data-lb="断">凡占皆利公干不利私谋，<strong>有利占官</strong></td></tr><tr><td data-lb="盘上"><strong>鬼乘白虎临日或年命</strong></td><td data-lb="断"><q class="yw"><strong>催官使者</strong></q>，占事业主<strong>升迁发达</strong></td></tr><tr><td class="nw"><strong>日禄临支</strong></td><td data-lb="盘上">权摄不正，屈折于他人，受制于人或<strong>替职于人</strong></td></tr><tr><td data-lb="盘上"><strong>魁度天门</strong>（戊加亥）</td><td class="nw">凡事阻隔不成</td></tr><tr><td data-lb="盘上"><strong>贵临鬼户</strong>（贵塞鬼户）</td><td data-lb="断">鬼贼不出，万事宽</td></tr><tr><td data-lb="盘上"><strong>三传龙化蛇 / 蛇化龙</strong></td><td data-lb="断">龙化蛇不利，<strong>蛇化龙则升达</strong>；大格局要因人而异，注意考察年命</td></tr><tr><td data-lb="盘上"><strong>天乙立卯酉</strong>（励德卦）：日在贵人后为微服，日在贵人前为蹉跎</td><td class="nw">均主淹留</td></tr><tr><td data-lb="盘上"><strong>朱雀临鬼克日干</strong></td><td class="nw">防止被<strong>免职</strong></td></tr><tr><td data-lb="盘上"><strong>三传四课年命生旺</strong> / <strong>死墓绝</strong></td><td data-lb="断">事业远大 / 事业不顺</td></tr><tr><td class="nw"><strong>龙常克下</strong></td><td data-lb="盘上">上下不和，矛盾重重</td></tr><tr><td class="nw"><strong>丁神克龙常</strong></td><td data-lb="盘上">不利事业，会突生灾害是非</td></tr><tr><td data-lb="盘上"><strong>日辰上临官、帝旺</strong>；见<strong>天城（申）、天吏（寅）</strong></td><td data-lb="断">事业发达，<strong>仕途通畅</strong></td></tr><tr><td data-lb="盘上"><strong>将逢内战</strong>（地盘克用，用克天将）</td><td data-lb="断">诸占皆忌，唯占功名有上达之象</td></tr><tr><td data-lb="盘上"><strong>日德加亥</strong>（德入天门）或日禄临天门</td><td class="nw">显达</td></tr></tbody></table></div>
+<p><strong>升迁的应期</strong>：龙常离日干几位是几年，离日支几辰是几月；<strong>受生处是日期，受克处是时辰</strong>。原书例：戊子日卯时占，午为青龙，戊寄巳，午离干一位＝一年，支至午七位＝七个月，午火生在寅，寅上见亥，亥中有壬，当为壬寅日，水克火，当在亥、子时——<strong>一年零七个月的壬寅日亥子时升迁</strong>。<span class="src">通解上 p239</span></p></div></details></div></details><details class="sec-card k-bazi" id="四-案例-盲派真实命例按级别排" data-kind="bazi" open><summary><span class="sec-tag">八字</span><span class="sec-ttl">案例：盲派真实命例按级别排</span><span class="sec-cnt">7 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><blockquote><p>以下命例全部取自盲派课程资料，每例列出干支四柱与核心断语。</p></blockquote>
+<details class="sub-card" open><summary><span class="sub-ttl">村干部（无行政级别，但权大）</span><span class="sub-cnt">1 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><ul><li><strong>乾造</strong>：<code>丁庚丙癸／酉戌辰巳</code> — 戌穿酉、辰戌冲，羊刃库制杀库，坐下官库有权、禄上戴官帽 ⇒ <strong>大洋村村长</strong>，官小权力大，掌管上亿资产<span class="src">中级·官命看法</span></li></ul></div></details><details class="sub-card"><summary><span class="sub-ttl">科级</span><span class="sub-cnt">4 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><ul><li><strong>乾造</strong>：<code>甲丙戊癸／午子午亥</code> — 丙午夹冲一子，冲不净制不掉，官的原神去不净 ⇒ <strong>正科级干部</strong><span class="src">中级·官命看法</span></li><li><strong>坤造</strong>：<code>壬戊己癸／辰申亥酉</code> — 金水气势，亥入辰墓做功力小，甲辰运官合身升官 ⇒ <strong>区卫生局局长（正科）</strong>；后癸卯运坏局贪污坐牢<span class="src">中级·官命看法</span></li><li><strong>乾造</strong>：<code>癸甲辛壬／丑子丑辰</code> — 坐下丑印入辰伤官库，伤官配印为权，无官杀且伤食混杂故官不大 ⇒ <strong>县税务局科级干部</strong><span class="src">高级·职业象法新解·公务员</span></li><li><strong>乾造</strong>：<code>甲丙乙癸／寅子酉未</code> — 寅未包局、子未穿财制印得权，寅主公门，伤官透天无制为病故官不大 ⇒ <strong>组织部副科级、市委办干部</strong><span class="src">高级·职业象法新解·公务员</span></li></ul></div></details><details class="sub-card"><summary><span class="sub-ttl">处级（含县长、局长、副处）</span><span class="sub-cnt">7 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><ul><li><strong>乾造</strong>：<code>戊甲甲丙／申子寅寅</code> — 活木坐禄，年上申杀被子印化泄生身，化杀得权 ⇒ <strong>正处级干部</strong><span class="src">初级·入手方法与命局层次</span><span class="src">中级·官命看法</span></li><li><strong>乾造</strong>：<code>丁壬庚壬／亥子辰午</code> — 食伤结党将午官与丁火制净，成贼捕结构，惜中年不走贼神运 ⇒ <strong>正处级处长</strong><span class="src">初级·入手方法与命局层次</span></li><li><strong>乾造</strong>：<code>乙丁甲丙／未亥午子</code> — 木火有势制亥印得权，但亥未拱印分权制不净 ⇒ <strong>正处级</strong>（县委书记调县级市市委书记）<span class="src">中级·官命看法</span></li><li><strong>乾造</strong>：<code>戊乙甲丁／申卯申卯</code> — 羊刃合杀、时上丁火伤官泄羊刃，卯空不带枪 ⇒ <strong>政法委处长</strong>（文官）<span class="src">中级·官命看法</span></li><li><strong>乾造</strong>：<code>庚己甲己／子卯辰巳</code> — 庚子印带官帽，子辰拱入主位，中神在宾位主副职，壬午癸未运穿冲宾位子印（过河拆桥） ⇒ <strong>常务副县长</strong><span class="src">中级·官命看法</span></li><li><strong>乾造</strong>：<code>甲癸辛己／午酉卯亥</code> — 年上杀带财帽通主位被亥合制，丁丑运穿倒午升<strong>县财政局长</strong>；戊寅运反生午，明升暗降成<strong>副局长无实权</strong><span class="src">中级·官命看法</span></li><li><strong>乾造</strong>：<code>乙己庚庚／巳丑午辰</code> — 杀带财帽、辰土化杀生身、乙酉运合入主位 ⇒ <strong>学校总务处副处长</strong><span class="src">中级·官命看法</span></li></ul></div></details><details class="sub-card"><summary><span class="sub-ttl">厅级</span><span class="sub-cnt">5 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><ul><li><strong>乾造</strong>：<code>戊癸庚丁／子亥戌丑</code> — 金水成势制官杀库戌，丑为比劫羊刃库兼法律公安象，戊辰运辰戌冲开官库 ⇒ <strong>山西省公安厅长（厅级）</strong><span class="src">中级·官命看法</span></li><li><strong>乾造</strong>：<code>庚壬乙丙／寅午酉戌</code> — 木火有势、酉戌穿、寅午戌合火局去酉杀，乙庚合官，丁亥运合印得权 ⇒ <strong>山西省政法委书记（厅级）</strong><span class="src">中级·官命看法</span></li><li><strong>乾造</strong>：<code>乙丙甲甲／未戌子戌</code> — 财星未（兼羊刃库）穿制坐下子印得权，丙戌食神库主文、未主武执法 ⇒ 早年大学教授，后<strong>法院院长、司法局局长（正厅级）</strong><span class="src">中级·官命看法</span><span class="src">初级·制局通辨</span></li><li><strong>乾造</strong>：<code>壬丁辛甲／午未巳午</code> — 官杀重而伤官轻，杀制伤官（捕多贼少），行辛亥、壬子二十年贼运 ⇒ <strong>山西体委主任（厅级）</strong><span class="src">中级·官命看法</span></li><li><strong>乾造</strong>：<code>甲甲戊癸／午戌午亥</code> — 午印合亥财制官原神，午伏吟年上戴杀帽，七杀主军队、劫财主权 ⇒ <strong>军区司令部副部长（正厅级）</strong><span class="src">中级·官命看法</span></li></ul></div></details><details class="sub-card"><summary><span class="sub-ttl">省部级及以上</span><span class="sub-cnt">7 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><ul><li><strong>乾造</strong>：<code>甲戊甲甲／申辰寅子</code> — 子水化申杀合成水局生身，戊辰月令财星主政府之官 ⇒ <strong>副省长、国家计生委主任（正部级）</strong><span class="src">中级·官命看法</span></li><li><strong>乾造</strong>：<code>丙甲乙甲／申午卯申</code> — 乙坐禄合时上正官无杀混，午丙围制年上申金（申主法律） ⇒ <strong>最高人民法院副院长</strong><span class="src">中级·官命看法</span></li><li><strong>乾造</strong>：<code>己己辛甲／卯巳亥午</code> — 木火结党，巳亥冲、午亥暗合将亥伤制尽，官杀制食伤换象得权 ⇒ <strong>组织部长、省委副书记（省部级）</strong><span class="src">初级·制局通辨</span></li><li><strong>乾造</strong>：<code>戊甲辛癸／申寅卯巳</code> — 木火结党，寅冲申、卯合申、巳合申，戊癸食神合印管财 ⇒ <strong>薄一波（国家财政部部长）</strong><span class="src">初级·入手方法与命局层次</span></li><li><strong>乾造</strong>：<code>戊壬乙己／辰戌未卯</code> — 燥土气势制尽辰印库与天干水，时禄卯合戌归主位，财库制印库 ⇒ <strong>朱镕基（国务院总理）</strong><span class="src">中级·官命看法</span></li><li><strong>乾造</strong>：<code>戊壬癸壬／辰戌巳戌</code> — 财库戌冲制比劫库辰，戊癸远合管理控制 ⇒ <strong>李鹏（国务院总理）</strong><span class="src">中级·官命看法</span><span class="src">初级·制局通辨</span></li><li><strong>乾造</strong>：<code>戊甲丁甲／戌寅卯辰</code> — 木与燥土结党，坐下卯印穿制时支辰官杀库，印主权管众多当官之人 ⇒ <strong>周恩来（国务院总理）</strong><span class="src">初级·入手方法与命局层次</span></li></ul></div></details><details class="sub-card"><summary><span class="sub-ttl">军队、公检法</span><span class="sub-cnt">5 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><ul><li><strong>乾造</strong>：<code>甲丁甲甲／申卯申子</code> — 坐下七杀申暗合卯羊刃，羊刃主枪、申为屁股 ⇒ <strong>公安系统（带枪，全家公安）</strong><span class="src">中级·官命看法</span></li><li><strong>乾造</strong>：<code>丁己癸丁／未酉巳巳</code> — 火土成势制酉印，未杀制酉（阴中之阴为犯罪分子），阳制阴＋双巳为枪象 ⇒ <strong>刑警队长</strong><span class="src">中级·官命看法</span></li><li><strong>乾造</strong>：<code>壬丙壬丙／子午辰午</code> — 自坐七杀，子入辰羊刃库，羊刃合杀、杀统财 ⇒ <strong>法院经济庭庭长</strong><span class="src">中级·官命看法</span></li><li><strong>乾造</strong>：<code>戊癸乙己／戌亥巳卯</code> — 财制印得权，戌土火库为火药枪炮、伤官库做功 ⇒ <strong>部队副军级干部</strong><span class="src">专题·如何看军官</span><span class="src">高级·职业象法新解·部队军官</span></li><li><strong>乾造</strong>：<code>辛戊己辛／巳戌未未</code> — 戌未相刑开官杀库，戌为火药库刀枪库 ⇒ <strong>北京总后勤部正师级大校</strong><span class="src">专题·如何看军官</span></li></ul></div></details><details class="sub-card"><summary><span class="sub-ttl">国企、金融</span><span class="sub-cnt">4 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><ul><li><strong>乾造</strong>：<code>乙庚丁辛／巳辰未亥</code> — 月令官杀库带财帽，未中乙印透合庚财，辰墓亥下属多家公司 ⇒ <strong>上市公司董事长（国企，资产40亿）</strong><span class="src">中级·官命看法</span></li><li><strong>乾造</strong>：<code>癸癸庚庚／卯亥午辰</code> — 食伤生财入辰印库，月令亥合主位午官 ⇒ <strong>国有钢铁集团副总</strong><span class="src">中级·官命看法</span></li><li><strong>乾造</strong>：<code>丁己戊丙／未酉子辰</code> — 丙火印主权为单位，申子辰财局替人管钱 ⇒ <strong>银行管财的官</strong><span class="src">中级·官命看法</span></li><li><strong>乾造</strong>：<code>庚乙癸庚／辰酉卯申</code> — 印制食伤制得干净，八字无财抓财源食神 ⇒ <strong>中央银行行长、财政部长（孔祥熙）</strong><span class="src">初级·制局通辨</span></li></ul></div></details></div></details><details class="sec-card k-check" id="五-开盘确认与先断后验" data-kind="check"><summary><span class="sec-tag">问诊</span><span class="sec-ttl">开盘确认与先断后验</span><span class="sec-cnt">6 条</span><span class="sec-ar">›</span></summary><div class="sec-body"><p><strong>开口前只确认下面几件</strong>（盘上看不出来，或是问法不同方法就不同）：</p>
+<div class="tw rtable"><table><thead><tr><th>先确认</th><th>为什么</th><th>不确认会错在哪</th></tr></thead><tbody><tr><td data-lb="先确认"><strong>在什么单位</strong>：机关、事业单位、国企、军队、村里？</td><td data-lb="为什么">1.1：身份不同，<q class="yw">官</q>的含义不同</td><td data-lb="不确认会错在哪">把国企中层断成<q class="yw">处级干部</q>，把村书记断成<q class="yw">科级</q></td></tr><tr><td data-lb="先确认"><strong>问的是哪件事</strong>：能不能升？什么时候升？会不会出事？</td><td data-lb="为什么">八字定上限，六壬断这一次</td><td data-lb="不确认会错在哪">用八字回答<q class="yw">这次能不能提</q>，用六壬回答<q class="yw">一辈子多大官</q>，两头都不准</td></tr></tbody></table></div>
+<p><strong>其余的不要先问，先看盘、先开口，再用对方的反应验证</strong>：</p>
+<div class="tw rtable"><table><thead><tr><th>盘上先看</th><th>先怎么说（一句话，让对方点头或摇头）</th><th>为什么</th></tr></thead><tbody><tr><td data-lb="盘上先看">官星印星与做功格局（现在的层级）</td><td data-lb="先怎么说（一句话，让对方点头或摇头）">“你现在大致在……这个层级。”</td><td data-lb="为什么">断的是<q class="yw">还能升几级</q>，起点不同结论不同</td></tr><tr><td data-lb="盘上先看">部门组合（公检法、军队、纪检、财税、文职）</td><td data-lb="先怎么说（一句话，让对方点头或摇头）">“你在……系统里做事。”</td><td data-lb="为什么">2.5：部门组合要对上；人在教育局，就要换个读法</td></tr><tr><td data-lb="盘上先看">年龄与提拔年限</td><td data-lb="先怎么说（一句话，让对方点头或摇头）">按岁数说窗口：“这几年是你提拔的窗口。”</td><td data-lb="为什么">1.6、1.7：提拔有年限，60 岁退休；55 岁的副处别断<q class="yw">还能到厅级</q></td></tr><tr><td class="nw">正职还是副职</td><td data-lb="盘上先看">“你现在是副职（正职）。”</td><td data-lb="先怎么说（一句话，让对方点头或摇头）">2.4：先核对正副职状态，再看大运有无扶正或明升暗降</td></tr></tbody></table></div>
+<p>⚠️ <strong>分寸</strong>：盘上断得出的先说，别把<q class="yw">断</q>变成<q class="yw">审</q>；对方接不上的，回头检查盘，不要追着解释。</p></div></details><section class="foot-card"><div class="foot-acts"><button id="rdBtn" type="button" class="foot-btn" data-k="官职">☐ 标记为已读</button><a class="foot-btn pri" href="lian.html?ch=gz">马上练这一篇（34 题）›</a></div><div class="pager"><a href="xm.html">‹ 上一篇：相貌</a><a href="kg.html">下一篇：考公考编 ›</a></div></section><div class="ext-links"><span>延伸：</span><a href="https://nevergiveup0618.github.io/mangpai-course/">盲派八字（课程·题库）</a><a href="https://nevergiveup0618.github.io/liuren-course/">六壬神课（课程·案例）</a></div></main><script>(function(){var b=document.getElementById("themeBtn");if(!b)return;var r=document.documentElement;function e(){var t=r.getAttribute("data-theme");if(t)return t;return(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}function p(){b.textContent=e()==="dark"?"☀ 白":"☾ 黑"}b.addEventListener("click",function(){var n=e()==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("xy_theme",n)}catch(x){}p()});p()})();</script><script>
+(function(){
+  var KEY_MODE='ds_study_mode';
+  var cards=[].slice.call(document.querySelectorAll('.sec-card'));
+  var btns=[].slice.call(document.querySelectorAll('.sbtn[data-mode]'));
+  function setSubs(card, openAll){
+    var subs=[].slice.call(card.querySelectorAll('.sub-card'));
+    subs.forEach(function(s, idx){ s.open = openAll ? true : (idx === 0); });
+  }
+  function applyMode(m){
+    btns.forEach(function(b){b.classList.toggle('on',b.dataset.mode===m)});
+    cards.forEach(function(c){
+      var k=c.dataset.kind||'other';
+      var show=true;
+      if(m==='bazi') show=(k==='bazi'||k==='summary');
+      else if(m==='liuren') show=(k==='liuren'||k==='summary');
+      c.dataset.hidden=show?'0':'1';
+      if(show){
+        if(m==='full'){ c.open=true; setSubs(c,true); }
+        else if(m==='bazi'){ c.open=(k==='bazi'); setSubs(c,false); }
+        else if(m==='liuren'){ c.open=(k==='liuren'); setSubs(c,false); }
+        else { c.open=(k==='bazi'||k==='liuren'||k==='core'); setSubs(c,false); }
+      }
+    });
+    var tog=document.getElementById('togAll');
+    if(tog) tog.textContent=(m==='full')?'全部收起':'全部展开';
+    try{localStorage.setItem(KEY_MODE,m)}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){applyMode(b.dataset.mode)})});
+  var tog=document.getElementById('togAll');
+  if(tog){
+    tog.addEventListener('click',function(){
+      var vis=cards.filter(function(c){return c.dataset.hidden!=='1'});
+      var allSubs=[].concat.apply([],vis.map(function(c){return [].slice.call(c.querySelectorAll('.sub-card'))}));
+      var anyClosed=vis.some(function(c){return !c.open})||allSubs.some(function(s){return !s.open});
+      vis.forEach(function(c){c.open=anyClosed});
+      allSubs.forEach(function(s){s.open=anyClosed});
+      tog.textContent=anyClosed?'全部收起':'全部展开';
+    });
+  }
+  var wzq=document.getElementById('wzq');
+  if(wzq){
+    wzq.addEventListener('input',function(){
+      var kw=wzq.value.trim();
+      cards.forEach(function(c){
+        var hit=!kw||c.textContent.indexOf(kw)>=0;
+        c.dataset.hidden=hit?'0':'1';
+        if(kw&&hit) c.open=true;
+      });
+    });
+  }
+  if(btns.length){
+    var init='quick';
+    try{var sv=localStorage.getItem(KEY_MODE);if(sv&&['quick','full','bazi','liuren'].indexOf(sv)>=0)init=sv}catch(e){}
+    if((init==='bazi'&&!cards.some(function(c){return c.dataset.kind==='bazi'}))||
+       (init==='liuren'&&!cards.some(function(c){return c.dataset.kind==='liuren'}))){
+      init='quick';
+    }
+    applyMode(init);
+  }
+  var rb=document.getElementById('rdBtn');
+  if(rb){
+    var k=rb.dataset.k;
+    function g(){try{return JSON.parse(localStorage.getItem('ds-read')||'{}')}catch(e){return{}}}
+    function paint(){
+      var on=!!g()[k];
+      rb.textContent=on?'✓ 已掌握（再点取消）':'☐ 标记为已读';
+      rb.classList.toggle('done',on);
+    }
+    rb.onclick=function(){
+      var r=g(); if(r[k]) delete r[k]; else r[k]=Date.now();
+      try{localStorage.setItem('ds-read',JSON.stringify(r))}catch(e){}
+      paint();
+    };
+    paint();
+  }
+})();
+</script></body></html>

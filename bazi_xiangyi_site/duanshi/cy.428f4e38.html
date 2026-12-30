@@ -1,0 +1,361 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>断事图 · 财运：一个人能挣多少、怎么挣、存不存得住 · 象义随身</title><script>(function(){try{var t=localStorage.getItem("xy_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><style>
+:root{
+  --bg:#f5f2eb; --card:#fffdf9; --ink:#2b2723; --ink2:#59534b; --muted:#8c8478;
+  --line:#e6dfd2; --acc:#a84e36; --acc-soft:#f7ece8; --soft:#efeae0; --th:#f3eee4;
+  --ok:#367550; --ok-soft:#e7f3ec; --bazi:#9c4a32; --liuren:#49598f;
+  --shadow:0 1px 2px rgba(45,35,20,.05), 0 6px 18px rgba(45,35,20,.045);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+    --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+    --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+    --shadow:0 2px 8px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+  --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+  --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+  --shadow:0 2px 8px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;max-width:100%;overflow-x:clip}
+body{
+  margin:0;max-width:100%;overflow-x:clip;background:var(--bg);color:var(--ink);
+  font:15.5px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+main{width:100%;max-width:760px;margin:0 auto;padding:0 16px 88px}
+
+/* 顶栏 */
+.top{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:saturate(1.5) blur(12px);-webkit-backdrop-filter:saturate(1.5) blur(12px);
+  border-bottom:1px solid var(--line);padding:10px 14px;
+  display:flex;gap:8px;align-items:center;
+}
+.top a{color:var(--ink2);text-decoration:none;font-size:13.5px;white-space:nowrap}
+.top b{flex:1;text-align:center;font-size:15px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-act{display:flex;align-items:center;gap:6px;flex:none}
+.top-pill{
+  padding:4px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc)!important;
+  font-size:12px!important;font-weight:600;text-decoration:none;
+}
+.theme-btn{
+  border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);
+  font-size:12px;padding:4px 10px;cursor:pointer;font-family:inherit;white-space:nowrap;
+}
+
+/* 文章抬头 */
+.hero{margin:18px 0 12px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.hero-meta{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.hero small{letter-spacing:.18em;color:var(--acc);font-size:11.5px;font-weight:600}
+.hero-badge{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+.hero h1{margin:4px 0 4px;font-family:"Noto Serif SC",Songti SC,serif;font-size:24px;font-weight:600;letter-spacing:.05em;color:var(--ink);line-height:1.35}
+.hero p{margin:0;color:var(--ink2);font-size:14px;line-height:1.6}
+
+/* 导读折叠条（收起冗长前言） */
+.preface-fold{margin:10px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);overflow:hidden}
+.preface-fold>summary{
+  cursor:pointer;list-style:none;padding:9px 13px;font-size:13px;color:var(--ink2);
+  display:flex;align-items:center;justify-content:space-between;font-weight:500;
+}
+.preface-fold>summary::-webkit-details-marker{display:none}
+.preface-fold>summary::after{content:"展开 ▾";font-size:11.5px;color:var(--muted)}
+.preface-fold[open]>summary::after{content:"收起 ▴"}
+.preface-body{padding:2px 13px 12px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.preface-body blockquote{margin:6px 0 0;padding:0;background:none}
+.preface-body p{margin:6px 0;font-size:13.5px;color:var(--ink2)}
+
+/* 吸顶学习模式条：极简速读 / 完整深读 / 只看八字 / 只看六壬 */
+.study-bar{
+  position:sticky;top:46px;z-index:15;
+  margin:0 -16px 14px;padding:8px 16px;
+  background:color-mix(in srgb,var(--bg) 94%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;
+}
+.study-bar::-webkit-scrollbar{display:none}
+.sbtn{
+  flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:500;cursor:pointer;
+  font-family:inherit;white-space:nowrap;transition:all .15s;
+}
+.sbtn.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.sbtn-sp{margin-left:auto}
+.sbtn-ghost{background:transparent;border-style:dashed;color:var(--muted);font-size:12px}
+
+/* 核心速记卡（置顶高亮） */
+.brief-card{
+  margin:0 0 14px;padding:15px 16px 13px;border-radius:var(--radius);
+  background:var(--card);border:1px solid color-mix(in srgb,var(--acc) 32%,var(--line));
+  border-top:3px solid var(--acc);box-shadow:var(--shadow);
+}
+.brief-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.brief-hd b{font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;color:var(--acc);letter-spacing:.04em}
+.brief-hd span{font-size:11.5px;color:var(--muted)}
+.brief-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.brief-list li{
+  display:flex;align-items:flex-start;gap:9px;font-size:14.5px;line-height:1.68;
+  padding:7px 10px;border-radius:9px;background:var(--soft);color:var(--ink);
+}
+.brief-list li i{
+  flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;
+  display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;
+  background:var(--acc);color:#fff;
+}
+
+/* 可折叠模块卡片 */
+.sec-card{
+  margin:10px 0;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--card);box-shadow:var(--shadow);overflow:hidden;
+}
+.sec-card[data-hidden="1"]{display:none}
+.sec-card>summary{
+  cursor:pointer;list-style:none;padding:13px 15px;
+  display:flex;align-items:center;gap:9px;user-select:none;
+  transition:background .15s;
+}
+.sec-card>summary::-webkit-details-marker{display:none}
+.sec-card>summary:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.sec-card[open]>summary{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 50%,var(--card))}
+.sec-tag{
+  flex:none;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;
+  background:var(--soft);color:var(--ink2);
+}
+.sec-card.k-bazi .sec-tag{background:color-mix(in srgb,var(--bazi) 14%,transparent);color:var(--bazi)}
+.sec-card.k-liuren .sec-tag{background:color-mix(in srgb,var(--liuren) 14%,transparent);color:var(--liuren)}
+.sec-card.k-case .sec-tag{background:var(--ok-soft);color:var(--ok)}
+.sec-ttl{flex:1;min-width:0;font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;font-weight:600;color:var(--ink);line-height:1.4}
+.sec-cnt{flex:none;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sec-ar{flex:none;font-size:16px;color:var(--muted);transition:transform .18s}
+.sec-card[open]>summary .sec-ar{transform:rotate(90deg);color:var(--acc)}
+.sec-body{padding:12px 15px 16px}
+.sec-body>:first-child{margin-top:0}
+.sec-body>:last-child{margin-bottom:0}
+
+/* 正文与表格（紧凑清晰、出处弱化） */
+h2{font-family:"Noto Serif SC",Songti SC,serif;font-size:18px;font-weight:600;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--ink)}
+h3{font-size:15.5px;font-weight:600;margin:20px 0 8px;color:var(--ink);line-height:1.45}
+h3::before{content:"";display:inline-block;width:3.5px;height:13px;border-radius:2px;background:var(--acc);margin-right:7px;vertical-align:-1px;opacity:.8}
+p,li{font-size:15px;line-height:1.78;color:var(--ink);overflow-wrap:anywhere;word-break:break-word;margin:8px 0}
+ul,ol{padding-left:1.3em;margin:8px 0}
+li{margin:4px 0}
+strong{color:var(--ink);font-weight:600}
+blockquote{margin:10px 0;padding:10px 13px;background:var(--soft);border-left:3px solid var(--line);border-radius:0 8px 8px 0;color:var(--ink2)}
+blockquote p,blockquote li{margin:4px 0;font-size:14px;color:var(--ink2);line-height:1.7}
+pre{
+  max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  margin:10px 0;padding:10px 12px;background:var(--soft);border:1px solid var(--line);
+  border-radius:8px;font-family:inherit;font-size:13.5px;line-height:1.7;color:var(--ink);
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre code{font-family:inherit;font-size:inherit;white-space:inherit;background:none;padding:0}
+.src-tag{display:inline-block;font-size:11.5px;color:var(--muted);background:var(--soft);padding:0 6px;border-radius:4px;margin:0 2px;vertical-align:1px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+th{background:var(--th);color:var(--ink2);text-align:left;font-weight:600;font-size:12.5px;white-space:normal}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);min-width:4em;overflow-wrap:anywhere;word-break:break-word}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{min-width:4.5em;font-weight:500}
+table.has-src th:last-child,table.has-src td:last-child{font-size:12px;color:var(--muted);min-width:5.5em;max-width:10em}
+
+/* 手机端多列长表自动转为全宽规则卡：彻底告别 4 列挤成竖条面条 */
+@media (max-width:679px){
+  .tw.rtable{border:0;background:transparent;overflow:visible;margin:8px 0}
+  .tw.rtable table,.tw.rtable tbody{display:block;width:100%}
+  .tw.rtable thead{display:none}
+  .tw.rtable tr{
+    display:block;margin:0 0 8px;padding:10px 12px;
+    background:var(--bg);border:1px solid var(--line);border-radius:11px;
+  }
+  .tw.rtable tr:last-child{margin-bottom:0}
+  .tw.rtable td{
+    display:block;padding:3px 0;border:0;min-width:0!important;max-width:none!important;
+    font-size:14px;line-height:1.68;
+  }
+  .tw.rtable td:first-child{
+    font-size:14.5px;font-weight:600;color:var(--acc);
+    padding:0 0 5px;margin-bottom:4px;border-bottom:1px dashed var(--line);
+  }
+  .tw.rtable td:not(:first-child)::before{
+    content:attr(data-lb);display:inline-block;margin-right:6px;
+    padding:0 6px;border-radius:5px;background:var(--soft);color:var(--ink2);
+    font-size:11px;font-weight:600;vertical-align:1px;
+  }
+  .tw.rtable table.has-src td:last-child{
+    margin-top:4px;padding-top:4px;font-size:11.5px;color:var(--muted);
+  }
+  .tw.rtable table.has-src td:last-child::before{
+    background:transparent;padding:0;color:var(--muted);font-weight:400;content:"出处：";
+  }
+}
+
+/* 二级子节折叠卡（###）：长模块清爽分层，点哪节展哪节 */
+.sub-card{
+  margin:8px 0;border:1px solid var(--line);border-radius:11px;
+  background:var(--card);overflow:hidden;
+}
+.sub-card>summary{
+  cursor:pointer;list-style:none;padding:10px 12px;
+  display:flex;align-items:center;gap:8px;user-select:none;
+  font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.4;
+}
+.sub-card>summary::-webkit-details-marker{display:none}
+.sub-card>summary::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--acc);opacity:.75;flex:none}
+.sub-card>summary .sub-ttl{flex:1;min-width:0}
+.sub-card>summary .sub-cnt{flex:none;font-size:11px;font-weight:400;color:var(--muted)}
+.sub-card>summary .sub-ar{flex:none;font-size:14px;color:var(--muted);transition:transform .16s}
+.sub-card[open]>summary{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 45%,var(--card))}
+.sub-card[open]>summary .sub-ar{transform:rotate(90deg);color:var(--acc)}
+.sub-body{padding:10px 12px 12px}
+.sub-body>:first-child{margin-top:0}
+.sub-body>:last-child{margin-bottom:0}
+
+/* 顶部重要提示条（如医学免责提示） */
+.warn-banner{
+  margin:0 0 12px;padding:9px 13px;border-radius:10px;
+  background:var(--acc-soft);border-left:3.5px solid var(--acc);
+  font-size:13px;line-height:1.6;color:var(--ink2);
+}
+.warn-banner p{margin:0;font-size:13px;color:var(--ink2)}
+
+/* 问诊单搜索框 */
+.wz-sch{margin:0 0 12px}
+.wz-sch input{
+  width:100%;height:42px;border:1px solid var(--line);border-radius:12px;
+  background:var(--card);color:var(--ink);padding:0 14px;font-size:14.5px;outline:0;
+  box-shadow:var(--shadow);
+}
+.wz-sch input:focus{border-color:var(--acc)}
+
+/* 底部行动卡（已读 + 马上刷题 + 上下篇） */
+.foot-card{
+  margin:22px 0 0;padding:16px;border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.foot-acts{display:flex;gap:10px;flex-wrap:wrap}
+.foot-btn{
+  flex:1;min-width:130px;padding:11px 14px;border-radius:11px;font-size:14.5px;font-weight:600;
+  text-align:center;text-decoration:none;cursor:pointer;font-family:inherit;
+  border:1px solid var(--line);background:var(--soft);color:var(--ink);transition:all .15s;
+}
+.foot-btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.foot-btn.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.pager a{font-size:13px;color:var(--ink2);text-decoration:none;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pager a:hover{color:var(--acc)}
+.ext-links{margin:16px 2px 0;font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.ext-links a{color:var(--acc);text-decoration:none}
+</style></head><body><div class="top"><a href="index.html">‹ 断事图</a><b>财运</b><div class="top-act"><a class="top-pill" href="lian.html?ch=cy">练 39 题</a><button type="button" class="theme-btn" id="themeBtn">☾ 黑</button></div></div><main><div class="hero"><div class="hero-meta"><small>断事图</small><span class="hero-badge">39 道自测题</span></div><h1>财运</h1><p>一个人能挣多少、怎么挣、存不存得住</p></div><div class="study-bar" role="toolbar" aria-label="阅读模式"><button type="button" class="sbtn on" data-mode="quick">⚡ 极简速读</button><button type="button" class="sbtn" data-mode="full">完整深读</button><button type="button" class="sbtn" data-mode="bazi">只看八字</button><button type="button" class="sbtn" data-mode="liuren">只看六壬</button><button type="button" class="sbtn sbtn-ghost sbtn-sp" id="togAll">全部展开</button></div><section class="brief-card"><div class="brief-hd"><b>⚡ 核心速记（先抓这 8 条）</b><span>30 秒掌握</span></div><ol class="brief-list"><li><i>1</i><span>**先分钱的来路**：工资、经营、靠本事、体力、投资、偶然所得、家里给的；盲派中正偏财主要看对钱财的心性，钱从哪来要看具体取财方式。</span></li><li><i>2</i><span>**什么当财**：财星本身级别较小；食伤是财的原神（大财）；官杀当财（官统财/财统官或制不干净）级别最大；禄是个人享用之财，喜印忌伤食劫财；墓库喜刑冲开库。</span></li><li><i>3</i><span>**是不是你的**：盲派重宾主与做功，入主位、合回主位或包局一家才是自己的；落宾位多为公家之财或替人打工。</span></li><li><i>4</i><span>**五大取财方式**：经营取财（伤食/财）、风险取财（比劫）、智力取财（主位伤食/木火）、体力取财（比劫禄）、工薪取财（效率不高）；口才跑业务看门户食伤与驿马。</span></li><li><i>5</i><span>**存不存得住**：财星高透无制存不住；财库不开或合闭用不上；禄当财最怕劫财分禄；反局破财。</span></li><li><i>6</i><span>**投资还是赌**：比劫做功主风险取财；赌博中比劫是赢钱之神、伤食是输钱之神，劫财合虚财刑坏功神或禄库相穿易赌输躲债。</span></li><li><i>7</i><span>**破财要连去路一起断**：为兄弟担保破财、被盗破财、手术看病破财、工程纠纷赔钱、错误投资破财。</span></li><li><i>8</i><span>**六壬**：求财重妻财与青龙，旺相无刑克、生日辰则大利；三处见财才是你的；财太旺日干衰担不动；财旺生鬼因财致祸；讨债看三传和日上夹着的字。</span></li></ol></section><details class="sec-card k-common" id="一-常识-钱是怎么回事" data-kind="common"><summary><span class="sec-tag">常识</span><span class="sec-ttl">常识：钱是怎么回事</span><span class="sec-cnt">6 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><details class="sub-card" open><summary><span class="sub-ttl">1.1 钱从哪里来（收入的几种）</span><span class="sub-cnt">7 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table><thead><tr><th>来路</th><th>样子</th><th>特点</th></tr></thead><tbody><tr><td class="nw"><strong>工资薪金</strong></td><td data-lb="来路">每月固定发；奖金、绩效、年终奖</td><td class="nw">稳、有上限</td></tr><tr><td class="nw"><strong>经营所得</strong></td><td data-lb="来路">开店、做生意、个体户</td><td data-lb="样子">有起伏、有风险</td></tr><tr><td class="nw"><strong>劳务、技能</strong></td><td data-lb="来路">接活、设计、咨询、讲课、手艺</td><td data-lb="样子">靠本事，干一份拿一份</td></tr><tr><td class="nw"><strong>投资收益</strong></td><td data-lb="来路">存款利息、理财、股票、基金、房租</td><td class="nw">钱生钱，可亏</td></tr><tr><td class="nw"><strong>偶然所得</strong></td><td data-lb="来路">中奖、彩票、拆迁补偿、赔偿</td><td class="nw">一次性</td></tr><tr><td class="nw"><strong>家里给的</strong></td><td data-lb="来路">继承、父母资助、嫁妆彩礼</td><td class="nw">不靠自己挣</td></tr><tr><td class="nw"><strong>不正当所得</strong></td><td data-lb="来路">赌、贪污、受贿、诈骗、偷</td><td class="nw">有法律风险</td></tr></tbody></table></div>
+<p>💡 <strong>断命要点</strong>：现实里钱分<q class="yw">固定工资</q><q class="yw">经营生意</q><q class="yw">外快偏财</q>，但在盲派八字里，<strong>正财与偏财并不决定财的来源是正是偏，而是表示人对钱财的心性</strong>；钱从哪里来，主要看<strong>哪种取财方式在做功</strong>（见 2.3）<span class="src">中级·十神类象；中级·财命专辑</span>。</p></div></details><details class="sub-card"><summary><span class="sub-ttl">1.2 钱往哪里去</span><span class="sub-cnt">6 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw"><table><thead><tr><th>去路</th><th>样子</th></tr></thead><tbody><tr><td class="nw"><strong>日常开销</strong></td><td class="nw">吃穿住行</td></tr><tr><td class="nw"><strong>大额支出</strong></td><td>买房、买车、装修、婚嫁、教育、看病</td></tr><tr><td class="nw"><strong>人情往来</strong></td><td>送礼、份子钱、请客、借给亲友</td></tr><tr><td class="nw"><strong>还债</strong></td><td>房贷、车贷、信用卡、借款</td></tr><tr><td class="nw"><strong>亏损</strong></td><td>生意亏、投资亏、被骗、被偷、赌输</td></tr><tr><td class="nw"><strong>罚没</strong></td><td>罚款、赔偿、官司</td></tr></tbody></table></div>
+<p>💡 <strong>断命要点</strong>：盲派断<q class="yw">破财</q>很少只说破财，常常带着<strong>为什么破</strong>——<strong>为兄弟担保破财</strong>、<strong>被偷盗破财</strong>、<strong>工程质量被告赔钱</strong>、<strong>手术看病破财</strong>、<strong>错误投资破财</strong>。断破财要连去路一起断。</p></div></details><details class="sub-card"><summary><span class="sub-ttl">1.3 钱的几个量级（大致）</span><span class="sub-cnt">5 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw"><table><thead><tr><th>量级</th><th>现实里大致是</th></tr></thead><tbody><tr><td class="nw"><strong>贫困</strong></td><td>温饱困难、靠救济</td></tr><tr><td class="nw"><strong>工薪</strong></td><td>月收入几千到一两万，够过日子</td></tr><tr><td class="nw"><strong>小康、小富</strong></td><td>有房有车有存款，几十万到几百万资产</td></tr><tr><td class="nw"><strong>富</strong></td><td>几百万到几千万，有产业</td></tr><tr><td class="nw"><strong>大富、巨富</strong></td><td class="nw">亿级以上</td></tr></tbody></table></div>
+<p>⚠️ 各地物价不同：县城的<q class="yw">富</q>和一线城市的<q class="yw">富</q>差一个量级，断量级要结合所在地域与时代背景。</p></div></details><details class="sub-card"><summary><span class="sub-ttl">1.4 存不存得住</span><span class="sub-cnt">4 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw"><table><thead><tr><th>情况</th><th>样子</th></tr></thead><tbody><tr><td class="nw"><strong>会挣会存</strong></td><td>收入稳，有积蓄</td></tr><tr><td class="nw"><strong>挣得多存不住</strong></td><td>花钱大手、爱面子、好赌、爱借人</td></tr><tr><td><strong>账面有钱实际负债</strong></td><td>生意人常见：资产多，但贷款更多</td></tr><tr><td class="nw"><strong>钱被别人花了</strong></td><td>家人花、合伙人卷、被骗</td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">1.5 投资、投机和赌</span><span class="sub-cnt">4 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table><thead><tr><th>类别</th><th>例子</th><th>风险</th></tr></thead><tbody><tr><td class="nw"><strong>储蓄、理财</strong></td><td data-lb="类别">存款、国债、银行理财</td><td class="nw">低</td></tr><tr><td class="nw"><strong>投资</strong></td><td data-lb="类别">股票、基金、房产、入股</td><td class="nw">中到高</td></tr><tr><td class="nw"><strong>投机</strong></td><td data-lb="类别">短线炒股、期货、币圈</td><td class="nw">高</td></tr><tr><td class="nw"><strong>赌博</strong></td><td data-lb="类别">赌场、六合彩、网络赌博</td><td data-lb="例子"><strong>违法</strong>，长期必输</td></tr></tbody></table></div>
+<p>⭐ <strong>投资和赌的分界</strong>：投资是拿本金买会长的东西；赌是拿本金买运气。盲派把股票、期货、博彩都归入<q class="yw"><strong>风险取财</strong></q>，核心看<strong>比劫做功</strong>；但赌博里<q class="yw"><strong>比劫是赢钱之神，伤官食神是输钱之神</strong></q>，原局遇暗中较量、穿坏禄或刑坏功神则十赌九输（见 2.6）。</p></div></details><details class="sub-card"><summary><span class="sub-ttl">1.6 借贷和负债</span><span class="sub-cnt">5 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw"><table><thead><tr><th>类别</th><th>样子</th></tr></thead><tbody><tr><td class="nw"><strong>正规贷款</strong></td><td>房贷、车贷、经营贷、信用卡</td></tr><tr><td class="nw"><strong>民间借贷</strong></td><td>向亲友、向私人借，利息不一</td></tr><tr><td class="nw"><strong>借出去</strong></td><td>借给亲友，<strong>要不回来很常见</strong></td></tr><tr><td class="nw"><strong>高利贷、网贷</strong></td><td>利滚利，容易越陷越深</td></tr><tr><td class="nw"><strong>担保</strong></td><td>替别人担保，别人不还自己还</td></tr></tbody></table></div></div></details></div></details><details class="sec-card k-bazi" id="二-八字怎么对上" data-kind="bazi" open><summary><span class="sec-tag">八字</span><span class="sec-ttl">八字怎么对上</span><span class="sec-cnt">9 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><details class="sub-card" open><summary><span class="sub-ttl">2.1 什么当财</span><span class="sub-cnt">5 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><blockquote><p><q class="yw">盲派命理讲看财富，<strong>并不仅仅只看财星</strong>，八字中<strong>其它的神在特定情况下也可以当财论</strong>。</q><span class="src">中级·财命专辑</span></p></blockquote>
+<div class="tw rtable"><table class="has-src"><thead><tr><th>现实（1.1）</th><th>盘上当财的字</th><th>盲派条件与级别</th><th>出处</th></tr></thead><tbody><tr><td class="nw">生活费、小钱</td><td class="nw"><strong>财星本身</strong></td><td data-lb="现实（1.1）">财为养命之源，指维持基本生活的钱财，<strong>当财富看时级别比较小</strong></td><td class="nw">高级·生意人</td></tr><tr><td data-lb="现实（1.1）">大钱的源头（本事、投资、企业）</td><td class="nw"><strong>食伤当财</strong></td><td data-lb="盘上当财的字">八字无财有食伤，以食伤当财；有财时食伤是财的原神（投资之财）；<strong>级别比财星大</strong>。伤官为谋为经营之财，食神为思想脑力之财（天干食表思想，地支食表企业）</td><td data-lb="盲派条件与级别">中级·财命专辑；高级·生意人</td></tr><tr><td class="nw">巨额财富</td><td class="nw"><strong>官杀当财</strong></td><td data-lb="现实（1.1）">两种条件：①<strong>官统财或财统官</strong>（官多财少财统官、财多官少官统财，财官须相连，或干财支官带象）；②<strong>官杀有制但制服不太好（制不干净）</strong>。官杀是财所生，<strong>财富级别最大</strong></td><td data-lb="盘上当财的字">中级·财命专辑；高级·生意人</td></tr><tr><td data-lb="现实（1.1）">个人享用、俸禄、辛苦钱</td><td class="nw"><strong>禄神当财</strong></td><td data-lb="盘上当财的字">命中占禄无伤食泄，或八字无财时，禄当财看。<strong>喜印生禄，忌伤食劫财</strong>；禄为身体，以禄取财多辛苦</td><td data-lb="盲派条件与级别">中级·财命专辑</td></tr><tr><td data-lb="现实（1.1）">积蓄、大财载体</td><td data-lb="盘上当财的字"><strong>墓库</strong>（财库、官杀库、食伤库）</td><td data-lb="盲派条件与级别"><strong>墓库喜刑冲，冲则为库，不冲则为墓</strong>；财官临库，不刑冲不发</td><td data-lb="出处">笔记·墓库与开库</td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">2.2 是不是你的（宾主与做功）</span><span class="sub-cnt">6 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><blockquote><p>盲派不看日主衰旺与扶抑，核心抓<strong>宾主</strong>与<strong>做功</strong>：日柱、时柱为主位，年柱、月柱为宾位；<q class="yw"><strong>我制归我彼他乡</strong></q>，做功必须与<strong>主位</strong>发生关联，否则白费能量<span class="src">专题·宾主作用</span>。</p></blockquote>
+<div class="tw rtable"><table class="has-src"><thead><tr><th>盘上</th><th>断</th><th>出处</th></tr></thead><tbody><tr><td data-lb="盘上"><strong>入主位墓库 / 合回主位</strong></td><td data-lb="断">财归自己——如双丑官当财俱入主位辰墓，戌运冲开发数亿（<code>乙己壬辛／巳丑辰丑</code>）</td><td data-lb="出处">中级·财命专辑</td></tr><tr><td class="nw"><strong>包局形成</strong></td><td data-lb="盘上"><q class="yw"><strong>凡包局形成，所包之神都可以理解成一家</strong></q>，归自己掌控</td><td data-lb="断">高级·银行工作人员</td></tr><tr><td data-lb="盘上"><strong>财官在月令宾位</strong></td><td data-lb="断">财杀相连落在月令宾位，多表<strong>公家之财</strong>，不是自己私产（<code>戊甲戊丁／子寅辰巳</code>）</td><td data-lb="出处">中级·财命专辑</td></tr><tr><td data-lb="盘上"><strong>财入宾位墓库且不开</strong></td><td data-lb="断">不是自己当老板，是<strong>帮别人打工做销售</strong>（<code>戊丙丁戊／午辰酉申</code>）或经手公家之财（<code>癸辛丁乙／丑酉丑巳</code>）</td><td data-lb="出处">专题·口才与求财；高级·银行工作人员</td></tr><tr><td class="nw"><strong>年禄生劫财</strong></td><td data-lb="盘上">祖上有祖产也会分给兄弟，与自己无缘（<code>戊丙己己／午辰未巳</code>）</td><td data-lb="断">中级·财命专辑</td></tr><tr><td data-lb="盘上"><strong>做功与日柱无关</strong></td><td data-lb="断">宾位自相冲合、与日主/日支无联系，视为废功，赚不到自己手里</td><td data-lb="出处">专题·宾主作用</td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">2.3 怎么挣（五大取财方式，对照常识 1.1）</span><span class="sub-cnt">6 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><blockquote><p><q class="yw">盲派论命，首先要确定一个人的职业，发财命要<strong>定出他如何取财</strong>，这样才对人生有更准确的指导意义。</q><span class="src">中级·财命专辑</span></p></blockquote>
+<div class="tw rtable"><table class="has-src"><thead><tr><th>现实</th><th>盲派取财方式</th><th>盘上看什么</th><th>出处</th></tr></thead><tbody><tr><td data-lb="现实"><strong>开公司、开店、做贸易</strong></td><td class="nw"><strong>经营取财</strong></td><td data-lb="盲派取财方式">伤官、食神或财星做功；<strong>内食神格</strong>（地支食神做功）做企业；<strong>财落年时或财星配印落时上</strong>做功开门店；<strong>伤食配官杀</strong>做多种经营与资本运营</td><td data-lb="盘上看什么">中级·财命专辑</td></tr><tr><td data-lb="现实"><strong>炒股、期货、博彩</strong></td><td class="nw"><strong>风险取财</strong></td><td data-lb="盲派取财方式">主要做功之神是<strong>比肩、劫财</strong>；申金主金融、证券，卯酉/卯申/寅申/丑未一收一放主银行</td><td data-lb="盘上看什么">中级·财命专辑；高级·银行工作人员</td></tr><tr><td data-lb="现实"><strong>咨询、律师、艺术、写作</strong></td><td class="nw"><strong>智力取财</strong></td><td data-lb="盲派取财方式">伤官、食神做功且占主位或与主位做功；或<strong>木火成气势</strong>主文化成名</td><td data-lb="盘上看什么">中级·财命专辑</td></tr><tr><td data-lb="现实"><strong>打工苦干 / 体育演艺</strong></td><td class="nw"><strong>体力取财</strong></td><td data-lb="盲派取财方式"><strong>比肩、劫财、禄神</strong>做功；效率低为普通体力劳动者（工人、农民、木匠），效率高且配伤食、丙丁火或虚透七杀为运动员、演员、歌手</td><td data-lb="盘上看什么">中级·财命专辑</td></tr><tr><td class="nw"><strong>领工资上班</strong></td><td class="nw"><strong>工薪取财</strong></td><td data-lb="现实">食伤（技能）、印（单位）、官杀（被管理）、财（收入）做功，<strong>效率普遍不算高</strong>；天干虚透财星无功则无工资外收入</td><td data-lb="盲派取财方式">中级·财命专辑</td></tr><tr><td data-lb="现实"><strong>跑业务、做销售</strong></td><td class="nw"><strong>口才求财</strong></td><td data-lb="盲派取财方式">食伤落门户或年上生财临驿马，或财星虚透带驿马在年时，多靠嘴皮子到处跑挣钱</td><td data-lb="盘上看什么">专题·口才与求财</td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">2.4 多大</span><span class="sub-cnt">7 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table class="has-src"><thead><tr><th>盘上</th><th>量级</th><th>出处</th></tr></thead><tbody><tr><td class="nw">财星本身做功</td><td data-lb="盘上"><strong>级别较小</strong>（基本生活之财）</td><td class="nw">高级·生意人</td></tr><tr><td data-lb="盘上">食伤当财（制财之原神）</td><td data-lb="量级"><strong>级别比制财大</strong>（如中央银行行长、巨富）</td><td data-lb="出处">中级·财命专辑；高级·生意人</td></tr><tr><td data-lb="盘上">官杀当财（官统财/财统官/制不干净）</td><td data-lb="量级"><strong>财富级别最高</strong>（千万至亿级）</td><td data-lb="出处">中级·财命专辑；高级·生意人</td></tr><tr><td data-lb="盘上">制去<strong>财星与财的原神</strong></td><td data-lb="量级"><strong>超级巨富</strong>（如李嘉诚 <code>戊己庚丁／辰未午亥</code>、奥纳西斯 <code>乙己己庚／巳丑未午</code>）</td><td data-lb="出处">中级·财命专辑</td></tr><tr><td data-lb="盘上"><strong>开库制库</strong>（丑未冲、辰戌冲、丑戌刑）</td><td data-lb="量级"><strong>得库而富</strong>，可达千万至亿万家业</td><td data-lb="出处">笔记·墓库与开库；中级·财命专辑</td></tr><tr><td class="nw"><strong>过河拆桥</strong></td><td data-lb="盘上">日支财生宾位官，官被宾位它字或大运坏掉（流年不算），发大财</td><td data-lb="量级">中级·财命专辑</td></tr><tr><td data-lb="盘上">效率低、功神少、无气势</td><td data-lb="量级">普通工薪或辛苦体力劳动</td><td data-lb="出处">专题·宾主作用</td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">2.5 存不存得住</span><span class="sub-cnt">6 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table class="has-src"><thead><tr><th>现实</th><th>盘上</th><th>出处</th></tr></thead><tbody><tr><td data-lb="现实"><strong>一辈子存不下钱</strong></td><td data-lb="盘上"><strong>财星高透无制</strong>（如 <code>庚乙丁辛／戌酉巳丑</code>，庚辛两财高透无制，存不住钱）</td><td data-lb="出处">专题·口才与求财</td></tr><tr><td data-lb="现实"><strong>家底用不上、归墓而穷</strong></td><td data-lb="盘上"><strong>财库不开</strong>（墓是死的、库是活的；<strong>合闭库</strong>如子丑合闭金库、午未合闭未库，或<strong>穿不能开墓</strong>反而推倒）</td><td data-lb="出处">笔记·墓库与开库</td></tr><tr><td data-lb="现实"><strong>钱被兄弟/外人分走</strong></td><td data-lb="盘上"><strong>禄当财最怕见劫财</strong>，劫财有分禄之意；劫财为忌则易被亲友骗财、拖累</td><td data-lb="出处">中级·财命专辑</td></tr><tr><td data-lb="现实"><strong>钱财败光、由富转贫</strong></td><td data-lb="盘上"><strong>反局</strong>（原局有势而日柱对抗，或大运破坏原局做功结构）</td><td data-lb="出处">专题·宾主作用；中级·财命专辑</td></tr><tr><td data-lb="现实"><strong>吝啬 vs 大方</strong></td><td data-lb="盘上"><strong>正财太重</strong>主吝啬、患得患失；<strong>偏财</strong>主慷慨大方、轻财、投机（正偏财看人对钱的心性）</td><td data-lb="出处">中级·十神类象</td></tr><tr><td data-lb="现实"><strong>赚得多花销也大</strong></td><td data-lb="盘上">官带财却犯三刑，或子午冲财来财去、留不住财</td><td data-lb="出处">专题·口才与求财；高级·银行工作人员</td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">2.6 投资还是赌</span><span class="sub-cnt">4 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><blockquote><p><q class="yw">风险取财的行业最常见的就是股票、期货之类的收入，还有就是博彩、赌博方面的收入。一般而言，风险取财主要做功的神是<strong>比肩、劫财星</strong>。</q><span class="src">中级·财命专辑</span></p></blockquote>
+<div class="tw rtable"><table class="has-src"><thead><tr><th>盘上</th><th>断</th><th>出处</th></tr></thead><tbody><tr><td data-lb="盘上"><strong>比劫做功得力、运助功神</strong></td><td data-lb="断">股票投机发大财（如 <code>戊己癸己／申未巳未</code> 壬戌运炒股发数十亿；<code>辛戊己癸／卯戌亥酉</code> 巳运壬午年炒股发数亿日元）</td><td data-lb="出处">中级·财命专辑</td></tr><tr><td data-lb="盘上"><strong>比劫是赢钱之神，伤食是输钱之神</strong></td><td data-lb="断">赌博看岁运：比劫/财入墓、制住或合住食伤之年赢钱；食神被引动泄比劫之年输钱（<code>戊庚戊丙／子申辰辰</code> 戊辰年输光欠债）</td><td data-lb="出处">中级·财命专辑</td></tr><tr><td data-lb="盘上"><strong>暗中较量、禄与财库相穿</strong></td><td data-lb="断"><strong>赌徒命</strong>：劫财合年上他人财、丑财库与午禄相穿（<code>辛甲丁丙／丑午丑午</code>），以赌博为生，丁丑年丑坏午赌输躲债</td><td data-lb="出处">中级·财命专辑；高级·象的应用</td></tr><tr><td data-lb="盘上"><strong>劫财合虚财且刑坏功神</strong></td><td data-lb="断"><strong>十赌九输</strong>：<code>丁戊癸壬／未申酉戌</code>，丁壬劫财合财喜赌，但未刑戌坏功神，做生意能赚、一赌就输</td><td class="nw">高级·生意人</td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">2.7 借贷、担保与欠债</span><span class="sub-cnt">4 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table class="has-src"><thead><tr><th>现实</th><th>盘上</th><th>出处</th></tr></thead><tbody><tr><td data-lb="现实"><strong>为兄弟担保欠银行钱</strong></td><td data-lb="盘上"><code>癸戊己甲／卯午酉戌</code>，劫财戊为忌，被表兄弟骗过两次；庚辰年劫财年份，为兄弟担保 30 万贷款有去无回，银行找他还款</td><td data-lb="出处">中级·财命专辑</td></tr><tr><td data-lb="现实"><strong>赌博欠债、顶掉生意</strong></td><td data-lb="盘上"><code>壬壬丁辛／辰寅酉丑</code> 庚申年破财数百万、车行顶给别人；<code>辛甲丁丙／丑午丑午</code> 丁丑年赌输外出躲债</td><td data-lb="出处">专题·宾主作用；中级·财命专辑</td></tr><tr><td data-lb="现实"><strong>资金周转困难、欠账</strong></td><td data-lb="盘上"><code>丙癸甲己／辰巳子巳</code> 己丑年天合地合、财重日主合不动，资金周转困难、欠账</td><td data-lb="出处">高级·地产商与建筑商</td></tr><tr><td data-lb="现实"><strong>借用厂商资金滚动、周转不灵跑路</strong></td><td data-lb="盘上">午合旺未库致积压过多，壬午年壬子月周转不灵破财跑路</td><td class="nw">专题·体用</td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">2.8 破财的去路</span><span class="sub-cnt">6 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table class="has-src"><thead><tr><th>去路</th><th>盘上</th><th>出处</th></tr></thead><tbody><tr><td data-lb="去路"><strong>为亲友被骗、担保</strong></td><td data-lb="盘上">劫财为忌发用（<code>癸戊己甲／卯午酉戌</code> 戊寅年为兄弟损财、庚辰年担保损 30 万）</td><td data-lb="出处">中级·财命专辑</td></tr><tr><td class="nw"><strong>为子女花钱</strong></td><td data-lb="去路"><code>丁丙庚丁／未午申丑</code> 壬寅运申寅冲，寅生午火官星，为子女花钱</td><td data-lb="盘上">中级·财命专辑</td></tr><tr><td class="nw"><strong>生病手术破财</strong></td><td data-lb="去路"><code>庚乙丁辛／戌酉巳丑</code> 丙戌年酉戌穿、丑戌刑坏伤官，妇科手术破财</td><td data-lb="盘上">专题·口才与求财</td></tr><tr><td class="nw"><strong>被偷盗破财</strong></td><td data-lb="去路"><code>戊丙己己／午辰未巳</code> 禄作财逢庚辰年辰土劫财泄禄，被盗破财</td><td data-lb="盘上">中级·财命专辑</td></tr><tr><td data-lb="去路"><strong>工程事故 / 质量纠纷赔钱</strong></td><td data-lb="盘上"><code>丁戊癸壬／未申酉戌</code> 己丑年财库犯三刑，工程质量被告赔钱；<code>甲庚甲丁／辰午寅卯</code> 丁亥年工地事故赔钱百余万</td><td data-lb="出处">高级·生意人；高级·地产商与建筑商</td></tr><tr><td class="nw"><strong>错误投资破财</strong></td><td data-lb="去路"><code>丁戊甲乙／未申戌亥</code> 甲辰运反局，丁亥年投资破财上千万</td><td data-lb="盘上">高级·地产商与建筑商</td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">2.9 什么时候（大运流年与开库应期）</span><span class="sub-cnt">3 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table class="has-src"><thead><tr><th>规则</th><th>出处</th></tr></thead><tbody><tr><td data-lb="规则"><strong>开库应期</strong>：大运、流年逢冲刑开库（<strong>直开</strong>如丑未冲、辰戌冲、丑戌刑、未戌刑；<strong>旁开</strong>冲所墓之神；<strong>开天库/天引</strong>虚透引出）或<q class="yw"><strong>库到</strong></q>即为发财应期</td><td data-lb="出处">笔记·墓库与开库</td></tr><tr><td data-lb="规则"><strong>功神到位 / 虚实应期</strong>：原局制取做功之神大运到位、或财官从库中引出受制之运发财</td><td data-lb="出处">中级·财命专辑</td></tr><tr><td data-lb="规则"><strong>破财应期</strong>：大运流年形成<strong>反局</strong>、合绊功神、穿坏功神或禄神、劫财夺财之时</td><td data-lb="出处">中级·财命专辑；高级·生意人</td></tr></tbody></table></div></div></details></div></details><details class="sec-card k-liuren" id="三-六壬怎么看" data-kind="liuren" open><summary><span class="sec-tag">六壬</span><span class="sec-ttl">六壬怎么看</span><span class="sec-cnt">5 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><blockquote><p>六壬占的是<strong>这一次</strong>：这笔钱求不求得到、借不借、讨不讨得回。</p></blockquote>
+<details class="sub-card" open><summary><span class="sub-ttl">3.1 主线</span><span class="sub-cnt">9 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><blockquote><p><q class="yw">占求财，一定要<strong>重视妻财与青龙</strong>，因为<strong>青龙为财帛之神</strong>，喜龙居<strong>旺相之地无刑克</strong>，并<strong>生日辰</strong>则求财大利。</q><span class="src">通解上 p239</span></p></blockquote>
+<div class="tw rtable"><table class="has-src"><thead><tr><th>盘上</th><th>断</th><th>出处</th></tr></thead><tbody><tr><td data-lb="盘上">干上、支上、命上<strong>三处见财</strong>又旺相</td><td data-lb="断">求财大获；只有支上一处未必是你的</td><td data-lb="出处">通解上 p239</td></tr><tr><td data-lb="盘上">传财太旺、日干衰弱</td><td data-lb="断"><strong>求之不得</strong>（担不动）</td><td data-lb="出处">通解上 p239-240</td></tr><tr><td data-lb="盘上">⭐ 财旺生起日干之鬼</td><td class="nw"><strong>因财致祸</strong></td><td class="nw">同上</td></tr><tr><td class="nw">兄弟爻过旺</td><td class="nw">最忌，分夺</td><td class="nw">同上</td></tr><tr><td class="nw">三传顺克</td><td class="nw">求财大获</td><td class="nw">同上</td></tr><tr><td data-lb="盘上">末传生初传之财</td><td class="nw">有人暗中帮助</td><td class="nw">同上</td></tr><tr><td data-lb="盘上">初中空亡、末传见财禄长生</td><td data-lb="断"><q class="yw">进步艰难喜末吉</q></td><td data-lb="出处">通解上 p239</td></tr><tr><td data-lb="盘上">传中财都空陷，日下坐财</td><td data-lb="断"><q class="yw">避难之财坐身下</q></td><td class="nw">同上</td></tr><tr><td class="nw">应期</td><td data-lb="盘上">以末传为主，看末传所合之支</td><td data-lb="断">通解上 p241</td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">3.2 借钱、还债、讨债</span><span class="sub-cnt">9 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table class="has-src"><thead><tr><th>课例</th><th>断</th><th>出处</th></tr></thead><tbody><tr><td class="nw">例5</td><td data-lb="课例"><strong>不宜借贷求财</strong>，须防拆借还债、账目不明</td><td class="nw">借钱还债格</td></tr><tr><td class="nw">例10</td><td data-lb="课例">尽力生财却像<strong>替人还债</strong></td><td class="nw">取还魂债格</td></tr><tr><td class="nw">例2</td><td data-lb="课例">财多反而担不起，强取反费己财</td><td class="nw">三传财太过格</td></tr><tr><td class="nw">例20</td><td data-lb="课例">财到宜速取，缓则反祸</td><td class="nw">求财急取格</td></tr><tr><td class="nw">例21</td><td data-lb="课例">危中取财，能取到但有惊险</td><td class="nw">危中取财格</td></tr><tr><td class="nw">⭐ 例22</td><td data-lb="课例"><strong>三传和日上夹着的字就是要讨的钱</strong>；末传归禄逢合，终究讨得回</td><td data-lb="断">通解下 p289</td></tr><tr><td class="nw">⭐ 例24</td><td data-lb="课例">对方不是故意赖账，是<strong>好赌好酒败了家</strong>，要<strong>卖房子才还得上</strong>，还不满全数</td><td data-lb="断">通解下 p293</td></tr><tr><td class="nw">例135</td><td data-lb="课例">为点钱把鬼喂大了，<strong>因财致祸、被人诬告</strong></td><td class="nw">末助初鬼格</td></tr><tr><td class="nw">例168</td><td class="nw"><strong>求财招祸</strong></td><td class="nw">谒求祸出格</td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">3.3 交车十法与几种险财</span><span class="sub-cnt">16 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><blockquote><p><q class="yw"><strong>交车十法损益配，喜遇生合悉破碎。</strong></q>交车格＝<strong>日干与支上神相合、日支与干上神相合</strong>，主交关交易合作，最利合作合谋。<span class="src">通解上 p240</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>种类</th><th>断</th></tr></thead><tbody><tr><td class="nw">长生合</td><td class="nw">宜合本经营</td></tr><tr><td class="nw">财合</td><td>宜交关取财、财相交涉</td></tr><tr><td class="nw">脱合</td><td>不宜交涉，各怀相脱之意</td></tr><tr><td class="nw">害合</td><td>彼此合谋，暗中相害</td></tr><tr><td class="nw">空合</td><td><strong>先好后恶，有始无终</strong></td></tr><tr><td class="nw">刑合</td><td class="nw">和美中出争竞</td></tr><tr><td class="nw"><strong>冲合</strong></td><td class="nw"><strong>先合后离</strong></td></tr><tr><td class="nw">克合</td><td>交涉中生出争讼，笑里藏刀</td></tr><tr><td class="nw">三交合</td><td>必有奸私，或涉及两三事</td></tr></tbody></table></div>
+<div class="tw rtable"><table class="has-src"><thead><tr><th>见到</th><th>断</th><th>出处</th></tr></thead><tbody><tr><td data-lb="见到"><strong>鬼财险出</strong>：三传作鬼，仅中传一财从危险中得出</td><td data-lb="断">得也不安稳，多为不正之财；财临玄武更验</td><td data-lb="出处">通解上 p240</td></tr><tr><td class="nw">传财化鬼</td><td data-lb="见到">三传皆财而生起日干之鬼，要小心</td><td class="nw">同上</td></tr><tr><td data-lb="见到"><strong>绝财</strong>（财坐绝乡）</td><td class="nw">宜结绝财物</td><td class="nw">同上</td></tr><tr><td data-lb="见到"><strong>入墓</strong>（财坐墓地）</td><td data-lb="断">财难得而有忧虑</td><td class="nw">同上</td></tr><tr><td class="nw">玄武</td><td class="nw">防破耗、盗失</td><td class="nw">同上</td></tr><tr><td data-lb="见到">青龙坐生旺之地</td><td class="nw">发财之象</td><td class="nw">同上</td></tr><tr><td class="nw">财乘丁马</td><td data-lb="见到">忌庚辛；壬癸日见丁则看事类</td><td class="nw">同上</td></tr></tbody></table></div>
+<blockquote><p><q class="yw"><strong>奇仪周遍枯木荣，闭口昴星皆不成。网罗任信空费力，成期须将末合详。</strong></q><span class="src">通解上 p241</span><br>三奇、六仪、一旬周遍＝吉；<strong>闭口课、昴星课＝求财不成</strong>；罗网课、伏吟自任课、自信课＝白费力气；<strong>得财时间看末传所合之支</strong>。</p></blockquote></div></details><details class="sub-card"><summary><span class="sub-ttl">3.4 这笔财是什么性质的（财爻乘将）</span><span class="sub-cnt">10 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><blockquote><p><span class="src">通解上 p241</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>财爻乘</th><th>财的性质</th></tr></thead><tbody><tr><td class="nw"><strong>天乙</strong></td><td>田宅、牛马，或桥梁、远处之财</td></tr><tr><td class="nw">螣蛇</td><td>忧疑、惊恐、营运之财，及赏赐</td></tr><tr><td class="nw">朱雀</td><td>闹市、口舌之财，及文字、交易</td></tr><tr><td class="nw"><strong>六合</strong></td><td>买卖、和合之财</td></tr><tr><td class="nw">勾陈</td><td>鱼盐、田土之财及文书印信</td></tr><tr><td class="nw"><strong>天空</strong></td><td class="nw"><strong>虚诈之财</strong></td></tr><tr><td class="nw">白虎</td><td>道路、死丧、屠宰之财</td></tr><tr><td class="nw">太常</td><td>衣服、医药、借贷之财</td></tr><tr><td class="nw">玄武</td><td>楼台、仓廪之财，<strong>防从中阻隔</strong></td></tr><tr><td class="nw">天后</td><td>水利及酒醋之财，或出自妇女、妻妾</td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">3.5 借贷与买卖</span><span class="sub-cnt">6 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><p><strong>借贷</strong>：先辨日辰刚柔，<strong>刚日看日上神，柔日看辰上神</strong>。</p>
+<div class="tw"><table><thead><tr><th>乘</th><th>断</th></tr></thead><tbody><tr><td class="nw">丑、寅乘吉将</td><td class="nw">主借得</td></tr><tr><td class="nw">巳、午将吉</td><td class="nw">迟缓终得</td></tr><tr><td class="nw">酉、戌</td><td class="nw">目下即得</td></tr><tr><td class="nw">亥、子</td><td class="nw">妇人阻</td></tr><tr><td class="nw">卯、辰</td><td class="nw">男子嗔</td></tr><tr><td class="nw">未、申</td><td class="nw">无望</td></tr></tbody></table></div>
+<p>类神见财旺则不拘此例。<span class="src">通解上 p241</span></p>
+<p><strong>买卖</strong>：<q class="yw">物与日辰无克害，买卖皆宜索必通……<strong>有之旺相宜商贾，休废空亡妄用功</strong>。</q><span class="src">《心镜》，引于通解上买卖章 p242</span></p></div></details></div></details><details class="sec-card k-case" id="四-案例" data-kind="case"><summary><span class="sec-tag">案例</span><span class="sec-ttl">案例</span><span class="sec-cnt">2 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><details class="sub-card" open><summary><span class="sub-ttl">八字（盲派真实命例）</span><span class="sub-cnt">12 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><p><strong>禄当财、工薪与外快</strong></p>
+<ul><li><strong>乾造 <code>癸戊庚壬／未午申午</code></strong>：无财以申禄当财，癸丑运丑未冲开财库、护申禄，做保健品从穷光蛋发成千万富翁<span class="src">中级·财命专辑</span></li><li><strong>坤造 <code>戊壬戊壬／申戌午戌</code></strong>：火燥土克申金食神效率不高，技能被单位重用，工薪族；天干财星虚透无功，无工资外收入<span class="src">中级·财命专辑</span></li><li><strong>乾造 <code>壬丁癸乙／子未亥卯</code></strong>：亥卯未食神局制未效率较低，食神为工资、丁财为外快，壬午年丁壬合得工资外收入两万元<span class="src">中级·财命专辑</span></li></ul>
+<p><strong>官杀当财与巨富</strong></p>
+<ul><li><strong>乾造 <code>乙己壬辛／巳丑辰丑</code></strong>：官多财少财统官，双丑官当财俱入主位辰库，戌运冲开辰墓发财数亿<span class="src">中级·财命专辑</span></li><li><strong>乾造 <code>戊己庚丁／辰未午亥</code>（李嘉诚）</strong>：火与燥土成势去亥水（财与财之原神），午亥合多种经营与资本运营，超级巨富<span class="src">中级·财命专辑</span></li><li><strong>乾造 <code>庚乙癸庚／辰酉卯申</code></strong>：卯申合、乙庚合把食神（财之原神）制干净，中央银行行长、财政部长，本人巨富<span class="src">中级·财命专辑</span></li></ul>
+<p><strong>存不住、被盗、担保与破财</strong></p>
+<ul><li><strong>坤造 <code>庚乙丁辛／戌酉巳丑</code></strong>：庚辛两财高透无制，一辈子存不下钱；丙戌年酉戌穿、丑戌刑坏伤官，妇科手术破财<span class="src">专题·口才与求财</span></li><li><strong>坤造 <code>戊丙己己／午辰未巳</code></strong>：午禄当财紧贴劫财，祖产分给兄弟；庚辰年辰土劫财泄禄被偷盗破财，因大运吉破案追回部分<span class="src">中级·财命专辑</span></li><li><strong>乾造 <code>癸戊己甲／卯午酉戌</code></strong>：禄克食神发财数百万，但戊劫财为忌，被表兄弟骗两次，庚辰年为兄弟担保 30 万贷款有去无回<span class="src">中级·财命专辑</span></li></ul>
+<p><strong>炒股与赌博</strong></p>
+<ul><li><strong>乾造 <code>戊己癸己／申未巳未</code></strong>：去印中劫财干净，劫财做功风险取财，壬戌运炒股发财数十亿元<span class="src">中级·财命专辑</span></li><li><strong>乾造 <code>戊庚戊丙／子申辰辰</code></strong>：做塑料生意赚钱，但好博彩；比劫赢、伤食输，甲子/乙丑/丁卯年赢钱，丙寅/戊辰年食神泄比劫输光欠债<span class="src">中级·财命专辑</span></li><li><strong>乾造 <code>辛甲丁丙／丑午丑午</code></strong>：劫财合年上他人财，丑财库与午禄相穿，一生以赌为生，丁丑年丑坏午赌输外出躲债<span class="src">中级·财命专辑</span></li></ul></div></details><details class="sub-card"><summary><span class="sub-ttl">六壬（题号对应六壬神课课例）</span><span class="sub-cnt">5 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><ul><li>例1–21 求财各格</li><li>例22 讨旧年欠款</li><li>例24 索债：对方要卖房才还得上</li><li>例118 钱像流水接连耗、抓不住</li><li>例135、168 因财致祸、求财招祸</li></ul></div></details></div></details><details class="sec-card k-check" id="五-开盘确认与先断后验" data-kind="check"><summary><span class="sec-tag">问诊</span><span class="sec-ttl">开盘确认与先断后验</span><span class="sec-cnt">5 条</span><span class="sec-ar">›</span></summary><div class="sec-body"><p><strong>开口前只确认下面几件</strong>（盘上看不出来，或是问法不同方法就不同）：</p>
+<div class="tw rtable"><table><thead><tr><th>先确认</th><th>为什么</th><th>不确认会错在哪</th></tr></thead><tbody><tr><td class="nw"><strong>在哪个城市</strong></td><td data-lb="先确认">1.3：量级随地方变</td><td data-lb="为什么">县城的富说成一线城市的富</td></tr><tr><td data-lb="先确认"><strong>问的是长期还是这一笔</strong></td><td data-lb="为什么">长期看八字，这一笔用六壬</td><td data-lb="不确认会错在哪">用八字断一笔交易</td></tr></tbody></table></div>
+<p><strong>其余的不要先问，先看盘、先开口，再用对方的反应验证</strong>：</p>
+<div class="tw rtable"><table><thead><tr><th>盘上先看</th><th>先怎么说（一句话，让对方点头或摇头）</th><th>为什么</th></tr></thead><tbody><tr><td data-lb="盘上先看">取财方式（工薪、经营、智力、体力、风险）</td><td data-lb="先怎么说（一句话，让对方点头或摇头）">“你的钱主要是靠工资（经营/技术）来的。”</td><td data-lb="为什么">2.3：取财方式不同，别给普通工薪效率的盘断<q class="yw">发大财</q></td></tr><tr><td data-lb="盘上先看">宾主归属（家里底子、公财还是私财）</td><td data-lb="先怎么说（一句话，让对方点头或摇头）">“家里给过你一份底子（或经手公家钱多）。”</td><td data-lb="为什么">2.2：先分宾主，别把公家或家里的钱当本人挣的</td></tr><tr><td data-lb="盘上先看">钱上的漏洞（财虚透无制、劫财为忌、反局）</td><td data-lb="先怎么说（一句话，让对方点头或摇头）">“钱上有一处漏洞，容易为亲友或高风险投资破耗。”</td><td data-lb="为什么">2.5、2.6、2.7：只看收入会漏了破财去路</td></tr></tbody></table></div>
+<p>⚠️ 断出<q class="yw">好赌</q><q class="yw">非法得财</q>时<strong>别当面扣帽子</strong>，可以说<q class="yw">这几年钱上有风险，别碰高风险的东西</q>。</p></div></details><section class="foot-card"><div class="foot-acts"><button id="rdBtn" type="button" class="foot-btn" data-k="财运">☐ 标记为已读</button><a class="foot-btn pri" href="lian.html?ch=cy">马上练这一篇（39 题）›</a></div><div class="pager"><a href="jt.html">‹ 上一篇：进退去留</a><a href="gs.html">下一篇：公司经营 ›</a></div></section><div class="ext-links"><span>延伸：</span><a href="https://nevergiveup0618.github.io/mangpai-course/">盲派八字（课程·题库）</a><a href="https://nevergiveup0618.github.io/liuren-course/">六壬神课（课程·案例）</a></div></main><script>(function(){var b=document.getElementById("themeBtn");if(!b)return;var r=document.documentElement;function e(){var t=r.getAttribute("data-theme");if(t)return t;return(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}function p(){b.textContent=e()==="dark"?"☀ 白":"☾ 黑"}b.addEventListener("click",function(){var n=e()==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("xy_theme",n)}catch(x){}p()});p()})();</script><script>
+(function(){
+  var KEY_MODE='ds_study_mode';
+  var cards=[].slice.call(document.querySelectorAll('.sec-card'));
+  var btns=[].slice.call(document.querySelectorAll('.sbtn[data-mode]'));
+  function setSubs(card, openAll){
+    var subs=[].slice.call(card.querySelectorAll('.sub-card'));
+    subs.forEach(function(s, idx){ s.open = openAll ? true : (idx === 0); });
+  }
+  function applyMode(m){
+    btns.forEach(function(b){b.classList.toggle('on',b.dataset.mode===m)});
+    cards.forEach(function(c){
+      var k=c.dataset.kind||'other';
+      var show=true;
+      if(m==='bazi') show=(k==='bazi'||k==='summary');
+      else if(m==='liuren') show=(k==='liuren'||k==='summary');
+      c.dataset.hidden=show?'0':'1';
+      if(show){
+        if(m==='full'){ c.open=true; setSubs(c,true); }
+        else if(m==='bazi'){ c.open=(k==='bazi'); setSubs(c,false); }
+        else if(m==='liuren'){ c.open=(k==='liuren'); setSubs(c,false); }
+        else { c.open=(k==='bazi'||k==='liuren'||k==='core'); setSubs(c,false); }
+      }
+    });
+    var tog=document.getElementById('togAll');
+    if(tog) tog.textContent=(m==='full')?'全部收起':'全部展开';
+    try{localStorage.setItem(KEY_MODE,m)}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){applyMode(b.dataset.mode)})});
+  var tog=document.getElementById('togAll');
+  if(tog){
+    tog.addEventListener('click',function(){
+      var vis=cards.filter(function(c){return c.dataset.hidden!=='1'});
+      var allSubs=[].concat.apply([],vis.map(function(c){return [].slice.call(c.querySelectorAll('.sub-card'))}));
+      var anyClosed=vis.some(function(c){return !c.open})||allSubs.some(function(s){return !s.open});
+      vis.forEach(function(c){c.open=anyClosed});
+      allSubs.forEach(function(s){s.open=anyClosed});
+      tog.textContent=anyClosed?'全部收起':'全部展开';
+    });
+  }
+  var wzq=document.getElementById('wzq');
+  if(wzq){
+    wzq.addEventListener('input',function(){
+      var kw=wzq.value.trim();
+      cards.forEach(function(c){
+        var hit=!kw||c.textContent.indexOf(kw)>=0;
+        c.dataset.hidden=hit?'0':'1';
+        if(kw&&hit) c.open=true;
+      });
+    });
+  }
+  if(btns.length){
+    var init='quick';
+    try{var sv=localStorage.getItem(KEY_MODE);if(sv&&['quick','full','bazi','liuren'].indexOf(sv)>=0)init=sv}catch(e){}
+    if((init==='bazi'&&!cards.some(function(c){return c.dataset.kind==='bazi'}))||
+       (init==='liuren'&&!cards.some(function(c){return c.dataset.kind==='liuren'}))){
+      init='quick';
+    }
+    applyMode(init);
+  }
+  var rb=document.getElementById('rdBtn');
+  if(rb){
+    var k=rb.dataset.k;
+    function g(){try{return JSON.parse(localStorage.getItem('ds-read')||'{}')}catch(e){return{}}}
+    function paint(){
+      var on=!!g()[k];
+      rb.textContent=on?'✓ 已掌握（再点取消）':'☐ 标记为已读';
+      rb.classList.toggle('done',on);
+    }
+    rb.onclick=function(){
+      var r=g(); if(r[k]) delete r[k]; else r[k]=Date.now();
+      try{localStorage.setItem('ds-read',JSON.stringify(r))}catch(e){}
+      paint();
+    };
+    paint();
+  }
+})();
+</script></body></html>

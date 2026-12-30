@@ -1,0 +1,354 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>断事图 · 性格：这个人是什么样的人 · 象义随身</title><script>(function(){try{var t=localStorage.getItem("xy_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><style>
+:root{
+  --bg:#f5f2eb; --card:#fffdf9; --ink:#2b2723; --ink2:#59534b; --muted:#8c8478;
+  --line:#e6dfd2; --acc:#a84e36; --acc-soft:#f7ece8; --soft:#efeae0; --th:#f3eee4;
+  --ok:#367550; --ok-soft:#e7f3ec; --bazi:#9c4a32; --liuren:#49598f;
+  --shadow:0 1px 2px rgba(45,35,20,.05), 0 6px 18px rgba(45,35,20,.045);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+    --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+    --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+    --shadow:0 2px 8px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+  --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+  --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+  --shadow:0 2px 8px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;max-width:100%;overflow-x:clip}
+body{
+  margin:0;max-width:100%;overflow-x:clip;background:var(--bg);color:var(--ink);
+  font:15.5px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+main{width:100%;max-width:760px;margin:0 auto;padding:0 16px 88px}
+
+/* 顶栏 */
+.top{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:saturate(1.5) blur(12px);-webkit-backdrop-filter:saturate(1.5) blur(12px);
+  border-bottom:1px solid var(--line);padding:10px 14px;
+  display:flex;gap:8px;align-items:center;
+}
+.top a{color:var(--ink2);text-decoration:none;font-size:13.5px;white-space:nowrap}
+.top b{flex:1;text-align:center;font-size:15px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-act{display:flex;align-items:center;gap:6px;flex:none}
+.top-pill{
+  padding:4px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc)!important;
+  font-size:12px!important;font-weight:600;text-decoration:none;
+}
+.theme-btn{
+  border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);
+  font-size:12px;padding:4px 10px;cursor:pointer;font-family:inherit;white-space:nowrap;
+}
+
+/* 文章抬头 */
+.hero{margin:18px 0 12px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.hero-meta{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.hero small{letter-spacing:.18em;color:var(--acc);font-size:11.5px;font-weight:600}
+.hero-badge{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+.hero h1{margin:4px 0 4px;font-family:"Noto Serif SC",Songti SC,serif;font-size:24px;font-weight:600;letter-spacing:.05em;color:var(--ink);line-height:1.35}
+.hero p{margin:0;color:var(--ink2);font-size:14px;line-height:1.6}
+
+/* 导读折叠条（收起冗长前言） */
+.preface-fold{margin:10px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);overflow:hidden}
+.preface-fold>summary{
+  cursor:pointer;list-style:none;padding:9px 13px;font-size:13px;color:var(--ink2);
+  display:flex;align-items:center;justify-content:space-between;font-weight:500;
+}
+.preface-fold>summary::-webkit-details-marker{display:none}
+.preface-fold>summary::after{content:"展开 ▾";font-size:11.5px;color:var(--muted)}
+.preface-fold[open]>summary::after{content:"收起 ▴"}
+.preface-body{padding:2px 13px 12px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.preface-body blockquote{margin:6px 0 0;padding:0;background:none}
+.preface-body p{margin:6px 0;font-size:13.5px;color:var(--ink2)}
+
+/* 吸顶学习模式条：极简速读 / 完整深读 / 只看八字 / 只看六壬 */
+.study-bar{
+  position:sticky;top:46px;z-index:15;
+  margin:0 -16px 14px;padding:8px 16px;
+  background:color-mix(in srgb,var(--bg) 94%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;
+}
+.study-bar::-webkit-scrollbar{display:none}
+.sbtn{
+  flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:500;cursor:pointer;
+  font-family:inherit;white-space:nowrap;transition:all .15s;
+}
+.sbtn.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.sbtn-sp{margin-left:auto}
+.sbtn-ghost{background:transparent;border-style:dashed;color:var(--muted);font-size:12px}
+
+/* 核心速记卡（置顶高亮） */
+.brief-card{
+  margin:0 0 14px;padding:15px 16px 13px;border-radius:var(--radius);
+  background:var(--card);border:1px solid color-mix(in srgb,var(--acc) 32%,var(--line));
+  border-top:3px solid var(--acc);box-shadow:var(--shadow);
+}
+.brief-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.brief-hd b{font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;color:var(--acc);letter-spacing:.04em}
+.brief-hd span{font-size:11.5px;color:var(--muted)}
+.brief-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.brief-list li{
+  display:flex;align-items:flex-start;gap:9px;font-size:14.5px;line-height:1.68;
+  padding:7px 10px;border-radius:9px;background:var(--soft);color:var(--ink);
+}
+.brief-list li i{
+  flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;
+  display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;
+  background:var(--acc);color:#fff;
+}
+
+/* 可折叠模块卡片 */
+.sec-card{
+  margin:10px 0;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--card);box-shadow:var(--shadow);overflow:hidden;
+}
+.sec-card[data-hidden="1"]{display:none}
+.sec-card>summary{
+  cursor:pointer;list-style:none;padding:13px 15px;
+  display:flex;align-items:center;gap:9px;user-select:none;
+  transition:background .15s;
+}
+.sec-card>summary::-webkit-details-marker{display:none}
+.sec-card>summary:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.sec-card[open]>summary{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 50%,var(--card))}
+.sec-tag{
+  flex:none;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;
+  background:var(--soft);color:var(--ink2);
+}
+.sec-card.k-bazi .sec-tag{background:color-mix(in srgb,var(--bazi) 14%,transparent);color:var(--bazi)}
+.sec-card.k-liuren .sec-tag{background:color-mix(in srgb,var(--liuren) 14%,transparent);color:var(--liuren)}
+.sec-card.k-case .sec-tag{background:var(--ok-soft);color:var(--ok)}
+.sec-ttl{flex:1;min-width:0;font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;font-weight:600;color:var(--ink);line-height:1.4}
+.sec-cnt{flex:none;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sec-ar{flex:none;font-size:16px;color:var(--muted);transition:transform .18s}
+.sec-card[open]>summary .sec-ar{transform:rotate(90deg);color:var(--acc)}
+.sec-body{padding:12px 15px 16px}
+.sec-body>:first-child{margin-top:0}
+.sec-body>:last-child{margin-bottom:0}
+
+/* 正文与表格（紧凑清晰、出处弱化） */
+h2{font-family:"Noto Serif SC",Songti SC,serif;font-size:18px;font-weight:600;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--ink)}
+h3{font-size:15.5px;font-weight:600;margin:20px 0 8px;color:var(--ink);line-height:1.45}
+h3::before{content:"";display:inline-block;width:3.5px;height:13px;border-radius:2px;background:var(--acc);margin-right:7px;vertical-align:-1px;opacity:.8}
+p,li{font-size:15px;line-height:1.78;color:var(--ink);overflow-wrap:anywhere;word-break:break-word;margin:8px 0}
+ul,ol{padding-left:1.3em;margin:8px 0}
+li{margin:4px 0}
+strong{color:var(--ink);font-weight:600}
+blockquote{margin:10px 0;padding:10px 13px;background:var(--soft);border-left:3px solid var(--line);border-radius:0 8px 8px 0;color:var(--ink2)}
+blockquote p,blockquote li{margin:4px 0;font-size:14px;color:var(--ink2);line-height:1.7}
+pre{
+  max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  margin:10px 0;padding:10px 12px;background:var(--soft);border:1px solid var(--line);
+  border-radius:8px;font-family:inherit;font-size:13.5px;line-height:1.7;color:var(--ink);
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre code{font-family:inherit;font-size:inherit;white-space:inherit;background:none;padding:0}
+.src-tag{display:inline-block;font-size:11.5px;color:var(--muted);background:var(--soft);padding:0 6px;border-radius:4px;margin:0 2px;vertical-align:1px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+th{background:var(--th);color:var(--ink2);text-align:left;font-weight:600;font-size:12.5px;white-space:normal}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);min-width:4em;overflow-wrap:anywhere;word-break:break-word}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{min-width:4.5em;font-weight:500}
+table.has-src th:last-child,table.has-src td:last-child{font-size:12px;color:var(--muted);min-width:5.5em;max-width:10em}
+
+/* 手机端多列长表自动转为全宽规则卡：彻底告别 4 列挤成竖条面条 */
+@media (max-width:679px){
+  .tw.rtable{border:0;background:transparent;overflow:visible;margin:8px 0}
+  .tw.rtable table,.tw.rtable tbody{display:block;width:100%}
+  .tw.rtable thead{display:none}
+  .tw.rtable tr{
+    display:block;margin:0 0 8px;padding:10px 12px;
+    background:var(--bg);border:1px solid var(--line);border-radius:11px;
+  }
+  .tw.rtable tr:last-child{margin-bottom:0}
+  .tw.rtable td{
+    display:block;padding:3px 0;border:0;min-width:0!important;max-width:none!important;
+    font-size:14px;line-height:1.68;
+  }
+  .tw.rtable td:first-child{
+    font-size:14.5px;font-weight:600;color:var(--acc);
+    padding:0 0 5px;margin-bottom:4px;border-bottom:1px dashed var(--line);
+  }
+  .tw.rtable td:not(:first-child)::before{
+    content:attr(data-lb);display:inline-block;margin-right:6px;
+    padding:0 6px;border-radius:5px;background:var(--soft);color:var(--ink2);
+    font-size:11px;font-weight:600;vertical-align:1px;
+  }
+  .tw.rtable table.has-src td:last-child{
+    margin-top:4px;padding-top:4px;font-size:11.5px;color:var(--muted);
+  }
+  .tw.rtable table.has-src td:last-child::before{
+    background:transparent;padding:0;color:var(--muted);font-weight:400;content:"出处：";
+  }
+}
+
+/* 二级子节折叠卡（###）：长模块清爽分层，点哪节展哪节 */
+.sub-card{
+  margin:8px 0;border:1px solid var(--line);border-radius:11px;
+  background:var(--card);overflow:hidden;
+}
+.sub-card>summary{
+  cursor:pointer;list-style:none;padding:10px 12px;
+  display:flex;align-items:center;gap:8px;user-select:none;
+  font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.4;
+}
+.sub-card>summary::-webkit-details-marker{display:none}
+.sub-card>summary::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--acc);opacity:.75;flex:none}
+.sub-card>summary .sub-ttl{flex:1;min-width:0}
+.sub-card>summary .sub-cnt{flex:none;font-size:11px;font-weight:400;color:var(--muted)}
+.sub-card>summary .sub-ar{flex:none;font-size:14px;color:var(--muted);transition:transform .16s}
+.sub-card[open]>summary{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 45%,var(--card))}
+.sub-card[open]>summary .sub-ar{transform:rotate(90deg);color:var(--acc)}
+.sub-body{padding:10px 12px 12px}
+.sub-body>:first-child{margin-top:0}
+.sub-body>:last-child{margin-bottom:0}
+
+/* 顶部重要提示条（如医学免责提示） */
+.warn-banner{
+  margin:0 0 12px;padding:9px 13px;border-radius:10px;
+  background:var(--acc-soft);border-left:3.5px solid var(--acc);
+  font-size:13px;line-height:1.6;color:var(--ink2);
+}
+.warn-banner p{margin:0;font-size:13px;color:var(--ink2)}
+
+/* 问诊单搜索框 */
+.wz-sch{margin:0 0 12px}
+.wz-sch input{
+  width:100%;height:42px;border:1px solid var(--line);border-radius:12px;
+  background:var(--card);color:var(--ink);padding:0 14px;font-size:14.5px;outline:0;
+  box-shadow:var(--shadow);
+}
+.wz-sch input:focus{border-color:var(--acc)}
+
+/* 底部行动卡（已读 + 马上刷题 + 上下篇） */
+.foot-card{
+  margin:22px 0 0;padding:16px;border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.foot-acts{display:flex;gap:10px;flex-wrap:wrap}
+.foot-btn{
+  flex:1;min-width:130px;padding:11px 14px;border-radius:11px;font-size:14.5px;font-weight:600;
+  text-align:center;text-decoration:none;cursor:pointer;font-family:inherit;
+  border:1px solid var(--line);background:var(--soft);color:var(--ink);transition:all .15s;
+}
+.foot-btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.foot-btn.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.pager a{font-size:13px;color:var(--ink2);text-decoration:none;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pager a:hover{color:var(--acc)}
+.ext-links{margin:16px 2px 0;font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.ext-links a{color:var(--acc);text-decoration:none}
+</style></head><body><div class="top"><a href="index.html">‹ 断事图</a><b>性格</b><div class="top-act"><a class="top-pill" href="lian.html?ch=xg">练 23 题</a><button type="button" class="theme-btn" id="themeBtn">☾ 黑</button></div></div><main><div class="hero"><div class="hero-meta"><small>断事图</small><span class="hero-badge">23 道自测题</span></div><h1>性格</h1><p>这个人是什么样的人</p></div><div class="study-bar" role="toolbar" aria-label="阅读模式"><button type="button" class="sbtn on" data-mode="quick">⚡ 极简速读</button><button type="button" class="sbtn" data-mode="full">完整深读</button><button type="button" class="sbtn" data-mode="bazi">只看八字</button><button type="button" class="sbtn" data-mode="liuren">只看六壬</button><button type="button" class="sbtn sbtn-ghost sbtn-sp" id="togAll">全部展开</button></div><section class="brief-card"><div class="brief-hd"><b>⚡ 核心速记（先抓这 7 条）</b><span>30 秒掌握</span></div><ol class="brief-list"><li><i>1</i><span>**看哪里**：天干在外表象（外在性格、对外交往），地支在内（内心世界、家人关系）；时柱为门户，也可看对外交际性格。</span></li><li><i>2</i><span>**天干人性**：甲宽仁，乙朴实，丙多言激情，丁神秘多思，戊慢性子，己多疑，庚暴躁固执，辛好面子，壬任性，癸聪明机敏。</span></li><li><i>3</i><span>**十神心性要两面看**：每个十神有用与过重/无制时表现相反；食正伤偏，正偏财主对钱财的心性。</span></li><li><i>4</i><span>**虚透表象**：财虚透表才华、会交往、时上爱打扮；印星时上虚透追潮流；官杀虚透主名气；食神弱不被制主不爱讲话。</span></li><li><i>5</i><span>**具体组合**：禄印相随有福气但懒惰；禄不配印辛苦；禄比旺自我固执；正印为功神被穿心性不好；财多心乱。</span></li><li><i>6</i><span>**盲派五神煞**：只讲禄神、羊刃、墓库、驿马、空亡；驿马逢合则停，所用之神旺相空亡气度宽大超脱。</span></li><li><i>7</i><span>**说具体不说含糊**：懒惰享受、能说会道、好面子能验证，复杂、矛盾说了等于没说。</span></li></ol></section><details class="sec-card k-common" id="一-常识-性格是怎么回事" data-kind="common"><summary><span class="sec-tag">常识</span><span class="sec-ttl">常识：性格是怎么回事</span><span class="sec-cnt">2 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><details class="sub-card" open><summary><span class="sub-ttl">1.1 心理学常用的五个维度</span><span class="sub-cnt">5 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><p>心理学里用得最多的是<q class="yw"><strong>大五人格</strong></q>，把性格分成五个维度，每个维度都是一条连续的线，不是非此即彼：</p>
+<div class="tw rtable"><table><thead><tr><th>维度</th><th>高的一端</th><th>低的一端</th></tr></thead><tbody><tr><td class="nw"><strong>外向性</strong></td><td data-lb="维度">爱热闹、话多、精力足、喜欢人群</td><td data-lb="高的一端">喜静、话少、独处充电</td></tr><tr><td class="nw"><strong>宜人性</strong></td><td data-lb="维度">随和、体贴、信任人、乐于帮忙</td><td data-lb="高的一端">挑剔、多疑、好争、只顾自己</td></tr><tr><td class="nw"><strong>尽责性</strong></td><td data-lb="维度">守规矩、有计划、可靠、自律</td><td data-lb="高的一端">随性、拖延、不守规则</td></tr><tr><td class="nw"><strong>开放性</strong></td><td data-lb="维度">好奇、有想象力、爱新东西、反常规</td><td data-lb="高的一端">务实、保守、喜欢熟悉的东西</td></tr><tr><td class="nw"><strong>情绪稳定性</strong></td><td data-lb="维度">沉得住气、不易焦虑</td><td data-lb="高的一端">易焦虑、易怒、情绪起伏大</td></tr></tbody></table></div>
+<p>⭐ <strong>一个人通常是几个维度的组合</strong>，比如<q class="yw">外向但多疑</q><q class="yw">守规矩但焦虑</q>。</p></div></details><details class="sub-card"><summary><span class="sub-ttl">1.2 几个常识</span><span class="sub-cnt">5 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table><thead><tr><th>常识</th><th>说明</th></tr></thead><tbody><tr><td data-lb="常识"><strong>性格既有天生的一面，也受成长环境影响</strong></td><td data-lb="说明">家庭、经历、职业都会改变一个人</td></tr><tr><td data-lb="常识"><strong>人前人后不一样</strong></td><td data-lb="说明">外人看到的样子和家里的样子常有差别</td></tr><tr><td data-lb="常识"><strong>性格没有绝对好坏</strong></td><td data-lb="说明">多疑的人做审计合适，随和的人做谈判吃亏</td></tr><tr><td data-lb="常识"><strong>同一个特点两面看</strong></td><td data-lb="说明"><q class="yw">固执</q>也是<q class="yw">有主见</q>，<q class="yw">冲动</q>也是<q class="yw">果断</q></td></tr><tr><td data-lb="常识"><strong>具体的才能验证</strong></td><td data-lb="说明"><q class="yw">小气</q><q class="yw">要面子</q><q class="yw">爱打扮</q>能对上；<q class="yw">复杂</q><q class="yw">矛盾</q>说了等于没说</td></tr></tbody></table></div>
+<p>💡 <strong>断命要点</strong>：资料里的十神心性表正好<strong>每个都分<q class="yw">正</q><q class="yw">负</q>两面</strong>（见 2.3），和<q class="yw">同一个特点两面看</q>是一个意思；资料也区分<q class="yw"><strong>天干表象、地支内在</strong></q>（见 2.1），对应<q class="yw">人前人后不一样</q>。</p></div></details></div></details><details class="sec-card k-bazi" id="二-八字怎么对上" data-kind="bazi" open><summary><span class="sec-tag">八字</span><span class="sec-ttl">八字怎么对上</span><span class="sec-cnt">6 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><details class="sub-card" open><summary><span class="sub-ttl">2.1 看哪里：表里与宫位</span><span class="sub-cnt">6 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><blockquote><p><q class="yw">四柱八字中，<strong>天干在外，代表人的表象</strong>，如外部特征、性格表象、容易被外人看出来的显著特点；而<strong>地支在内，代表人的内在</strong>，如内心世界、与家人的关系等，往往是人比较隐蔽的思想与心志。</q><span class="src">初级·四柱宫位取象</span><span class="src">中级·四柱宫位类象</span><br><q class="yw">天干表与外人交往，地支表与家里的关系，<strong>时上为与外人打交道（门户）</strong>，故也可从时上看人的性格。</q><span class="src">中级·四柱宫位类象</span></p></blockquote>
+<div class="tw rtable"><table><thead><tr><th>位置</th><th>管什么（情商与心志）</th><th>对照常识 1.2</th></tr></thead><tbody><tr><td class="nw"><strong>天干</strong></td><td data-lb="位置">外在表象、与外人交往、容易被外人看出的显著特点</td><td class="nw">人前的样子</td></tr><tr><td class="nw"><strong>地支</strong></td><td data-lb="位置">内在思想与心志、与家人的关系</td><td data-lb="管什么（情商与心志）">家里的样子、真实的自己</td></tr><tr><td class="nw"><strong>日支</strong></td><td data-lb="位置"><strong>内心世界</strong>（最亲近）</td><td class="nw">内心真实状态</td></tr><tr><td class="nw"><strong>时柱</strong></td><td data-lb="位置">门户、<strong>交际能力及影响力</strong></td><td data-lb="管什么（情商与心志）">对外交往的性格表现</td></tr><tr><td class="nw"><strong>月柱</strong></td><td class="nw">父母之影响</td><td class="nw">成长环境影响</td></tr><tr><td class="nw"><strong>年柱</strong></td><td class="nw">外部之环境</td><td class="nw">外部大环境</td></tr></tbody></table></div>
+<p><span class="src">中级·四柱宫位类象</span></p>
+<p>⭐ <strong>表里不一怎么看</strong>：例如命局中<strong>正印在天干无伤为喜，但在地支的禄却被穿坏了</strong>，正印代表人的心性，说明此人<q class="yw"><strong>表面上是好人，其实在暗地里什么坏事都做</strong></q><span class="src">初级·四柱宫位取象</span>。</p>
+<p>⭐ <strong>亲缘与近身顺序</strong>：日主与各宫位由近至远依次为：<strong>日支 → 时干 → 时支 → 月干 → 月支 → 年上</strong><span class="src">初级·四柱宫位取象</span>。</p></div></details><details class="sub-card"><summary><span class="sub-ttl">2.2 日干的本性：十天干与地支阴阳</span><span class="sub-cnt">10 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><p><span class="src">中级·干支类象</span></p>
+<div class="tw rtable"><table><thead><tr><th>干</th><th>人性</th><th>形</th></tr></thead><tbody><tr><td class="nw"><strong>甲</strong></td><td data-lb="干">宽仁、磊落、卓立、高贵</td><td class="nw">直</td></tr><tr><td class="nw"><strong>乙</strong></td><td data-lb="干">朴实、善良、柔情、儒雅、仁慈</td><td class="nw">曲</td></tr><tr><td class="nw"><strong>丙</strong></td><td data-lb="干">体恤、正面、<strong>多言</strong>、激情、心思</td><td class="nw">大</td></tr><tr><td class="nw"><strong>丁</strong></td><td data-lb="干">文雅、多思、<strong>神秘</strong>、智慧</td><td class="nw">小</td></tr><tr><td class="nw"><strong>戊</strong></td><td data-lb="干">忠厚、<strong>慢性子</strong>、老成、生硬</td><td class="nw">方</td></tr><tr><td class="nw"><strong>己</strong></td><td data-lb="干">含蓄、谨慎、<strong>多疑</strong></td><td class="nw">平</td></tr><tr><td class="nw"><strong>庚</strong></td><td data-lb="干">刚强、威武、<strong>暴躁</strong>、固执</td><td class="nw">棱角</td></tr><tr><td class="nw"><strong>辛</strong></td><td data-lb="干">通达、柔润、灵动、<strong>好面子</strong></td><td class="nw">致密</td></tr><tr><td class="nw"><strong>壬</strong></td><td data-lb="干">智谋、好动、<strong>任性</strong></td><td class="nw">无规则</td></tr><tr><td class="nw"><strong>癸</strong></td><td data-lb="干">智谋、聪明、机敏、温柔</td><td class="nw">圆润</td></tr></tbody></table></div>
+<p><strong>地支阴阳与人性</strong>：丑酉为阴中之阴，多数丑酉组合与犯罪、黑社会有关；如<strong>辛酉日主见丑时</strong>，阴见阴又入墓，易涉黑社会；但<strong>辛丑日主</strong>为浊中见清，<strong>人性是好的</strong><span class="src">中级·干支类象</span>。</p></div></details><details class="sub-card"><summary><span class="sub-ttl">2.3 十神心性：正面与负面</span><span class="sub-cnt">15 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><p><span class="src">中级·十神类象</span></p>
+<div class="tw rtable"><table><thead><tr><th>十神</th><th>正面心性（有用、有制化）</th><th>负面心性（过重、无制化或起坏作用）</th></tr></thead><tbody><tr><td class="nw"><strong>正印</strong></td><td data-lb="十神">保守正统、内向稳重、喜静不喜动、仁慈宽容、重名节有操守、勤恳耐劳、有宗教心</td><td data-lb="正面心性（有用、有制化）">依赖性强、惰性、随大流、无主见、犹柔寡断、领悟力差、无压力时易懒惰</td></tr><tr><td class="nw"><strong>偏印</strong></td><td data-lb="十神">有思考力与领悟力、敏感灵活、机智心眼多、精明有谋略、有创意、不随大流、严肃孤独</td><td data-lb="正面心性（有用、有制化）">自私、懒惰、冷淡、福薄、挑剔、呆头呆脑、不通人情、无福享受</td></tr><tr><td class="nw"><strong>正官</strong></td><td data-lb="十神">正统守法、规矩传统、高贵文雅、忠孝自制、责任感、正义感、客观理性、刻板严肃</td><td data-lb="正面心性（有用、有制化）">胆小怕事、墨守成规、唯唯诺诺、自卑感</td></tr><tr><td class="nw"><strong>七杀</strong></td><td data-lb="十神">野心、聪慧、权威、志气、闯劲、气魄、严厉、义气、洞察力、感召力、机警敏捷、疾恶如仇</td><td data-lb="正面心性（有用、有制化）">专制独断、霸道匪气、暴力冲动、怨恨恶毒、多疑惊悸、性格深沉、脾气暴烈</td></tr><tr><td class="nw"><strong>正财</strong></td><td data-lb="十神">正当而不思非分、自足、节俭、保守、重情感、珍爱、专一、执着、才气、沟通能力</td><td data-lb="正面心性（有用、有制化）">患得患失、吝啬、不思进取、好逸恶劳、不爱学习</td></tr><tr><td class="nw"><strong>偏财</strong></td><td data-lb="十神">慷慨大方、轻财、善交际、有手段技艺、浪漫多情</td><td data-lb="正面心性（有用、有制化）">非分之想、投机、风流、欲望重、伪装</td></tr><tr><td class="nw"><strong>比肩</strong></td><td data-lb="十神">自尊自信、自主独立、个性果断、冷静亲为、坚持、协同合作</td><td data-lb="正面心性（有用、有制化）">固执、刚愎自用、任性、傲慢、自以为是</td></tr><tr><td class="nw"><strong>劫财</strong></td><td data-lb="十神">胆量、强悍、运作与炒作能力、冒险、冲劲</td><td data-lb="正面心性（有用、有制化）">不通融、吹牛、争强好胜、急切冲动、不合作、嫉妒、侵害抢夺</td></tr><tr><td class="nw"><strong>食神</strong></td><td data-lb="十神">善良温和、厚道内向、文雅涵养、知足大度、体恤、才华感悟、口才、情趣、乐观自由、享乐</td><td data-lb="正面心性（有用、有制化）">（吉神，一般不怕过旺，只怕受克）</td></tr><tr><td class="nw"><strong>伤官</strong></td><td data-lb="十神">想象力、表现力、创意开拓、聪颖、绝活艺术、豪迈激情、生动富变化</td><td data-lb="正面心性（有用、有制化）">叛逆捣蛋、不服管束、好胜夸大、多言自傲、出风头；走极端则放荡尖刻、嫉贤妒能、不守规矩</td></tr></tbody></table></div>
+<p><strong>对照常识 1.1</strong>（⚠️ 配对供参考）：</p>
+<div class="tw"><table><thead><tr><th>大五维度</th><th>十神里接近的</th></tr></thead><tbody><tr><td class="nw">尽责性高</td><td class="nw">正官、正财</td></tr><tr><td class="nw">开放性高</td><td class="nw">伤官、偏印</td></tr><tr><td class="nw">宜人性高</td><td class="nw">食神、正印</td></tr><tr><td class="nw">情绪稳定性低</td><td>七杀、劫财、伤官的负面</td></tr><tr><td class="nw">外向性高</td><td class="nw">丙、偏财</td></tr></tbody></table></div>
+<p><strong>两条重要辨析</strong><span class="src">中级·十神类象</span>：</p>
+<ul><li><strong>伤偏、食正</strong>：食神主专一、专注、用情，为<strong>付出型</strong>；伤官主想象丰富、不受约束、对感情不专一，为<strong>玩乐型</strong>。</li><li><strong>正偏财主心性</strong>：正偏财不表示财的来源偏正，而是表示<strong>人对钱财的心性</strong>（正财保守节俭，偏财慷慨投机）。</li></ul></div></details><details class="sub-card"><summary><span class="sub-ttl">2.4 虚透与表象</span><span class="sub-cnt">6 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table class="has-src"><thead><tr><th>盘上</th><th>性格与表象</th><th>出处</th></tr></thead><tbody><tr><td class="nw"><strong>财星虚透</strong></td><td data-lb="盘上">表才华、才能、会来事、会交往、会说话</td><td data-lb="性格与表象">中级·十神类象；初级·十神类象</td></tr><tr><td data-lb="盘上"><strong>正财虚透在门户（时上）</strong></td><td data-lb="性格与表象">口才好、能说会道，<strong>与人交往真诚</strong>，帮人是真心真意</td><td data-lb="出处">初级·干支配置</td></tr><tr><td data-lb="盘上"><strong>财星虚透在时上</strong></td><td data-lb="性格与表象"><strong>爱打扮、时尚、穿金戴银</strong></td><td data-lb="出处">中级·十神类象</td></tr><tr><td data-lb="盘上"><strong>印星虚透在时上</strong></td><td class="nw"><strong>追求潮流</strong></td><td data-lb="性格与表象">中级·十神类象</td></tr><tr><td class="nw"><strong>官杀虚透</strong></td><td data-lb="盘上"><strong>主名气、名声</strong>（地支七杀则表心力强、有心劲）</td><td data-lb="性格与表象">初级·十神类象；初级·做功的方式</td></tr><tr><td data-lb="盘上"><strong>食神虚透或弱而被制</strong></td><td data-lb="性格与表象">主才华、能说会道；<strong>食神虽弱但不被制，则主不爱讲话</strong></td><td data-lb="出处">初级·十神类象</td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">2.5 几组具体的性格判断</span><span class="sub-cnt">10 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table class="has-src"><thead><tr><th>性格</th><th>盘上</th><th>出处</th></tr></thead><tbody><tr><td data-lb="性格"><strong>有福气、比较懒惰、重享受</strong></td><td data-lb="盘上"><strong>禄印相随</strong>（禄配印为享受）</td><td data-lb="出处">中级·神煞类象</td></tr><tr><td data-lb="性格"><strong>辛苦、亲力亲为</strong></td><td data-lb="盘上"><strong>禄不配印</strong>，禄亲自做功</td><td data-lb="出处">中级·神煞类象</td></tr><tr><td data-lb="性格"><strong>好胜心强、自我、固执、我行我素</strong></td><td class="nw"><strong>禄比旺</strong></td><td class="nw">中级·应期</td></tr><tr><td data-lb="性格"><strong>凶悍、胆大、不计后果、不顾面子</strong></td><td data-lb="盘上"><strong>羊刃</strong>（比劫财更凶悍；有制为执法武人，无制则用偏）</td><td data-lb="出处">中级·神煞类象</td></tr><tr><td data-lb="性格"><strong>心性不好、不走正路</strong></td><td data-lb="盘上"><strong>正印为功神被穿</strong>（若印为闲神则不忌；另须兼看正官是否在主位，不可一概而论）</td><td data-lb="出处">初级·干支合法总论；教材·初级·补充答疑与零散断法</td></tr><tr><td class="nw"><strong>心乱、早辍学</strong></td><td data-lb="性格">年月财旺（尤其女命），诀：<strong>财多心乱</strong></td><td data-lb="盘上">中级·十神类象</td></tr><tr><td data-lb="性格"><strong>清高傲气、不服管束</strong></td><td data-lb="盘上"><strong>伤官高透</strong>且无印星约束</td><td data-lb="出处">高级·婚姻·配偶情况判断</td></tr><tr><td class="nw"><strong>胆小</strong></td><td data-lb="性格">伤官有时亦主胆小</td><td data-lb="盘上">中级·十神类象</td></tr><tr><td data-lb="性格"><strong>激情豪放、性情中人、善演说</strong></td><td class="nw"><strong>丙火</strong>透干有根</td><td data-lb="盘上">中级·干支类象</td></tr><tr><td data-lb="性格"><strong>妻管严、丈夫没脾气</strong></td><td data-lb="盘上">女命夫妻宫印旺泄官</td><td class="nw">初级·婚姻</td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">2.6 盲派五神煞与性格</span><span class="sub-cnt">3 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><p>盲派认为传统命书神煞过多且应验率不高，只讲五个：<strong>禄神、羊刃、墓库、驿马、空亡</strong><span class="src">中级·神煞类象</span>（华盖、孤辰寡宿等盲派资料未专讲）。</p>
+<div class="tw rtable"><table class="has-src"><thead><tr><th>盘上</th><th>性格与状态</th><th>出处</th></tr></thead><tbody><tr><td data-lb="盘上"><strong>驿马</strong>（申子辰见寅午戌，寅午戌见申子辰，巳酉丑见亥卯未，亥卯未见巳酉丑；以年日查，日柱尤明显）</td><td data-lb="性格与状态">主走动、外出、游走、奔忙；<strong>驿马逢合则主停留、不动</strong></td><td data-lb="出处">中级·神煞类象</td></tr><tr><td class="nw"><strong>日支空亡</strong></td><td data-lb="盘上">做事虎头蛇尾、少成多败、无归宿感</td><td data-lb="性格与状态">中级·神煞类象</td></tr><tr><td data-lb="盘上"><strong>所用之神旺相而空亡</strong></td><td data-lb="性格与状态"><strong>性格气度宽大、个性超凡脱俗</strong>，能成就于务虚之事业（佛道、玄学、五术、艺术）</td><td data-lb="出处">中级·神煞类象</td></tr></tbody></table></div></div></details></div></details><details class="sec-card k-liuren" id="三-六壬怎么看" data-kind="liuren" open><summary><span class="sec-tag">六壬</span><span class="sec-ttl">六壬怎么看</span><span class="sec-cnt">12 条</span><span class="sec-ar">›</span></summary><div class="sec-body"><p>六壬是<strong>一事一课</strong>，不专门断人的性格。断课里要知道<strong>对方是什么样的人</strong>时，看对方类神所乘的<strong>天将</strong>：</p>
+<div class="tw"><table><thead><tr><th>天将</th><th>性情（第 9 课、象法速查·天将类象白话）</th></tr></thead><tbody><tr><td class="nw">贵人</td><td>统摄、官贵、裁决</td></tr><tr><td class="nw">螣蛇</td><td>缠绕、虚惊、反复</td></tr><tr><td class="nw">朱雀</td><td>表达、传播、口舌</td></tr><tr><td class="nw">六合</td><td>连接、和合、媒介</td></tr><tr><td class="nw">勾陈</td><td>勾连、迟滞、争讼</td></tr><tr><td class="nw">青龙</td><td class="nw">生发、财喜</td></tr><tr><td class="nw">天空</td><td class="nw">虚无、不实</td></tr><tr><td class="nw">白虎</td><td class="nw">裁伤、刚猛</td></tr><tr><td class="nw">太常</td><td class="nw">承礼、酒食</td></tr><tr><td class="nw">玄武</td><td class="nw">隐秘、欺诈</td></tr><tr><td class="nw">太阴</td><td class="nw">隐匿、精细</td></tr><tr><td class="nw">天后</td><td class="nw">滋养、阴柔</td></tr></tbody></table></div>
+<p>旧版资料的说法：<q class="yw"><strong>地支 = 物理实体（名词），天将 = 属性标签（形容词）</strong>，两者拼接输出具体画面</q><span class="src">附篇 80 · 旧版入门与原理</span>——支神定是什么人，天将定这人的状态与性情。</p></div></details><details class="sec-card k-case" id="四-案例" data-kind="case"><summary><span class="sec-tag">案例</span><span class="sec-ttl">案例</span><span class="sec-ar">›</span></summary><div class="sec-body"><ul><li><strong>坤造：丁未 己酉 辛丑 辛卯</strong>——禄印相随，有福气、比较懒惰享受（丑改辰更懒，因辰酉合）；此造卯酉一冲，故还在做事<span class="src">中级·神煞类象</span>。</li><li><strong>坤造：癸卯 辛酉 辛酉 辛卯</strong>——禄不配印、卯酉冲禄做功，到处做生意赚钱，很辛苦<span class="src">中级·神煞类象</span>。</li><li><strong>乾造：癸卯 丁巳 丁巳 丙午</strong>——禄比旺，好胜心强、很固执、自我、我行我素<span class="src">中级·应期</span>。</li><li><strong>乾造：戊申 甲子 甲寅 丙寅</strong>——丙火主激情、性情中人、豪放、口才好善演说<span class="src">中级·干支类象</span>。</li><li><strong>坤造：丁巳 癸卯 辛卯 壬辰</strong>——月癸时壬食伤高透、伤官合杀，且辰正印被卯穿坏无约束，故性格清高傲气<span class="src">高级·婚姻·配偶情况判断</span>。</li><li><strong>乾造：丙戌 丙申 乙丑 戊寅</strong>（克林顿）——戊财虚透门户，表才气、能说会道<span class="src">初级·八字基础问题</span>。</li><li><strong>乾造：乙卯 己卯 庚辰 乙酉</strong>——原局全是正财，但得到的全是偏财，说明正偏财主心性而非来源；财虚透表才华、会来事、会说话<span class="src">中级·十神类象</span>。</li></ul></div></details><details class="sec-card k-check" id="五-开盘确认与先断后验" data-kind="check"><summary><span class="sec-tag">问诊</span><span class="sec-ttl">开盘确认与先断后验</span><span class="sec-cnt">4 条</span><span class="sec-ar">›</span></summary><div class="sec-body"><p><strong>开口前只确认下面几件</strong>（盘上看不出来，或是问法不同方法就不同）：</p>
+<div class="tw rtable"><table><thead><tr><th>先确认</th><th>为什么</th><th>不确认会错在哪</th></tr></thead><tbody><tr><td data-lb="先确认"><strong>问的是谁的性格</strong>：本人、配偶、孩子、合作对象？</td><td data-lb="为什么">宫位与星神指向不同</td><td data-lb="不确认会错在哪">把孩子的盘断成父母的脾气</td></tr><tr><td data-lb="先确认"><strong>问性格是为了什么</strong>：择偶、用人、教育孩子、自我了解？</td><td data-lb="为什么">同一个特点，放在不同的事里好坏不同</td><td data-lb="不确认会错在哪"><q class="yw">多疑</q>在审计是优点，在婚姻是问题</td></tr></tbody></table></div>
+<p><strong>其余的不要先问，先看盘、先开口，再用对方的反应验证</strong>：</p>
+<div class="tw rtable"><table><thead><tr><th>盘上先看</th><th>先怎么说（一句话，让对方点头或摇头）</th><th>为什么</th></tr></thead><tbody><tr><td data-lb="盘上先看">先点一两处显著特征校准</td><td data-lb="先怎么说（一句话，让对方点头或摇头）">只说一两条让对方确认：“你是外面看着……，里面其实……”</td><td data-lb="为什么">一上来说一长串没法验证</td></tr><tr><td data-lb="盘上先看">人前人后（天干表象、地支内在）</td><td data-lb="先怎么说（一句话，让对方点头或摇头）">“人前你……，人后你……”</td><td data-lb="为什么">2.1：只说外表，说不中内心</td></tr></tbody></table></div>
+<p>⚠️ <strong>说话的分寸</strong>：性格的负面（自私、傲慢、心性偏激）要换成提示式说法；而且性格会随经历变化，<strong>说倾向，不下定论</strong>。</p></div></details><section class="foot-card"><div class="foot-acts"><button id="rdBtn" type="button" class="foot-btn" data-k="性格">☐ 标记为已读</button><a class="foot-btn pri" href="lian.html?ch=xg">马上练这一篇（23 题）›</a></div><div class="pager"><a href="ln.html">‹ 上一篇：流年运势</a><a href="xm.html">下一篇：相貌 ›</a></div></section><div class="ext-links"><span>延伸：</span><a href="https://nevergiveup0618.github.io/mangpai-course/">盲派八字（课程·题库）</a><a href="https://nevergiveup0618.github.io/liuren-course/">六壬神课（课程·案例）</a></div></main><script>(function(){var b=document.getElementById("themeBtn");if(!b)return;var r=document.documentElement;function e(){var t=r.getAttribute("data-theme");if(t)return t;return(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}function p(){b.textContent=e()==="dark"?"☀ 白":"☾ 黑"}b.addEventListener("click",function(){var n=e()==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("xy_theme",n)}catch(x){}p()});p()})();</script><script>
+(function(){
+  var KEY_MODE='ds_study_mode';
+  var cards=[].slice.call(document.querySelectorAll('.sec-card'));
+  var btns=[].slice.call(document.querySelectorAll('.sbtn[data-mode]'));
+  function setSubs(card, openAll){
+    var subs=[].slice.call(card.querySelectorAll('.sub-card'));
+    subs.forEach(function(s, idx){ s.open = openAll ? true : (idx === 0); });
+  }
+  function applyMode(m){
+    btns.forEach(function(b){b.classList.toggle('on',b.dataset.mode===m)});
+    cards.forEach(function(c){
+      var k=c.dataset.kind||'other';
+      var show=true;
+      if(m==='bazi') show=(k==='bazi'||k==='summary');
+      else if(m==='liuren') show=(k==='liuren'||k==='summary');
+      c.dataset.hidden=show?'0':'1';
+      if(show){
+        if(m==='full'){ c.open=true; setSubs(c,true); }
+        else if(m==='bazi'){ c.open=(k==='bazi'); setSubs(c,false); }
+        else if(m==='liuren'){ c.open=(k==='liuren'); setSubs(c,false); }
+        else { c.open=(k==='bazi'||k==='liuren'||k==='core'); setSubs(c,false); }
+      }
+    });
+    var tog=document.getElementById('togAll');
+    if(tog) tog.textContent=(m==='full')?'全部收起':'全部展开';
+    try{localStorage.setItem(KEY_MODE,m)}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){applyMode(b.dataset.mode)})});
+  var tog=document.getElementById('togAll');
+  if(tog){
+    tog.addEventListener('click',function(){
+      var vis=cards.filter(function(c){return c.dataset.hidden!=='1'});
+      var allSubs=[].concat.apply([],vis.map(function(c){return [].slice.call(c.querySelectorAll('.sub-card'))}));
+      var anyClosed=vis.some(function(c){return !c.open})||allSubs.some(function(s){return !s.open});
+      vis.forEach(function(c){c.open=anyClosed});
+      allSubs.forEach(function(s){s.open=anyClosed});
+      tog.textContent=anyClosed?'全部收起':'全部展开';
+    });
+  }
+  var wzq=document.getElementById('wzq');
+  if(wzq){
+    wzq.addEventListener('input',function(){
+      var kw=wzq.value.trim();
+      cards.forEach(function(c){
+        var hit=!kw||c.textContent.indexOf(kw)>=0;
+        c.dataset.hidden=hit?'0':'1';
+        if(kw&&hit) c.open=true;
+      });
+    });
+  }
+  if(btns.length){
+    var init='quick';
+    try{var sv=localStorage.getItem(KEY_MODE);if(sv&&['quick','full','bazi','liuren'].indexOf(sv)>=0)init=sv}catch(e){}
+    if((init==='bazi'&&!cards.some(function(c){return c.dataset.kind==='bazi'}))||
+       (init==='liuren'&&!cards.some(function(c){return c.dataset.kind==='liuren'}))){
+      init='quick';
+    }
+    applyMode(init);
+  }
+  var rb=document.getElementById('rdBtn');
+  if(rb){
+    var k=rb.dataset.k;
+    function g(){try{return JSON.parse(localStorage.getItem('ds-read')||'{}')}catch(e){return{}}}
+    function paint(){
+      var on=!!g()[k];
+      rb.textContent=on?'✓ 已掌握（再点取消）':'☐ 标记为已读';
+      rb.classList.toggle('done',on);
+    }
+    rb.onclick=function(){
+      var r=g(); if(r[k]) delete r[k]; else r[k]=Date.now();
+      try{localStorage.setItem('ds-read',JSON.stringify(r))}catch(e){}
+      paint();
+    };
+    paint();
+  }
+})();
+</script></body></html>

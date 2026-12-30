@@ -1,0 +1,355 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>断事图 · 寿元：活多久、怎么走、哪几年是坎 · 象义随身</title><script>(function(){try{var t=localStorage.getItem("xy_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><style>
+:root{
+  --bg:#f5f2eb; --card:#fffdf9; --ink:#2b2723; --ink2:#59534b; --muted:#8c8478;
+  --line:#e6dfd2; --acc:#a84e36; --acc-soft:#f7ece8; --soft:#efeae0; --th:#f3eee4;
+  --ok:#367550; --ok-soft:#e7f3ec; --bazi:#9c4a32; --liuren:#49598f;
+  --shadow:0 1px 2px rgba(45,35,20,.05), 0 6px 18px rgba(45,35,20,.045);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+    --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+    --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+    --shadow:0 2px 8px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+  --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+  --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+  --shadow:0 2px 8px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;max-width:100%;overflow-x:clip}
+body{
+  margin:0;max-width:100%;overflow-x:clip;background:var(--bg);color:var(--ink);
+  font:15.5px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+main{width:100%;max-width:760px;margin:0 auto;padding:0 16px 88px}
+
+/* 顶栏 */
+.top{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:saturate(1.5) blur(12px);-webkit-backdrop-filter:saturate(1.5) blur(12px);
+  border-bottom:1px solid var(--line);padding:10px 14px;
+  display:flex;gap:8px;align-items:center;
+}
+.top a{color:var(--ink2);text-decoration:none;font-size:13.5px;white-space:nowrap}
+.top b{flex:1;text-align:center;font-size:15px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-act{display:flex;align-items:center;gap:6px;flex:none}
+.top-pill{
+  padding:4px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc)!important;
+  font-size:12px!important;font-weight:600;text-decoration:none;
+}
+.theme-btn{
+  border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);
+  font-size:12px;padding:4px 10px;cursor:pointer;font-family:inherit;white-space:nowrap;
+}
+
+/* 文章抬头 */
+.hero{margin:18px 0 12px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.hero-meta{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.hero small{letter-spacing:.18em;color:var(--acc);font-size:11.5px;font-weight:600}
+.hero-badge{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+.hero h1{margin:4px 0 4px;font-family:"Noto Serif SC",Songti SC,serif;font-size:24px;font-weight:600;letter-spacing:.05em;color:var(--ink);line-height:1.35}
+.hero p{margin:0;color:var(--ink2);font-size:14px;line-height:1.6}
+
+/* 导读折叠条（收起冗长前言） */
+.preface-fold{margin:10px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);overflow:hidden}
+.preface-fold>summary{
+  cursor:pointer;list-style:none;padding:9px 13px;font-size:13px;color:var(--ink2);
+  display:flex;align-items:center;justify-content:space-between;font-weight:500;
+}
+.preface-fold>summary::-webkit-details-marker{display:none}
+.preface-fold>summary::after{content:"展开 ▾";font-size:11.5px;color:var(--muted)}
+.preface-fold[open]>summary::after{content:"收起 ▴"}
+.preface-body{padding:2px 13px 12px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.preface-body blockquote{margin:6px 0 0;padding:0;background:none}
+.preface-body p{margin:6px 0;font-size:13.5px;color:var(--ink2)}
+
+/* 吸顶学习模式条：极简速读 / 完整深读 / 只看八字 / 只看六壬 */
+.study-bar{
+  position:sticky;top:46px;z-index:15;
+  margin:0 -16px 14px;padding:8px 16px;
+  background:color-mix(in srgb,var(--bg) 94%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;
+}
+.study-bar::-webkit-scrollbar{display:none}
+.sbtn{
+  flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:500;cursor:pointer;
+  font-family:inherit;white-space:nowrap;transition:all .15s;
+}
+.sbtn.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.sbtn-sp{margin-left:auto}
+.sbtn-ghost{background:transparent;border-style:dashed;color:var(--muted);font-size:12px}
+
+/* 核心速记卡（置顶高亮） */
+.brief-card{
+  margin:0 0 14px;padding:15px 16px 13px;border-radius:var(--radius);
+  background:var(--card);border:1px solid color-mix(in srgb,var(--acc) 32%,var(--line));
+  border-top:3px solid var(--acc);box-shadow:var(--shadow);
+}
+.brief-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.brief-hd b{font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;color:var(--acc);letter-spacing:.04em}
+.brief-hd span{font-size:11.5px;color:var(--muted)}
+.brief-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.brief-list li{
+  display:flex;align-items:flex-start;gap:9px;font-size:14.5px;line-height:1.68;
+  padding:7px 10px;border-radius:9px;background:var(--soft);color:var(--ink);
+}
+.brief-list li i{
+  flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;
+  display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;
+  background:var(--acc);color:#fff;
+}
+
+/* 可折叠模块卡片 */
+.sec-card{
+  margin:10px 0;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--card);box-shadow:var(--shadow);overflow:hidden;
+}
+.sec-card[data-hidden="1"]{display:none}
+.sec-card>summary{
+  cursor:pointer;list-style:none;padding:13px 15px;
+  display:flex;align-items:center;gap:9px;user-select:none;
+  transition:background .15s;
+}
+.sec-card>summary::-webkit-details-marker{display:none}
+.sec-card>summary:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.sec-card[open]>summary{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 50%,var(--card))}
+.sec-tag{
+  flex:none;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;
+  background:var(--soft);color:var(--ink2);
+}
+.sec-card.k-bazi .sec-tag{background:color-mix(in srgb,var(--bazi) 14%,transparent);color:var(--bazi)}
+.sec-card.k-liuren .sec-tag{background:color-mix(in srgb,var(--liuren) 14%,transparent);color:var(--liuren)}
+.sec-card.k-case .sec-tag{background:var(--ok-soft);color:var(--ok)}
+.sec-ttl{flex:1;min-width:0;font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;font-weight:600;color:var(--ink);line-height:1.4}
+.sec-cnt{flex:none;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sec-ar{flex:none;font-size:16px;color:var(--muted);transition:transform .18s}
+.sec-card[open]>summary .sec-ar{transform:rotate(90deg);color:var(--acc)}
+.sec-body{padding:12px 15px 16px}
+.sec-body>:first-child{margin-top:0}
+.sec-body>:last-child{margin-bottom:0}
+
+/* 正文与表格（紧凑清晰、出处弱化） */
+h2{font-family:"Noto Serif SC",Songti SC,serif;font-size:18px;font-weight:600;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--ink)}
+h3{font-size:15.5px;font-weight:600;margin:20px 0 8px;color:var(--ink);line-height:1.45}
+h3::before{content:"";display:inline-block;width:3.5px;height:13px;border-radius:2px;background:var(--acc);margin-right:7px;vertical-align:-1px;opacity:.8}
+p,li{font-size:15px;line-height:1.78;color:var(--ink);overflow-wrap:anywhere;word-break:break-word;margin:8px 0}
+ul,ol{padding-left:1.3em;margin:8px 0}
+li{margin:4px 0}
+strong{color:var(--ink);font-weight:600}
+blockquote{margin:10px 0;padding:10px 13px;background:var(--soft);border-left:3px solid var(--line);border-radius:0 8px 8px 0;color:var(--ink2)}
+blockquote p,blockquote li{margin:4px 0;font-size:14px;color:var(--ink2);line-height:1.7}
+pre{
+  max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  margin:10px 0;padding:10px 12px;background:var(--soft);border:1px solid var(--line);
+  border-radius:8px;font-family:inherit;font-size:13.5px;line-height:1.7;color:var(--ink);
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre code{font-family:inherit;font-size:inherit;white-space:inherit;background:none;padding:0}
+.src-tag{display:inline-block;font-size:11.5px;color:var(--muted);background:var(--soft);padding:0 6px;border-radius:4px;margin:0 2px;vertical-align:1px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+th{background:var(--th);color:var(--ink2);text-align:left;font-weight:600;font-size:12.5px;white-space:normal}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);min-width:4em;overflow-wrap:anywhere;word-break:break-word}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{min-width:4.5em;font-weight:500}
+table.has-src th:last-child,table.has-src td:last-child{font-size:12px;color:var(--muted);min-width:5.5em;max-width:10em}
+
+/* 手机端多列长表自动转为全宽规则卡：彻底告别 4 列挤成竖条面条 */
+@media (max-width:679px){
+  .tw.rtable{border:0;background:transparent;overflow:visible;margin:8px 0}
+  .tw.rtable table,.tw.rtable tbody{display:block;width:100%}
+  .tw.rtable thead{display:none}
+  .tw.rtable tr{
+    display:block;margin:0 0 8px;padding:10px 12px;
+    background:var(--bg);border:1px solid var(--line);border-radius:11px;
+  }
+  .tw.rtable tr:last-child{margin-bottom:0}
+  .tw.rtable td{
+    display:block;padding:3px 0;border:0;min-width:0!important;max-width:none!important;
+    font-size:14px;line-height:1.68;
+  }
+  .tw.rtable td:first-child{
+    font-size:14.5px;font-weight:600;color:var(--acc);
+    padding:0 0 5px;margin-bottom:4px;border-bottom:1px dashed var(--line);
+  }
+  .tw.rtable td:not(:first-child)::before{
+    content:attr(data-lb);display:inline-block;margin-right:6px;
+    padding:0 6px;border-radius:5px;background:var(--soft);color:var(--ink2);
+    font-size:11px;font-weight:600;vertical-align:1px;
+  }
+  .tw.rtable table.has-src td:last-child{
+    margin-top:4px;padding-top:4px;font-size:11.5px;color:var(--muted);
+  }
+  .tw.rtable table.has-src td:last-child::before{
+    background:transparent;padding:0;color:var(--muted);font-weight:400;content:"出处：";
+  }
+}
+
+/* 二级子节折叠卡（###）：长模块清爽分层，点哪节展哪节 */
+.sub-card{
+  margin:8px 0;border:1px solid var(--line);border-radius:11px;
+  background:var(--card);overflow:hidden;
+}
+.sub-card>summary{
+  cursor:pointer;list-style:none;padding:10px 12px;
+  display:flex;align-items:center;gap:8px;user-select:none;
+  font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.4;
+}
+.sub-card>summary::-webkit-details-marker{display:none}
+.sub-card>summary::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--acc);opacity:.75;flex:none}
+.sub-card>summary .sub-ttl{flex:1;min-width:0}
+.sub-card>summary .sub-cnt{flex:none;font-size:11px;font-weight:400;color:var(--muted)}
+.sub-card>summary .sub-ar{flex:none;font-size:14px;color:var(--muted);transition:transform .16s}
+.sub-card[open]>summary{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 45%,var(--card))}
+.sub-card[open]>summary .sub-ar{transform:rotate(90deg);color:var(--acc)}
+.sub-body{padding:10px 12px 12px}
+.sub-body>:first-child{margin-top:0}
+.sub-body>:last-child{margin-bottom:0}
+
+/* 顶部重要提示条（如医学免责提示） */
+.warn-banner{
+  margin:0 0 12px;padding:9px 13px;border-radius:10px;
+  background:var(--acc-soft);border-left:3.5px solid var(--acc);
+  font-size:13px;line-height:1.6;color:var(--ink2);
+}
+.warn-banner p{margin:0;font-size:13px;color:var(--ink2)}
+
+/* 问诊单搜索框 */
+.wz-sch{margin:0 0 12px}
+.wz-sch input{
+  width:100%;height:42px;border:1px solid var(--line);border-radius:12px;
+  background:var(--card);color:var(--ink);padding:0 14px;font-size:14.5px;outline:0;
+  box-shadow:var(--shadow);
+}
+.wz-sch input:focus{border-color:var(--acc)}
+
+/* 底部行动卡（已读 + 马上刷题 + 上下篇） */
+.foot-card{
+  margin:22px 0 0;padding:16px;border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.foot-acts{display:flex;gap:10px;flex-wrap:wrap}
+.foot-btn{
+  flex:1;min-width:130px;padding:11px 14px;border-radius:11px;font-size:14.5px;font-weight:600;
+  text-align:center;text-decoration:none;cursor:pointer;font-family:inherit;
+  border:1px solid var(--line);background:var(--soft);color:var(--ink);transition:all .15s;
+}
+.foot-btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.foot-btn.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.pager a{font-size:13px;color:var(--ink2);text-decoration:none;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pager a:hover{color:var(--acc)}
+.ext-links{margin:16px 2px 0;font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.ext-links a{color:var(--acc);text-decoration:none}
+</style></head><body><div class="top"><a href="index.html">‹ 断事图</a><b>寿元</b><div class="top-act"><a class="top-pill" href="lian.html?ch=sy">练 16 题</a><button type="button" class="theme-btn" id="themeBtn">☾ 黑</button></div></div><main><div class="hero"><div class="hero-meta"><small>断事图</small><span class="hero-badge">16 道自测题</span></div><h1>寿元</h1><p>活多久、怎么走、哪几年是坎</p></div><div class="study-bar" role="toolbar" aria-label="阅读模式"><button type="button" class="sbtn on" data-mode="quick">⚡ 极简速读</button><button type="button" class="sbtn" data-mode="full">完整深读</button><button type="button" class="sbtn" data-mode="bazi">只看八字</button><button type="button" class="sbtn" data-mode="liuren">只看六壬</button><button type="button" class="sbtn sbtn-ghost sbtn-sp" id="togAll">全部展开</button></div><div class="warn-banner"><blockquote><p>⚠️⚠️ <strong>断寿纪律</strong>：看寿最难，切忌单凭一条断死；见明显风险委婉提醒体检与防范，不直接报死期，不吓唬人。</p></blockquote></div><section class="brief-card"><div class="brief-hd"><b>⚡ 核心速记（先抓这 7 条）</b><span>30 秒掌握</span></div><ol class="brief-list"><li><i>1</i><span>**食神与禄神看寿**：食神为寿元星，穿倒或入墓损寿，时上落空亡主寿不长（六七十岁）；日柱前大限见禄不为寿到，晚年时柱见禄怕运岁再见禄及冲刑破穿墓。</span></li><li><i>2</i><span>**禄怕伏吟的条件**：禄神无功、遭局中回制穿害、或单薄无助时出现才为凶；若禄为功神且成气势，反为发迹。</span></li><li><i>3</i><span>**盲派看寿三大铁律**：①日主主位连根不能去（去了短寿）；②水有源头怕流绝（归库不为流绝）；③木分死活，火旺死木寿短，活木铲根完蛋。</span></li><li><i>4</i><span>**短寿与凶死结构**：失阳与阴阳离决、凶神夹日、死墓绝并现、枭神夺食、穿倒食伤（死不在枕头上）、禄被穿（如酉被戌穿多凶死）、反局坏体。</span></li><li><i>5</i><span>**六亲的寿**：相穿多应六亲；丑未戌三刑多主六亲伤残早逝；六亲之字本弱被穿，见死、墓、绝三点为应期。</span></li><li><i>6</i><span>**救应**：原局有救星未坏（如寅生午合丑）或引动之字虚透可救回。</span></li><li><i>7</i><span>**六壬**：病症寻虎鬼，沉屙看生龙；久病占空死，暴病逢空吉；内孝服、外孝服有专门断法。</span></li></ol></section><details class="sec-card k-common" id="一-常识-人的寿命" data-kind="common"><summary><span class="sec-tag">常识</span><span class="sec-ttl">常识：人的寿命</span><span class="sec-cnt">5 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><details class="sub-card" open><summary><span class="sub-ttl">1.1 一般活多久</span><span class="sub-cnt">5 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw"><table><thead><tr><th>项</th><th>大致数</th></tr></thead><tbody><tr><td>中国人均预期寿命</td><td><strong>近 79 岁</strong>（近年公布的数）</td></tr><tr><td class="nw">男女差</td><td><strong>女性一般比男性长寿五六年</strong></td></tr><tr><td class="nw"><q class="yw">长寿</q></td><td>一般说 80 岁以上；90 岁以上算高寿</td></tr><tr><td class="nw"><q class="yw">早逝</q></td><td>一般说 60 岁以前</td></tr><tr><td class="nw"><q class="yw">夭折</q></td><td class="nw">未成年就去世</td></tr></tbody></table></div>
+<p>💡 <strong>断命要点</strong>：盲派区分<q class="yw"><strong>寿不长</strong></q>和<q class="yw"><strong>寿短</strong></q>——如<q class="yw">食神在时上落空亡，一般主六、七十岁，很少超过八十，这是指寿不长，而不是寿短</q><span class="src">教材·婚姻与看寿入门</span>；日柱之前的大限见禄不为寿到，晚年时柱见禄才怕运岁再见禄<span class="src">教材·婚姻与看寿入门</span>。</p></div></details><details class="sub-card"><summary><span class="sub-ttl">1.2 各年龄的常见死因</span><span class="sub-cnt">4 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw"><table><thead><tr><th>年龄</th><th>常见死因</th></tr></thead><tbody><tr><td class="nw"><strong>婴幼儿</strong></td><td>先天病、早产、意外（溺水、窒息、跌落）</td></tr><tr><td class="nw"><strong>少年、青年</strong></td><td><strong>意外</strong>（交通、溺水）、自杀、白血病等</td></tr><tr><td class="nw"><strong>中年</strong></td><td><strong>心脑血管</strong>（心梗、脑出血）、<strong>癌症</strong>、意外</td></tr><tr><td class="nw"><strong>老年</strong></td><td>心脑血管、癌症、呼吸系统病、老人跌倒</td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">1.3 病死、横死、自然老死</span><span class="sub-cnt">4 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw"><table><thead><tr><th>类别</th><th>样子</th></tr></thead><tbody><tr><td class="nw"><strong>病死</strong></td><td>慢慢病重，或急病突发（心梗、脑出血）</td></tr><tr><td class="nw"><strong>横死</strong></td><td>车祸、被害、溺水、火烧、中毒、自杀</td></tr><tr><td><strong>老死（寿终正寝）</strong></td><td>年纪大了器官衰竭，没有明显大病</td></tr><tr><td class="nw"><strong>猝死</strong></td><td>看着好好的突然走了，多是心脏</td></tr></tbody></table></div>
+<p>💡 <strong>断命要点</strong>：盲派里对走法也有区分——如<q class="yw"><strong>穿倒食神，死不在枕头上</strong></q><span class="src">中级·应期</span>；<q class="yw"><strong>禄为酉被戌穿，多为凶死</strong></q><span class="src">教材·婚姻与看寿入门</span>；<q class="yw"><strong>比肩抗杀、七杀羊刃冲禄</strong></q>多应犯罪枪决或凶死，而非病死<span class="src">中级·牢狱专辑</span>。</p></div></details><details class="sub-card"><summary><span class="sub-ttl">1.4 一个人走之前一般什么样</span><span class="sub-cnt">3 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><ul><li><strong>慢病</strong>：反复住院 → 越来越重 → 卧床 → 器官衰竭</li><li><strong>急病</strong>：突然发作 → 抢救 → 救回来（留后遗症）或没救回</li><li><strong>危重的几个信号</strong>：进重症监护室、医院下病危通知、不吃不喝、意识不清</li></ul>
+<p>💡 <strong>断命要点</strong>：<q class="yw">救回来</q>和<q class="yw">没救回</q>差在一线——盲派里有原局带救星（如寅木生午、合丑减力）或虚透躲过一劫而救活的案例<span class="src">初级·穿刑破墓总论</span><span class="src">专题·疾病</span>，六壬也有<q class="yw">危而复生</q>的判法（见三）。</p></div></details><details class="sub-card"><summary><span class="sub-ttl">1.5 丧事</span><span class="sub-cnt">3 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table><thead><tr><th>项</th><th>常识</th></tr></thead><tbody><tr><td class="nw"><strong>孝服</strong></td><td data-lb="项">家里有人去世，晚辈戴孝</td></tr><tr><td class="nw"><strong>内孝、外孝</strong></td><td data-lb="项">本家（父母、配偶）为内；外家（岳父母、舅家）为外</td></tr><tr><td class="nw"><strong>守孝期</strong></td><td data-lb="项">旧俗三年，今多从简</td></tr></tbody></table></div>
+<p>⭐ 六壬里有<q class="yw"><strong>内孝服、外孝服</strong></q>的专门断法（见三·3.3）。</p></div></details></div></details><details class="sec-card k-bazi" id="二-八字怎么对上" data-kind="bazi" open><summary><span class="sec-tag">八字</span><span class="sec-ttl">八字怎么对上</span><span class="sec-cnt">6 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><details class="sub-card" open><summary><span class="sub-ttl">2.1 寿元星与禄神</span><span class="sub-cnt">4 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table class="has-src"><thead><tr><th>要点</th><th>盲派原话与判法</th><th>出处</th></tr></thead><tbody><tr><td data-lb="要点">⭐ <strong>食神为寿元星</strong></td><td data-lb="盲派原话与判法"><strong>食神主寿</strong>；食伤当寿元看时，穿倒食伤主损寿；<q class="yw">伤食入墓寿难逃</q>；食神在时上落空亡，一般主六、七十岁（寿不长而非寿短）</td><td data-lb="出处"><span class="src">教材·婚姻与看寿入门</span><span class="src">初级·穿刑破墓总论</span><span class="src">专题·疾病</span></td></tr><tr><td class="nw">⭐ <strong>禄神看寿</strong></td><td data-lb="要点">禄神于人体表示<strong>身体、寿命</strong>；日柱之前的大限见禄不为寿到；<strong>晚年、时柱见禄，怕运岁再见禄，见之为寿到</strong>；晚年见禄最怕被冲、刑、破、穿、入墓</td><td data-lb="盲派原话与判法"><span class="src">中级·神煞类象</span><span class="src">教材·婚姻与看寿入门</span></td></tr><tr><td data-lb="要点"><strong>禄怕伏吟的条件</strong></td><td data-lb="盲派原话与判法"><q class="yw">当禄神无功时，或禄出现遭局中回制穿害时，或禄神在八字中单薄无助时，出现就为凶</q>（若禄为功神且成气势，如蒋介石丙午运，反为发迹）</td><td class="nw"><span class="src">专题·墓与穿</span></td></tr><tr><td class="nw"><strong>合而有寿</strong></td><td data-lb="要点"><q class="yw"><strong>合而有寿，最怕解合，破合则寿尽</strong></q>（如原局丁壬合，丙辰年丙冲壬破合）</td><td data-lb="盲派原话与判法"><span class="src">初级·穿刑破墓总论</span></td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">2.2 连根、流绝与木分死活（盲派看寿三大铁律）</span><span class="sub-cnt">3 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table class="has-src"><thead><tr><th>铁律</th><th>盲派原话与判法</th><th>出处</th></tr></thead><tbody><tr><td data-lb="铁律">⭐ <strong>日主连根不能去</strong></td><td data-lb="盲派原话与判法">去用结构中，财官、伤食、印、比劫都可以去，但<strong>主位的、连根的不能去</strong>，去了人就短寿（如丁巳、壬申、乙亥、乙卯、甲寅等日柱连根，或天干地支连体）；年月伤之对寿命一般不影响</td><td data-lb="出处"><span class="src">教材·婚姻与看寿入门</span><span class="src">中级·正局反局</span></td></tr><tr><td data-lb="铁律">⭐ <strong>水有源头怕流绝</strong></td><td data-lb="盲派原话与判法">壬癸水通了根（有源头），怕被木一路泄尽而<q class="yw"><strong>流绝</strong></q>，流绝则寿绝；若流到时上归库（如辰），则不为流绝</td><td data-lb="出处"><span class="src">教材·婚姻与看寿入门</span></td></tr><tr><td data-lb="铁律">⭐ <strong>木分死活：火旺死木寿短</strong></td><td data-lb="盲派原话与判法">木无水为死木、有水为活木；死木不怕弱，<strong>怕焚</strong>，<strong>火旺的死木人寿短</strong>，一旦木气烧干净就死了（如三毛）；活木一被铲根就完蛋</td><td data-lb="出处"><span class="src">教材·婚姻与看寿入门</span></td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">2.3 短寿与凶死的结构</span><span class="sub-cnt">6 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table class="has-src"><thead><tr><th>结构</th><th>盲派原话与断法</th><th>出处</th></tr></thead><tbody><tr><td data-lb="结构">⭐ <strong>失阳 / 阴阳离决</strong></td><td data-lb="盲派原话与断法"><q class="yw">阴阳要相交相融，不可决离，阴阳离决必危</q><q class="yw"><strong>失阳者容易死亡</strong></q>；唯一阳气被绝或穿倒则危</td><td class="nw"><span class="src">专题·疾病</span></td></tr><tr><td data-lb="结构">⭐ <strong>凶神夹日 / 死墓绝并现</strong></td><td data-lb="盲派原话与断法">地支死墓绝并现、枭神夹日、官杀夹日，主短寿或夭命</td><td class="nw"><span class="src">专题·疾病</span></td></tr><tr><td class="nw"><strong>枭神夺食</strong></td><td data-lb="结构">枭神夹日、大运流年再见枭神夺食，多应病亡</td><td class="nw"><span class="src">专题·疾病</span></td></tr><tr><td data-lb="结构"><strong>穿倒禄 / 穿倒食伤</strong></td><td data-lb="盲派原话与断法"><q class="yw">禄为酉被戌穿，多为凶死</q>；<q class="yw">穿倒食神，死不在枕头上</q>；食神伤官全被穿坏则亡</td><td data-lb="出处"><span class="src">教材·婚姻与看寿入门</span><span class="src">中级·应期</span><span class="src">初级·穿刑破墓总论</span></td></tr><tr><td data-lb="结构"><strong>反局坏体 / 岁运反局</strong></td><td data-lb="盲派原话与断法">原局连体被制（如电工反局、小儿寅巳穿身首分离），或流年反局穿禄、功神虚透倒戈（如袁世凯丙辰年）</td><td data-lb="出处"><span class="src">中级·正局反局</span><span class="src">中级·干支奥义·虚实与自合</span></td></tr><tr><td data-lb="结构"><strong>比肩抗杀 / 羊刃穿杀</strong></td><td data-lb="盲派原话与断法">比肩抗杀冲坏寅禄（年上金为公家的枪），或羊刃穿杀库，多主犯罪被枪决等横死</td><td data-lb="出处"><span class="src">中级·牢狱专辑</span></td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">2.4 六亲的寿（父母、配偶、子女）</span><span class="sub-cnt">5 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table class="has-src"><thead><tr><th>盘上</th><th>盲派断法</th><th>出处</th></tr></thead><tbody><tr><td class="nw"><strong>相穿伤六亲</strong></td><td data-lb="盘上"><q class="yw">相穿大多数应在六亲方面</q><q class="yw">看被穿之字在八字中代表的六亲是否被穿坏，如穿坏了，就有可能死亡</q></td><td data-lb="盲派断法"><span class="src">初级·穿刑破墓总论</span></td></tr><tr><td data-lb="盘上"><strong>丑未戌三刑伤六亲</strong></td><td data-lb="盲派断法"><q class="yw">丑戌未三刑俱见时，多主六亲有伤病残疾，如三刑中见父母星时，多表示父母早逝</q><q class="yw">一般墓中的六亲被坏，其往往会突然死亡</q></td><td data-lb="出处"><span class="src">初级·穿刑破墓总论</span></td></tr><tr><td data-lb="盘上"><strong>死墓绝三点为应</strong></td><td data-lb="盲派断法">六亲之字本已很弱、被穿坏要死，<strong>见死、墓、绝此三点为应期</strong>（如父星酉被戌穿倒，到癸丑年库到为死父应期）</td><td data-lb="出处"><span class="src">专题·墓与穿</span><span class="src">高级·父母死亡</span></td></tr><tr><td data-lb="盘上"><strong>父母星引到年月无气</strong></td><td data-lb="盲派断法">父母星无原神、引到日时或年月无气死绝，或唯一关联被冲穿断掉（如寅穿巳断母联系），主父母早逝</td><td data-lb="出处"><span class="src">高级·父母死亡</span></td></tr><tr><td data-lb="盘上"><strong>配偶星得正位被冲穿坏</strong></td><td data-lb="盲派断法">配偶星入配偶宫为得正位，不宜冲克穿坏；若坏掉，易出现配偶病灾或死亡</td><td data-lb="出处"><span class="src">教材·婚姻与看寿入门</span></td></tr></tbody></table></div>
+<p>父母、配偶、子女的寿另见<q class="yw">父母</q><q class="yw">婚姻</q><q class="yw">子女</q>各篇。</p></div></details><details class="sub-card"><summary><span class="sub-ttl">2.5 救不救得回</span><span class="sub-cnt">3 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table class="has-src"><thead><tr><th>盘上</th><th>断</th><th>出处</th></tr></thead><tbody><tr><td data-lb="盘上">⭐ <strong>原局有救星未坏</strong></td><td data-lb="断">丑午穿禄大凶，但年上寅木为午火原神未坏、且寅合丑减力，遇名中医补阳救活</td><td data-lb="出处"><span class="src">初级·穿刑破墓总论</span></td></tr><tr><td data-lb="盘上">⭐ <strong>引动之字虚透</strong></td><td data-lb="断">戌火库受刑、子运子年坏戌致脑出血，好在戊土虚透躲过一劫、中医救回</td><td class="nw"><span class="src">专题·疾病</span></td></tr><tr><td data-lb="盘上"><strong>阴阳破坏、唯一依靠被灭</strong></td><td data-lb="断">唯一阳气被绝或穿倒、连体被彻底制坏 ⇒ 难救</td><td data-lb="出处"><span class="src">专题·疾病</span><span class="src">中级·正局反局</span></td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">2.6 什么时候（应期）</span><span class="sub-cnt">5 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table class="has-src"><thead><tr><th>规则</th><th>出处</th></tr></thead><tbody><tr><td data-lb="规则">⭐ <strong>禄到为寿到</strong>（晚年、时柱见禄，或原局禄受穿刑，行禄运、禄年到位即应）</td><td data-lb="出处"><span class="src">初级·穿刑破墓总论</span><span class="src">专题·疾病</span></td></tr><tr><td data-lb="规则">⭐ <strong>日主自己到位</strong>（如凶神夹日，己运己到为被夹死应期；辛未年未半禄到被戌丑直接刑冲）</td><td data-lb="出处"><span class="src">专题·疾病</span><span class="src">初级·穿刑破墓总论</span></td></tr><tr><td data-lb="规则"><strong>死、墓、绝为应期</strong>（食伤入墓、唯一阳气逢绝、六亲入墓库）</td><td data-lb="出处"><span class="src">专题·疾病</span><span class="src">专题·墓与穿</span></td></tr><tr><td data-lb="规则"><strong>大限与大运配合（交脱诀）</strong>（运限应凶逢吉大运则过运应凶；大限＋大运同凶则应凶）</td><td class="nw"><span class="src">中级·应期</span></td></tr><tr><td data-lb="规则"><strong>岁运反局</strong>（如原局制官，行官长生、日主绝地之运反局而亡，如和珅庚寅运）</td><td data-lb="出处"><span class="src">中级·正局反局</span></td></tr></tbody></table></div></div></details></div></details><details class="sec-card k-liuren" id="三-六壬怎么看" data-kind="liuren" open><summary><span class="sec-tag">六壬</span><span class="sec-ttl">六壬怎么看</span><span class="sec-cnt">4 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><blockquote><p>六壬不算一辈子的寿，占的是<strong>这一场病过不过得去</strong>。</p></blockquote>
+<details class="sub-card" open><summary><span class="sub-ttl">3.1 生死主线</span><span class="sub-cnt">5 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><blockquote><p><q class="yw"><strong>病症之源寻虎鬼，沉屙之际看生龙。须防虎鬼驾马恶，死墓绝空最为凶。</strong></q><span class="src">通解上 p224</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>盘上</th><th>断</th></tr></thead><tbody><tr><td>虎鬼（白虎乘日鬼）临干支三传年命</td><td>凶；<q class="yw"><strong>虎临干鬼凶速速</strong></q></td></tr><tr><td class="nw">虎鬼<strong>空亡</strong></td><td class="nw"><strong>不治自愈</strong></td></tr><tr><td>虎鬼乘驿马克日干</td><td>大凶，来势迅速凶猛</td></tr><tr><td>⭐ <strong>青龙乘生气生日干</strong></td><td class="nw"><strong>危而复生</strong></td></tr><tr><td>子孙入课传、年命</td><td>有良医解救；子孙坐空墓则不能解</td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">3.2 几条判死的话</span><span class="sub-cnt">4 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table class="has-src"><thead><tr><th>规则</th><th>出处</th></tr></thead><tbody><tr><td data-lb="规则">⭐ <strong>久病占空必主死；暴病逢空反吉</strong></td><td data-lb="出处">通解上 p69</td></tr><tr><td data-lb="规则"><strong>老怕帝旺，少怕衰</strong></td><td data-lb="出处">通解上 p77</td></tr><tr><td data-lb="规则">自生入墓（寅加戌、巳加丑、申加辰、亥加未）<q class="yw"><strong>占病必死</strong></q></td><td data-lb="出处">通解上 p67</td></tr><tr><td data-lb="规则">八专独足格<q class="yw"><strong>占病主死</strong></q></td><td data-lb="出处">通解上 p40</td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">3.3 内孝外孝</span><span class="sub-ar">›</span></summary><div class="sub-body"><blockquote><p><q class="yw"><strong>鬼作死气乘太常加干，主有外孝服</strong>……<strong>鬼作死气，乘常加支，主有内孝服</strong>。</q><span class="src">通解上 p224-225</span></p></blockquote></div></details><details class="sub-card"><summary><span class="sub-ttl">3.4 课例</span><span class="sub-cnt">8 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw"><table><thead><tr><th>课例</th><th>断</th></tr></thead><tbody><tr><td class="nw">例60</td><td>上下俱脱断泄泻，<strong>四七二十八定死期</strong></td></tr><tr><td class="nw">例62</td><td>三传申酉戌，<strong>病→死→墓三步</strong></td></tr><tr><td class="nw">⭐ 例67</td><td>干上是鬼，为什么反而不死</td></tr><tr><td class="nw">例70</td><td>病凶，过不了七月</td></tr><tr><td class="nw">例74</td><td>三传拱着一个酉，酉一凑齐人就走</td></tr><tr><td class="nw">⭐ 例75</td><td>问的是财，盘上却先说了命终</td></tr><tr><td class="nw">例50</td><td>病邪反倒来养我，先凶后吉</td></tr><tr><td class="nw">例55</td><td>催命的白虎、却踩在生地上，凶中有吉</td></tr></tbody></table></div></div></details></div></details><details class="sec-card k-case" id="四-案例" data-kind="case"><summary><span class="sec-tag">案例</span><span class="sec-ttl">案例</span><span class="sec-cnt">2 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><details class="sub-card" open><summary><span class="sub-ttl">八字</span><span class="sub-cnt">21 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><p><strong>寿元星与禄</strong></p>
+<ul><li><strong>乾造：丁酉 丙午 乙丑 辛巳</strong> — 乙死木用丙午食伤为寿元，原局丑午穿、寅运穿坏巳，食伤全坏，丁丑年死亡<span class="src">初级·穿刑破墓总论</span></li><li><strong>乾造：丙戌 辛丑 丁酉 丁未</strong>（名中医）— 丑未戌三刑，时支未为半禄与根，丙午运丑穿午、辛未年未到被直接刑冲，根禄俱坏而亡<span class="src">初级·穿刑破墓总论</span></li><li><strong>乾造：乙巳 己丑 己未 庚午</strong>（奥纳西斯）— 午禄为寿元星，午禄出现时丑午相穿，故怕见禄运<span class="src">专题·墓与穿</span></li><li><strong>乾造：壬寅 癸卯 壬子 壬寅</strong> — 子（根）与寅（食神）一家看寿，食神落空亡主寿不长；丁未运子未穿亚健康，庚戌运克水合寅主晚年肾病<span class="src">教材·婚姻与看寿入门</span></li></ul>
+<p><strong>连根被坏与水木流绝</strong></p>
+<ul><li><strong>坤造：壬子 辛亥 丁巳 辛亥</strong> — 丁巳通根连体绝不能去，水去火坏根，1996 丙子年白血病、1997 丁丑年夏亡<span class="src">教材·婚姻与看寿入门</span></li><li><strong>坤造：壬子 癸卯 癸卯 甲寅</strong> — 有子通根却被卯寅一路泄尽（流绝），肾衰竭早死<span class="src">教材·婚姻与看寿入门</span></li><li><strong>乾造：乙卯 己卯 壬子 壬寅</strong> — 子生寅流水线，丁丑运天地合绊、甲戌年甲寅跑掉，煤气中毒亡<span class="src">教材·婚姻与看寿入门</span></li></ul>
+<p><strong>病死与失阳</strong></p>
+<ul><li><strong>坤造：癸卯 壬戌 丙戌 丁酉</strong>（梅艳芳）— 阳多阴少、酉戌穿坏阴，丙运阳旺阴绝、癸未年刑开火库，宫颈癌亡<span class="src">专题·疾病</span></li><li><strong>坤造：壬辰 癸丑 庚辰 戊寅</strong>（邓丽君）— 寅为唯一阳气，酉运乙亥年酉绝寅、亥合引动，哮喘肺壅亡<span class="src">专题·疾病</span></li><li><strong>乾造：甲寅 丁丑 己卯 丁卯</strong> — 地支死墓绝并现、枭神夹日短寿，辛巳运丁亥年枭神夺食死于肺病<span class="src">专题·疾病</span></li><li><strong>乾造：丙午 乙未 己卯 乙丑</strong> — 凶神夹日、卯破午心，己运戊子年心肌梗死<span class="src">专题·疾病</span></li><li><strong>乾造：丁酉 戊申 戊申 戊午</strong>（张之洞）— 辛丑运入丑运己酉年，穿倒午阳、酉引动丑而病逝<span class="src">专题·伤官</span></li></ul>
+<p><strong>横死与反局</strong></p>
+<ul><li><strong>乾造：己巳 丙寅 戊午 丁巳</strong> — 寅巳穿身首分离反局，11 虚岁戊寅年亥月车祸亡<span class="src">中级·干支奥义·虚实与自合</span></li><li><strong>乾造：甲寅 癸酉 甲子 壬申</strong> — 比肩抗杀冲坏寅禄（年上金为公家的枪），2004 甲申年枪决<span class="src">中级·牢狱专辑</span></li><li><strong>乾造：庚午 乙酉 庚子 壬午</strong>（和珅）— 庚寅运日主临绝、官星长生反局，革职赐死<span class="src">中级·正局反局</span></li><li><strong>乾造：己未 癸酉 丁巳 丁未</strong>（袁世凯）— 丙辰流年反局，丙虚透巳火倒戈，去世<span class="src">中级·正局反局</span></li></ul>
+<p><strong>六亲的寿</strong></p>
+<ul><li><strong>乾造：壬子 庚戌 辛丑 乙未</strong> — 丑未戌三刑坏戌父星，癸丑运庚辰年父死于心脏病；甲申年哥哥车祸亡<span class="src">初级·穿刑破墓总论</span></li><li><strong>乾造：乙未 乙酉 丙戌 己丑</strong> — 酉父星被戌穿倒，癸丑年入墓库为死父应期<span class="src">专题·墓与穿</span></li><li><strong>乾造：丁未 壬子 丁巳 辛亥</strong> — 子未穿伤年支未母星，辛亥运丙辰年丙冲壬破合、子穿倒未，丧母<span class="src">初级·穿刑破墓总论</span></li></ul>
+<p><strong>救回来</strong></p>
+<ul><li><strong>坤造：壬寅 庚戌 己丑 庚午</strong> — 午运壬午年丑午穿禄患子宫癌大凶，因年有寅木救星且戌坏丑，遇名中医救活<span class="src">初级·穿刑破墓总论</span></li><li><strong>乾造：丙辰 丁酉 丁丑 庚戌</strong> — 子运戊子年脑出血险成植物人，幸戊土虚透躲过一劫，中医救回<span class="src">专题·疾病</span></li></ul></div></details><details class="sub-card"><summary><span class="sub-ttl">六壬（题号对应六壬神课课例）</span><span class="sub-cnt">1 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><ul><li>例50、55、60、62、67、70、74、75</li></ul></div></details></div></details><details class="sec-card k-check" id="五-开盘确认与先断后验" data-kind="check"><summary><span class="sec-tag">问诊</span><span class="sec-ttl">开盘确认与先断后验</span><span class="sec-cnt">4 条</span><span class="sec-ar">›</span></summary><div class="sec-body"><p><strong>开口前只确认下面几件</strong>（盘上看不出来，或是问法不同方法就不同）：</p>
+<div class="tw rtable"><table><thead><tr><th>先确认</th><th>为什么</th><th>不确认会错在哪</th></tr></thead><tbody><tr><td class="nw"><strong>时辰准不准</strong></td><td data-lb="先确认">晚年寿元与子女宫/归禄高度依赖时柱</td><td data-lb="为什么">差一个时辰，连体、穿禄、流绝归库全变</td></tr><tr><td data-lb="先确认"><strong>问自己还是问家人</strong></td><td data-lb="为什么">父母、配偶、子女看的星宫不同</td><td data-lb="不确认会错在哪">把六亲的坎断到自己身上</td></tr></tbody></table></div>
+<p><strong>其余的不要先问，先看盘、先开口，再用对方的反应验证</strong>：</p>
+<div class="tw rtable"><table><thead><tr><th>盘上先看</th><th>先怎么说（一句话，让对方点头或摇头）</th><th>为什么</th></tr></thead><tbody><tr><td class="nw">年龄与大限</td><td data-lb="盘上先看">按岁数说关口：“这一步运/这几年要特别注意身体。”</td><td data-lb="先怎么说（一句话，让对方点头或摇头）">日柱之前见禄不为寿到，别把正常坎断成死</td></tr><tr><td class="nw">现在有没有病</td><td data-lb="盘上先看">“这几年身体上有一处总不太舒服。”</td><td data-lb="先怎么说（一句话，让对方点头或摇头）">有病占这一场（结合六壬）；没病看大运关口</td></tr></tbody></table></div>
+<p>⚠️ <strong>说法</strong>：不说<q class="yw">你活不过 X 岁</q>。说<q class="yw">X 岁前后注意身体，定期体检</q>；有明显风险时委婉提醒防范。</p></div></details><section class="foot-card"><div class="foot-acts"><button id="rdBtn" type="button" class="foot-btn" data-k="寿元">☐ 标记为已读</button><a class="foot-btn pri" href="lian.html?ch=sy">马上练这一篇（16 题）›</a></div><div class="pager"><a href="yw.html">‹ 上一篇：意外灾险</a><a href="ss.html">下一篇：官司 ›</a></div></section><div class="ext-links"><span>延伸：</span><a href="https://nevergiveup0618.github.io/mangpai-course/">盲派八字（课程·题库）</a><a href="https://nevergiveup0618.github.io/liuren-course/">六壬神课（课程·案例）</a></div></main><script>(function(){var b=document.getElementById("themeBtn");if(!b)return;var r=document.documentElement;function e(){var t=r.getAttribute("data-theme");if(t)return t;return(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}function p(){b.textContent=e()==="dark"?"☀ 白":"☾ 黑"}b.addEventListener("click",function(){var n=e()==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("xy_theme",n)}catch(x){}p()});p()})();</script><script>
+(function(){
+  var KEY_MODE='ds_study_mode';
+  var cards=[].slice.call(document.querySelectorAll('.sec-card'));
+  var btns=[].slice.call(document.querySelectorAll('.sbtn[data-mode]'));
+  function setSubs(card, openAll){
+    var subs=[].slice.call(card.querySelectorAll('.sub-card'));
+    subs.forEach(function(s, idx){ s.open = openAll ? true : (idx === 0); });
+  }
+  function applyMode(m){
+    btns.forEach(function(b){b.classList.toggle('on',b.dataset.mode===m)});
+    cards.forEach(function(c){
+      var k=c.dataset.kind||'other';
+      var show=true;
+      if(m==='bazi') show=(k==='bazi'||k==='summary');
+      else if(m==='liuren') show=(k==='liuren'||k==='summary');
+      c.dataset.hidden=show?'0':'1';
+      if(show){
+        if(m==='full'){ c.open=true; setSubs(c,true); }
+        else if(m==='bazi'){ c.open=(k==='bazi'); setSubs(c,false); }
+        else if(m==='liuren'){ c.open=(k==='liuren'); setSubs(c,false); }
+        else { c.open=(k==='bazi'||k==='liuren'||k==='core'); setSubs(c,false); }
+      }
+    });
+    var tog=document.getElementById('togAll');
+    if(tog) tog.textContent=(m==='full')?'全部收起':'全部展开';
+    try{localStorage.setItem(KEY_MODE,m)}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){applyMode(b.dataset.mode)})});
+  var tog=document.getElementById('togAll');
+  if(tog){
+    tog.addEventListener('click',function(){
+      var vis=cards.filter(function(c){return c.dataset.hidden!=='1'});
+      var allSubs=[].concat.apply([],vis.map(function(c){return [].slice.call(c.querySelectorAll('.sub-card'))}));
+      var anyClosed=vis.some(function(c){return !c.open})||allSubs.some(function(s){return !s.open});
+      vis.forEach(function(c){c.open=anyClosed});
+      allSubs.forEach(function(s){s.open=anyClosed});
+      tog.textContent=anyClosed?'全部收起':'全部展开';
+    });
+  }
+  var wzq=document.getElementById('wzq');
+  if(wzq){
+    wzq.addEventListener('input',function(){
+      var kw=wzq.value.trim();
+      cards.forEach(function(c){
+        var hit=!kw||c.textContent.indexOf(kw)>=0;
+        c.dataset.hidden=hit?'0':'1';
+        if(kw&&hit) c.open=true;
+      });
+    });
+  }
+  if(btns.length){
+    var init='quick';
+    try{var sv=localStorage.getItem(KEY_MODE);if(sv&&['quick','full','bazi','liuren'].indexOf(sv)>=0)init=sv}catch(e){}
+    if((init==='bazi'&&!cards.some(function(c){return c.dataset.kind==='bazi'}))||
+       (init==='liuren'&&!cards.some(function(c){return c.dataset.kind==='liuren'}))){
+      init='quick';
+    }
+    applyMode(init);
+  }
+  var rb=document.getElementById('rdBtn');
+  if(rb){
+    var k=rb.dataset.k;
+    function g(){try{return JSON.parse(localStorage.getItem('ds-read')||'{}')}catch(e){return{}}}
+    function paint(){
+      var on=!!g()[k];
+      rb.textContent=on?'✓ 已掌握（再点取消）':'☐ 标记为已读';
+      rb.classList.toggle('done',on);
+    }
+    rb.onclick=function(){
+      var r=g(); if(r[k]) delete r[k]; else r[k]=Date.now();
+      try{localStorage.setItem('ds-read',JSON.stringify(r))}catch(e){}
+      paint();
+    };
+    paint();
+  }
+})();
+</script></body></html>

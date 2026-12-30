@@ -1,0 +1,351 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>断事图 · 流年运势：「我今年怎么样」——这一年、这一步运、这个月 · 象义随身</title><script>(function(){try{var t=localStorage.getItem("xy_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><style>
+:root{
+  --bg:#f5f2eb; --card:#fffdf9; --ink:#2b2723; --ink2:#59534b; --muted:#8c8478;
+  --line:#e6dfd2; --acc:#a84e36; --acc-soft:#f7ece8; --soft:#efeae0; --th:#f3eee4;
+  --ok:#367550; --ok-soft:#e7f3ec; --bazi:#9c4a32; --liuren:#49598f;
+  --shadow:0 1px 2px rgba(45,35,20,.05), 0 6px 18px rgba(45,35,20,.045);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+    --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+    --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+    --shadow:0 2px 8px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+  --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+  --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+  --shadow:0 2px 8px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;max-width:100%;overflow-x:clip}
+body{
+  margin:0;max-width:100%;overflow-x:clip;background:var(--bg);color:var(--ink);
+  font:15.5px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+main{width:100%;max-width:760px;margin:0 auto;padding:0 16px 88px}
+
+/* 顶栏 */
+.top{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:saturate(1.5) blur(12px);-webkit-backdrop-filter:saturate(1.5) blur(12px);
+  border-bottom:1px solid var(--line);padding:10px 14px;
+  display:flex;gap:8px;align-items:center;
+}
+.top a{color:var(--ink2);text-decoration:none;font-size:13.5px;white-space:nowrap}
+.top b{flex:1;text-align:center;font-size:15px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-act{display:flex;align-items:center;gap:6px;flex:none}
+.top-pill{
+  padding:4px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc)!important;
+  font-size:12px!important;font-weight:600;text-decoration:none;
+}
+.theme-btn{
+  border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);
+  font-size:12px;padding:4px 10px;cursor:pointer;font-family:inherit;white-space:nowrap;
+}
+
+/* 文章抬头 */
+.hero{margin:18px 0 12px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.hero-meta{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.hero small{letter-spacing:.18em;color:var(--acc);font-size:11.5px;font-weight:600}
+.hero-badge{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+.hero h1{margin:4px 0 4px;font-family:"Noto Serif SC",Songti SC,serif;font-size:24px;font-weight:600;letter-spacing:.05em;color:var(--ink);line-height:1.35}
+.hero p{margin:0;color:var(--ink2);font-size:14px;line-height:1.6}
+
+/* 导读折叠条（收起冗长前言） */
+.preface-fold{margin:10px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);overflow:hidden}
+.preface-fold>summary{
+  cursor:pointer;list-style:none;padding:9px 13px;font-size:13px;color:var(--ink2);
+  display:flex;align-items:center;justify-content:space-between;font-weight:500;
+}
+.preface-fold>summary::-webkit-details-marker{display:none}
+.preface-fold>summary::after{content:"展开 ▾";font-size:11.5px;color:var(--muted)}
+.preface-fold[open]>summary::after{content:"收起 ▴"}
+.preface-body{padding:2px 13px 12px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.preface-body blockquote{margin:6px 0 0;padding:0;background:none}
+.preface-body p{margin:6px 0;font-size:13.5px;color:var(--ink2)}
+
+/* 吸顶学习模式条：极简速读 / 完整深读 / 只看八字 / 只看六壬 */
+.study-bar{
+  position:sticky;top:46px;z-index:15;
+  margin:0 -16px 14px;padding:8px 16px;
+  background:color-mix(in srgb,var(--bg) 94%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;
+}
+.study-bar::-webkit-scrollbar{display:none}
+.sbtn{
+  flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:500;cursor:pointer;
+  font-family:inherit;white-space:nowrap;transition:all .15s;
+}
+.sbtn.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.sbtn-sp{margin-left:auto}
+.sbtn-ghost{background:transparent;border-style:dashed;color:var(--muted);font-size:12px}
+
+/* 核心速记卡（置顶高亮） */
+.brief-card{
+  margin:0 0 14px;padding:15px 16px 13px;border-radius:var(--radius);
+  background:var(--card);border:1px solid color-mix(in srgb,var(--acc) 32%,var(--line));
+  border-top:3px solid var(--acc);box-shadow:var(--shadow);
+}
+.brief-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.brief-hd b{font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;color:var(--acc);letter-spacing:.04em}
+.brief-hd span{font-size:11.5px;color:var(--muted)}
+.brief-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.brief-list li{
+  display:flex;align-items:flex-start;gap:9px;font-size:14.5px;line-height:1.68;
+  padding:7px 10px;border-radius:9px;background:var(--soft);color:var(--ink);
+}
+.brief-list li i{
+  flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;
+  display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;
+  background:var(--acc);color:#fff;
+}
+
+/* 可折叠模块卡片 */
+.sec-card{
+  margin:10px 0;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--card);box-shadow:var(--shadow);overflow:hidden;
+}
+.sec-card[data-hidden="1"]{display:none}
+.sec-card>summary{
+  cursor:pointer;list-style:none;padding:13px 15px;
+  display:flex;align-items:center;gap:9px;user-select:none;
+  transition:background .15s;
+}
+.sec-card>summary::-webkit-details-marker{display:none}
+.sec-card>summary:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.sec-card[open]>summary{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 50%,var(--card))}
+.sec-tag{
+  flex:none;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;
+  background:var(--soft);color:var(--ink2);
+}
+.sec-card.k-bazi .sec-tag{background:color-mix(in srgb,var(--bazi) 14%,transparent);color:var(--bazi)}
+.sec-card.k-liuren .sec-tag{background:color-mix(in srgb,var(--liuren) 14%,transparent);color:var(--liuren)}
+.sec-card.k-case .sec-tag{background:var(--ok-soft);color:var(--ok)}
+.sec-ttl{flex:1;min-width:0;font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;font-weight:600;color:var(--ink);line-height:1.4}
+.sec-cnt{flex:none;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sec-ar{flex:none;font-size:16px;color:var(--muted);transition:transform .18s}
+.sec-card[open]>summary .sec-ar{transform:rotate(90deg);color:var(--acc)}
+.sec-body{padding:12px 15px 16px}
+.sec-body>:first-child{margin-top:0}
+.sec-body>:last-child{margin-bottom:0}
+
+/* 正文与表格（紧凑清晰、出处弱化） */
+h2{font-family:"Noto Serif SC",Songti SC,serif;font-size:18px;font-weight:600;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--ink)}
+h3{font-size:15.5px;font-weight:600;margin:20px 0 8px;color:var(--ink);line-height:1.45}
+h3::before{content:"";display:inline-block;width:3.5px;height:13px;border-radius:2px;background:var(--acc);margin-right:7px;vertical-align:-1px;opacity:.8}
+p,li{font-size:15px;line-height:1.78;color:var(--ink);overflow-wrap:anywhere;word-break:break-word;margin:8px 0}
+ul,ol{padding-left:1.3em;margin:8px 0}
+li{margin:4px 0}
+strong{color:var(--ink);font-weight:600}
+blockquote{margin:10px 0;padding:10px 13px;background:var(--soft);border-left:3px solid var(--line);border-radius:0 8px 8px 0;color:var(--ink2)}
+blockquote p,blockquote li{margin:4px 0;font-size:14px;color:var(--ink2);line-height:1.7}
+pre{
+  max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  margin:10px 0;padding:10px 12px;background:var(--soft);border:1px solid var(--line);
+  border-radius:8px;font-family:inherit;font-size:13.5px;line-height:1.7;color:var(--ink);
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre code{font-family:inherit;font-size:inherit;white-space:inherit;background:none;padding:0}
+.src-tag{display:inline-block;font-size:11.5px;color:var(--muted);background:var(--soft);padding:0 6px;border-radius:4px;margin:0 2px;vertical-align:1px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+th{background:var(--th);color:var(--ink2);text-align:left;font-weight:600;font-size:12.5px;white-space:normal}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);min-width:4em;overflow-wrap:anywhere;word-break:break-word}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{min-width:4.5em;font-weight:500}
+table.has-src th:last-child,table.has-src td:last-child{font-size:12px;color:var(--muted);min-width:5.5em;max-width:10em}
+
+/* 手机端多列长表自动转为全宽规则卡：彻底告别 4 列挤成竖条面条 */
+@media (max-width:679px){
+  .tw.rtable{border:0;background:transparent;overflow:visible;margin:8px 0}
+  .tw.rtable table,.tw.rtable tbody{display:block;width:100%}
+  .tw.rtable thead{display:none}
+  .tw.rtable tr{
+    display:block;margin:0 0 8px;padding:10px 12px;
+    background:var(--bg);border:1px solid var(--line);border-radius:11px;
+  }
+  .tw.rtable tr:last-child{margin-bottom:0}
+  .tw.rtable td{
+    display:block;padding:3px 0;border:0;min-width:0!important;max-width:none!important;
+    font-size:14px;line-height:1.68;
+  }
+  .tw.rtable td:first-child{
+    font-size:14.5px;font-weight:600;color:var(--acc);
+    padding:0 0 5px;margin-bottom:4px;border-bottom:1px dashed var(--line);
+  }
+  .tw.rtable td:not(:first-child)::before{
+    content:attr(data-lb);display:inline-block;margin-right:6px;
+    padding:0 6px;border-radius:5px;background:var(--soft);color:var(--ink2);
+    font-size:11px;font-weight:600;vertical-align:1px;
+  }
+  .tw.rtable table.has-src td:last-child{
+    margin-top:4px;padding-top:4px;font-size:11.5px;color:var(--muted);
+  }
+  .tw.rtable table.has-src td:last-child::before{
+    background:transparent;padding:0;color:var(--muted);font-weight:400;content:"出处：";
+  }
+}
+
+/* 二级子节折叠卡（###）：长模块清爽分层，点哪节展哪节 */
+.sub-card{
+  margin:8px 0;border:1px solid var(--line);border-radius:11px;
+  background:var(--card);overflow:hidden;
+}
+.sub-card>summary{
+  cursor:pointer;list-style:none;padding:10px 12px;
+  display:flex;align-items:center;gap:8px;user-select:none;
+  font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.4;
+}
+.sub-card>summary::-webkit-details-marker{display:none}
+.sub-card>summary::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--acc);opacity:.75;flex:none}
+.sub-card>summary .sub-ttl{flex:1;min-width:0}
+.sub-card>summary .sub-cnt{flex:none;font-size:11px;font-weight:400;color:var(--muted)}
+.sub-card>summary .sub-ar{flex:none;font-size:14px;color:var(--muted);transition:transform .16s}
+.sub-card[open]>summary{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 45%,var(--card))}
+.sub-card[open]>summary .sub-ar{transform:rotate(90deg);color:var(--acc)}
+.sub-body{padding:10px 12px 12px}
+.sub-body>:first-child{margin-top:0}
+.sub-body>:last-child{margin-bottom:0}
+
+/* 顶部重要提示条（如医学免责提示） */
+.warn-banner{
+  margin:0 0 12px;padding:9px 13px;border-radius:10px;
+  background:var(--acc-soft);border-left:3.5px solid var(--acc);
+  font-size:13px;line-height:1.6;color:var(--ink2);
+}
+.warn-banner p{margin:0;font-size:13px;color:var(--ink2)}
+
+/* 问诊单搜索框 */
+.wz-sch{margin:0 0 12px}
+.wz-sch input{
+  width:100%;height:42px;border:1px solid var(--line);border-radius:12px;
+  background:var(--card);color:var(--ink);padding:0 14px;font-size:14.5px;outline:0;
+  box-shadow:var(--shadow);
+}
+.wz-sch input:focus{border-color:var(--acc)}
+
+/* 底部行动卡（已读 + 马上刷题 + 上下篇） */
+.foot-card{
+  margin:22px 0 0;padding:16px;border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.foot-acts{display:flex;gap:10px;flex-wrap:wrap}
+.foot-btn{
+  flex:1;min-width:130px;padding:11px 14px;border-radius:11px;font-size:14.5px;font-weight:600;
+  text-align:center;text-decoration:none;cursor:pointer;font-family:inherit;
+  border:1px solid var(--line);background:var(--soft);color:var(--ink);transition:all .15s;
+}
+.foot-btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.foot-btn.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.pager a{font-size:13px;color:var(--ink2);text-decoration:none;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pager a:hover{color:var(--acc)}
+.ext-links{margin:16px 2px 0;font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.ext-links a{color:var(--acc);text-decoration:none}
+</style></head><body><div class="top"><a href="index.html">‹ 断事图</a><b>流年运势</b><div class="top-act"><a class="top-pill" href="lian.html?ch=ln">练 20 题</a><button type="button" class="theme-btn" id="themeBtn">☾ 黑</button></div></div><main><div class="hero"><div class="hero-meta"><small>断事图</small><span class="hero-badge">20 道自测题</span></div><h1>流年运势</h1><p>「我今年怎么样」——这一年、这一步运、这个月</p></div><div class="study-bar" role="toolbar" aria-label="阅读模式"><button type="button" class="sbtn on" data-mode="quick">⚡ 极简速读</button><button type="button" class="sbtn" data-mode="full">完整深读</button><button type="button" class="sbtn" data-mode="bazi">只看八字</button><button type="button" class="sbtn" data-mode="liuren">只看六壬</button><button type="button" class="sbtn sbtn-ghost sbtn-sp" id="togAll">全部展开</button></div><section class="brief-card"><div class="brief-hd"><b>⚡ 核心速记（先抓这 7 条）</b><span>30 秒掌握</span></div><ol class="brief-list"><li><i>1</i><span>**命理的年从立春开始**，月从节气开始；腊月里常常已经过了立春，客人说的「去年腊月」可能已是「今年」。</span></li><li><i>2</i><span>**问「今年怎么样」要一件件过**：工作、钱、身体、家庭、感情、是非、住处；第一步先看原局，再看大运吉凶，最后看流年应期。</span></li><li><i>3</i><span>**三层结构**：八字分贵贱，大运判吉凶，流年看应期；流年只管应期不管吉凶；原局应期优于大运应期。</span></li><li><i>4</i><span>**大运要点**：大运反局最凶；要用的字怕虚透喜见实，要去的字喜虚透怕见实；贼捕结构喜见贼，非贼捕喜见主制之神。</span></li><li><i>5</i><span>**应期三类**：禄与原身出现应；遁藏透干应（禄神虚透主弱化，墓神余气透干主到位）；刑冲合穿墓引动应。</span></li><li><i>6</i><span>**四字诀**：合主到，冲主动，墓主收，穿主伤；原局有合以冲为应，原局有冲以合为应；流年冲大运，当运冲去、不当运冲起。</span></li><li><i>7</i><span>**六壬断流年**：干支两仪定体，哪边旺往哪边走；断月运看正时之支与初传；替人占可能应在占者身上。</span></li></ol></section><details class="sec-card k-common" id="一-常识-运气-是什么" data-kind="common"><summary><span class="sec-tag">常识</span><span class="sec-ttl">常识：运气是什么</span><span class="sec-cnt">4 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><details class="sub-card" open><summary><span class="sub-ttl">1.1 今年运气落到现实是哪几件事</span><span class="sub-cnt">7 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table><thead><tr><th>方面</th><th>好的样子</th><th>不好的样子</th></tr></thead><tbody><tr><td class="nw"><strong>工作</strong></td><td data-lb="方面">升职、调到好岗位、找到工作</td><td data-lb="好的样子">被裁、调岗、闲置、换工作</td></tr><tr><td class="nw"><strong>钱</strong></td><td data-lb="方面">涨薪、生意好、有外快</td><td data-lb="好的样子">亏损、被骗、大额支出</td></tr><tr><td class="nw"><strong>身体</strong></td><td class="nw">平安</td><td data-lb="方面">生病、手术、意外</td></tr><tr><td class="nw"><strong>家庭</strong></td><td data-lb="方面">添丁、孩子考上</td><td data-lb="好的样子">老人生病去世、家里吵</td></tr><tr><td class="nw"><strong>感情</strong></td><td class="nw">结婚、恋爱</td><td class="nw">分手、离婚</td></tr><tr><td class="nw"><strong>是非</strong></td><td class="nw">顺</td><td data-lb="方面">口舌、官司、小人</td></tr><tr><td class="nw"><strong>住处</strong></td><td data-lb="方面">买房、搬好地方</td><td class="nw">搬迁、拆迁</td></tr></tbody></table></div>
+<p>💡 <strong>断命要点</strong>：问<q class="yw">今年怎么样</q>，要把这几件<strong>一件一件过</strong>，先从原局摆正所问之事，不能笼统说<q class="yw">好</q><q class="yw">不好</q>。</p></div></details><details class="sub-card"><summary><span class="sub-ttl">1.2 一年怎么算</span><span class="sub-cnt">4 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw"><table><thead><tr><th>口径</th><th>从哪天开始</th></tr></thead><tbody><tr><td class="nw">公历年</td><td>1 月 1 日</td></tr><tr><td class="nw">农历年</td><td>正月初一（春节）</td></tr><tr><td class="nw"><strong>命理的年</strong></td><td><strong>立春</strong>（一般在公历 2 月 4 日前后）</td></tr><tr><td class="nw">命理的月</td><td><strong>节气</strong>（立春、惊蛰、清明……），不是初一</td></tr></tbody></table></div>
+<p>⚠️ <strong>腊月里常常已经过了立春</strong>——客人说<q class="yw">去年腊月</q>的事，在命理里可能已经是<q class="yw">今年</q>。</p></div></details><details class="sub-card"><summary><span class="sub-ttl">1.3 民间的几种说法</span><span class="sub-cnt">4 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw"><table><thead><tr><th>说法</th><th>是什么</th></tr></thead><tbody><tr><td class="nw"><strong>本命年</strong></td><td>流年地支与自己属相相同（如属蛇的人逢巳年）</td></tr><tr><td class="nw"><strong>犯太岁</strong></td><td>流年与属相冲、刑、害等（各派口径不一）</td></tr><tr><td class="nw"><strong>交运、换运</strong></td><td>十年一步大运交接</td></tr><tr><td class="nw"><strong>转运</strong></td><td>坏运走完、好运开始</td></tr></tbody></table></div>
+<p>💡 <strong>断命要点</strong>：盲派断流年以<strong>原局与大运定吉凶、流年看冲合刑穿墓引动</strong>，不单凭民间的<q class="yw">本命年</q><q class="yw">犯太岁</q>论吉凶。</p></div></details><details class="sub-card"><summary><span class="sub-ttl">1.4 运是大势，年是落点</span><span class="sub-cnt">3 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><ul><li><strong>十年一步运</strong>：这十年的大方向（上升期、平台期、低谷期）</li><li><strong>一年一个流年</strong>：大方向里具体哪一年出事</li><li><strong>一个月</strong>：再细到月</li></ul></div></details></div></details><details class="sec-card k-bazi" id="二-八字怎么看" data-kind="bazi" open><summary><span class="sec-tag">八字</span><span class="sec-ttl">八字怎么看</span><span class="sec-cnt">6 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><details class="sub-card" open><summary><span class="sub-ttl">2.1 三层结构（先看原局）</span><span class="sub-ar">›</span></summary><div class="sub-body"><blockquote><p><q class="yw">一般而言，<strong>八字分贵贱，大运判吉凶，流年看应期</strong>，大运和流年只是对原命局事件发生时间早晚的应验。</q><span class="src">初级·命局的应期</span><span class="src">中级·应期</span><br><q class="yw"><strong>流年只管应期，不管吉凶，吉凶由原局与大运管</strong>。</q><span class="src">专题·应期</span><br>⭐ <q class="yw"><strong>先论原局应期，再论大运应期——原局应期优于大运应期</strong>。</q><span class="src">盲派断命思路与步骤</span></p></blockquote>
+<p>⭐ <strong>所以<q class="yw">今年怎么样</q>的第一步不是看今年</strong>，是先看<strong>原局里有哪些做功与病灶</strong>（1.1 那张表），再看大运是成全还是破坏，最后看流年引动哪一件。</p></div></details><details class="sub-card"><summary><span class="sub-ttl">2.2 大运：这十年</span><span class="sub-cnt">6 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><blockquote><p><q class="yw"><strong>大运＝路，原局＝车</strong>。原局不好大运好，也能在此运中好，但运过即完。</q><span class="src">盲派断命思路与步骤</span></p></blockquote>
+<div class="tw rtable"><table class="has-src"><thead><tr><th>规则</th><th>原话与要点</th><th>出处</th></tr></thead><tbody><tr><td data-lb="规则">⭐ <strong>大运反局最凶</strong></td><td data-lb="原话与要点">大运所表达的意思与原局或日主相反（把所用的全坏、所制的全生），此运必出灾（破财、坐牢、伤亡）</td><td data-lb="出处">初级·八字基础问题</td></tr><tr><td class="nw"><strong>反客为主</strong></td><td data-lb="规则">八字为主，大运流年为客；大运出现原局的字，即为该字到了，反客为主；原局为吉则应吉，原局为凶则应凶</td><td data-lb="原话与要点">初级·命局的应期</td></tr><tr><td class="nw">⭐ <strong>虚实喜忌</strong></td><td data-lb="规则">原局<strong>要用的字</strong>怕大运虚透、最喜见实；原局<strong>要去的字（为忌之字）</strong>喜大运虚透、最怕见实</td><td data-lb="原话与要点">初级·命局的应期</td></tr><tr><td class="nw">⭐ <strong>贼捕结构</strong></td><td data-lb="规则">原局为<q class="yw"><strong>贼捕</strong></q>结构（制干净），大运流年喜见<q class="yw">贼</q>（被制之神），不喜见<q class="yw">捕</q>不见<q class="yw">贼</q>；制不干净（非贼捕）则喜见主制之神</td><td data-lb="原话与要点">初级·命局的应期</td></tr><tr><td class="nw"><strong>大运体用</strong></td><td data-lb="规则">十年大运分天干五年、地支五年（五年一交运）；体是静态，用是动态。注：中级·应期记<q class="yw">行天干运，地支为体、天干为用；行地支运，天干为体、地支为用</q>，专题·应期记相反口径，两说并存照录</td><td data-lb="原话与要点">中级·应期；专题·应期；高级·济南面授笔记</td></tr><tr><td data-lb="规则"><strong>大运字视同紧邻</strong></td><td data-lb="原话与要点">大运之字可视与命局之字紧邻作用（原局相隔制不到的，大运到来可直接制）</td><td data-lb="出处">初级·命局的应期</td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">2.3 流年应期的三类</span><span class="sub-cnt">3 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table class="has-src"><thead><tr><th>类</th><th>原话与要点</th><th>出处</th></tr></thead><tbody><tr><td data-lb="类"><strong>① 禄与原身应期（出现应）</strong></td><td data-lb="原话与要点"><q class="yw">八字中某字在流年（大运）中出现<strong>或见其禄神与原身</strong>，则此年（运）要发生与该字有关的事情</q>；<strong>见禄代表原身，见原身代表禄，此条具有优先性</strong>；作用照搬原局（辰戌丑未四库无原身）</td><td data-lb="出处">中级·应期；专题·应期</td></tr><tr><td data-lb="类"><strong>② 遁藏透干应期（干支对应）</strong></td><td data-lb="原话与要点"><q class="yw">地支中某字遁藏，在大运或流年的<strong>天干出现</strong>，也是地支此字的应期</q>——如原局有戌，运年出现丁，丁即代表戌；原局有亥，运年现甲即代表亥。⭐ 要点：<strong>禄神虚透到大运流年主弱化，墓神或余气透干不主弱化而主到位</strong></td><td data-lb="出处">中级·应期；专题·应期</td></tr><tr><td data-lb="类"><strong>③ 刑冲合穿墓应期（引动应）</strong></td><td data-lb="原话与要点"><q class="yw">流年或大运与八字产生<strong>冲、合、刑、穿、墓</strong>，都是一种应期……作用到哪个字，哪个字在此运此年就会发生应事</q>；通过合局、与墓之气到位也可引动墓库（如<strong>申酉可引动丑，亥子可引动辰</strong>）</td><td data-lb="出处">中级·应期；专题·应期</td></tr></tbody></table></div>
+<p><strong>干支对应速查</strong><span class="src">专题·应期</span>：<br>甲↔亥寅｜乙↔卯未辰（优先：卯→未→辰）｜丙↔寅巳｜丁↔午戌未｜戊↔巳戌辰｜己↔午未丑｜庚↔申｜辛↔酉丑｜壬↔亥申｜癸↔子辰丑。</p></div></details><details class="sub-card"><summary><span class="sub-ttl">2.4 ⭐ 四字诀与冲合反用</span><span class="sub-cnt">9 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><div class="tw rtable"><table><thead><tr><th>作用</th><th>主什么</th><th>落到现实</th></tr></thead><tbody><tr><td class="nw"><strong>合</strong></td><td class="nw">主<strong>到</strong></td><td data-lb="作用">来了：结婚、得财、得职位</td></tr><tr><td class="nw"><strong>冲</strong></td><td class="nw">主<strong>动</strong></td><td data-lb="作用">动了：搬家、换工作、出行、也可能冲破</td></tr><tr><td class="nw"><strong>墓</strong></td><td class="nw">主<strong>收</strong></td><td data-lb="作用">收了：存起来、关起来、也可能是走了</td></tr><tr><td class="nw"><strong>穿</strong></td><td class="nw">主<strong>伤</strong></td><td data-lb="作用">伤了：手术、破财、关系破裂、犯小人</td></tr></tbody></table></div>
+<p><span class="src">中级·应期</span><span class="src">初级·命局的应期</span></p>
+<div class="tw rtable"><table class="has-src"><thead><tr><th>关键规则</th><th>说明</th><th>出处</th></tr></thead><tbody><tr><td data-lb="关键规则">⭐ <strong>原局有合，以冲为应</strong></td><td data-lb="说明">冲能动而促合之应，并非冲开（如己巳运合甲掌权，至庚辰年冲而掌权）</td><td data-lb="出处">初级·命局的应期；中级·应期</td></tr><tr><td data-lb="关键规则">⭐ <strong>原局有冲，以合为应</strong></td><td data-lb="说明">合能解冲（如妻宫巳受亥冲，申年合巳解冲而相识）</td><td data-lb="出处">初级·命局的应期；中级·应期</td></tr><tr><td data-lb="关键规则"><strong>流年合大运／冲大运</strong></td><td data-lb="说明">流年合大运为<strong>合动</strong>；流年冲大运看当运不当运：<strong>当运为冲去，不当运为冲起</strong>（提前起作用）</td><td data-lb="出处">中级·应期；初级·命局的应期</td></tr><tr><td class="nw"><strong>旺衰论冲穿</strong></td><td data-lb="关键规则"><strong>旺者冲衰为冲破/冲去，旺者冲旺为冲起</strong>；原局旺字被穿主难受，原局衰字被穿则易出凶</td><td data-lb="说明">中级·应期；初级·命局的应期</td></tr><tr><td class="nw"><strong>天地合绊</strong></td><td data-lb="关键规则">流年与大运或原局<strong>天地合绊</strong>，则该字被绊住，不发挥作用</td><td class="nw">中级·应期</td></tr></tbody></table></div></div></details><details class="sub-card"><summary><span class="sub-ttl">2.5 大限与交脱诀</span><span class="sub-ar">›</span></summary><div class="sub-body"><p>大限（年 1–18、月 18–35、日 35–55、时 55 以后）与大运是<q class="yw"><strong>与</strong></q>的关系：运限应吉逢凶运则过运应吉，运限应凶逢吉运则过运应凶，运限应凶后逢吉运则未到吉运必见凶<span class="src">初级·命局的应期</span><span class="src">中级·应期</span>。详见<q class="yw">人生年龄</q>篇 2.3。</p></div></details><details class="sub-card"><summary><span class="sub-ttl">2.6 实战看运年步骤</span><span class="sub-ar">›</span></summary><div class="sub-body"><pre><code>第1步 先看原局：确定格局与核心功神，确认这件事是不是原局里必然要发生的
+第2步 锁定对象：找出代表这件事的字，看它在原局是什么状态（被制？被用？入墓？受穿？）
+第3步 看大运（路）：是否反局？要用的字见实还是虚透？贼捕结构见贼还是见捕？
+第4步 断流年：原局应期优于大运应期——查禄与原身出现、遁藏透干、刑冲合穿墓引动</code></pre>
+<p><span class="src">盲派断命思路与步骤</span><span class="src">中级·应期</span></p></div></details></div></details><details class="sec-card k-liuren" id="三-六壬怎么看" data-kind="liuren" open><summary><span class="sec-tag">六壬</span><span class="sec-ttl">六壬怎么看</span><span class="sec-cnt">6 条</span><span class="sec-ar">›</span></summary><div class="sec-body"><blockquote><p>六壬一课占一件事，也可以占<q class="yw"><strong>这一年</strong></q><q class="yw"><strong>这个月</strong></q>，甚至用生辰起课断<q class="yw"><strong>一辈子</strong></q>。</p></blockquote>
+<div class="tw rtable"><table><thead><tr><th>课例</th><th>占什么</th><th>怎么看</th></tr></thead><tbody><tr><td class="nw">⭐ 例183</td><td data-lb="课例"><strong>这一年的流年</strong>（43 岁人）</td><td data-lb="占什么"><q class="yw">⭐ <strong>干支两仪定体：人宅／动静／男女／内外</strong></q><q class="yw"><strong>哪边旺就往哪边走</strong></q>——干旺支衰 ⇒ <strong>宜出外、不利家居</strong>；三刑刑到日干本体＋哪几位空＝凶应在谁</td></tr><tr><td class="nw">⭐ 例184</td><td class="nw"><strong>这个月的运气</strong></td><td data-lb="课例"><q class="yw">⭐ <strong>判来意看正时之支与初传，重象必验</strong></q>——本月因长辈旧债起口舌、破点财；<q class="yw"><strong>断凶要留出『能不能忍』的余地</strong></q></td></tr><tr><td class="nw">⭐ 例186</td><td data-lb="课例"><strong>用出生年月日时起课断一辈子</strong></td><td data-lb="占什么"><q class="yw">⭐ <strong>终身可用生辰演课</strong></q>；旬仪在初传＝早年安乐；空亡的贵人要等<strong>填实或冲实</strong>之年</td></tr><tr><td class="nw">例182</td><td class="nw">替家人占终身</td><td data-lb="课例">干上神＝一生所处的场所，其阴神＝所仰仗的人；<strong>替人占可能应在占者身上</strong></td></tr><tr><td class="nw">例185</td><td data-lb="课例">问寿数还是功名</td><td data-lb="占什么">同盘两问答案相反——<strong>先问清所占何事</strong></td></tr><tr><td class="nw">例187</td><td data-lb="课例">断他中在哪一科</td><td data-lb="占什么"><strong>行年从本旬在地盘的位置起一岁顺数</strong>；行年上的字与天将决定哪一年应</td></tr></tbody></table></div>
+<p>⭐ <strong>对照常识 1.1</strong>：例183<q class="yw">本人在外清吉，家中妻子儿女却大凶</q>——同一年，<strong>人和宅分开看</strong>，好坏可以完全相反。</p></div></details><details class="sec-card k-case" id="四-案例" data-kind="case"><summary><span class="sec-tag">案例</span><span class="sec-ttl">案例</span><span class="sec-cnt">2 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><details class="sub-card" open><summary><span class="sub-ttl">八字</span><span class="sub-cnt">7 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><ul><li><strong>乾造：丁亥 庚戌 己巳 庚午</strong>（蒋介石）——遁藏透干应期：原局火燥土制亥水（内藏甲木官星），行甲辰运之甲运，亥中甲木实透合身反被制，兵败去台<span class="src">中级·应期</span><span class="src">初级·命局的应期</span>。</li><li><strong>乾造：乙巳 己丑 壬辰 辛丑</strong>——墓用做功＋透干应期：戌运冲开财库发财数亿；乙酉运之乙运，乙代表原局辰土，被辛克坏等于坏了辰，非法集资坐牢<span class="src">中级·应期</span><span class="src">专题·应期</span>。</li><li><strong>乾造：甲辰 庚午 辛亥 壬辰</strong>——遁藏虚透＋穿宫：亥为妻宫藏甲财，行甲戌运甲申年，甲虚透表妻走，申穿妻宫亥，此年离婚分家产<span class="src">中级·应期</span><span class="src">初级·命局的应期</span>。</li><li><strong>乾造：丙午 辛卯 丁卯 丙午</strong> vs <strong>丙午 辛卯 丁卯 壬子</strong>——贼捕与非贼捕对照：前造贼捕结构，甲午运见捕不吉，遇庚辰、辛巳见贼之年反而大发；后造非贼捕，走甲午运午直接冲制子杀发财<span class="src">初级·命局的应期</span>。</li><li><strong>乾造：戊申 甲寅 辛卯 癸巳</strong>（薄一波）——大运反局：丙辰运丙虚透、辰晦巳穿卯生申，坏用生制，反局坐牢；丁巳运丁丑年转吉出狱<span class="src">初级·八字基础问题</span>。</li><li><strong>乾造：癸卯 丁巳 丁巳 丙午</strong>——穿与解穿：癸丑运丑穿午禄，与导师不和；癸未年丑未冲、午未合解穿，顺利毕业<span class="src">中级·应期</span><span class="src">初级·命局的应期</span>。</li><li><strong>乾造：丁未 辛亥 乙巳 丁丑</strong>（段师）——禄到见穿：申运壬午年丁通禄于午被丑穿，应学生盗卖资料；乙酉年巳酉丑拱杀局，应小人作坏<span class="src">中级·应期</span>。</li></ul></div></details><details class="sub-card"><summary><span class="sub-ttl">六壬（题号对应六壬神课课例）</span><span class="sub-cnt">4 条</span><span class="sub-ar">›</span></summary><div class="sub-body"><ul><li>例183 ⭐ 占流年：干旺支衰宜出外</li><li>例184 ⭐ 占这个月</li><li>例186 ⭐ 生辰起课断终身</li><li>例182、185、187</li></ul></div></details></div></details><details class="sec-card k-check" id="五-开盘确认与先断后验" data-kind="check"><summary><span class="sec-tag">问诊</span><span class="sec-ttl">开盘确认与先断后验</span><span class="sec-cnt">5 条</span><span class="sec-ar">›</span></summary><div class="sec-body"><p><strong>开口前只确认两件</strong>（盘上看不出来，错了整盘白断）：</p>
+<div class="tw rtable"><table><thead><tr><th>先确认</th><th>为什么</th><th>不确认会错在哪</th></tr></thead><tbody><tr><td data-lb="先确认"><strong>出生时间准不准</strong>；事情发生在哪个月（腊月、正月要对立春）</td><td data-lb="为什么">1.2：年按交节</td><td class="nw">年份差一年</td></tr><tr><td data-lb="先确认"><strong>问自己还是问家人</strong></td><td data-lb="为什么">例183：人宅分开</td><td data-lb="不确认会错在哪">家里的事断到自己身上</td></tr></tbody></table></div>
+<p><strong>其余的不要先问，先看盘、先开口，再用对方的反应验证</strong>：</p>
+<div class="tw rtable"><table><thead><tr><th>盘上先看</th><th>先怎么说（一句话，让对方点头或摇头）</th><th>为什么</th></tr></thead><tbody><tr><td data-lb="盘上先看">现在走哪步大运、是否刚换运或走天干/地支运</td><td data-lb="先怎么说（一句话，让对方点头或摇头）">“这步运（或前几年）你有一个明显的转折，对吗？”</td><td data-lb="为什么">2.2：大运定吉凶、五年一交运</td></tr><tr><td data-lb="盘上先看">今年被引动的是哪几件（出现、透干、冲合刑穿墓）</td><td data-lb="先怎么说（一句话，让对方点头或摇头）">先报最重的一两件：“今年工作（或家里）有一件动静。”</td><td data-lb="为什么">1.1：“运气”要拆开看；对方在哪件上接话，就是他最关心的那件</td></tr><tr><td data-lb="盘上先看">已经过去的流年</td><td data-lb="先怎么说（一句话，让对方点头或摇头）">“某年是不是发生过一件……的事？”</td><td data-lb="为什么">用已发生的大事校准原局与大运，对上了再往后断</td></tr></tbody></table></div>
+<p>⚠️ <strong>分寸</strong>：对方接不上的，不要追着解释，回头检查是不是时辰、大运或交节用错了。</p></div></details><section class="foot-card"><div class="foot-acts"><button id="rdBtn" type="button" class="foot-btn" data-k="流年">☐ 标记为已读</button><a class="foot-btn pri" href="lian.html?ch=ln">马上练这一篇（20 题）›</a></div><div class="pager"><a href="sf.html">‹ 上一篇：示范</a><a href="xg.html">下一篇：性格 ›</a></div></section><div class="ext-links"><span>延伸：</span><a href="https://nevergiveup0618.github.io/mangpai-course/">盲派八字（课程·题库）</a><a href="https://nevergiveup0618.github.io/liuren-course/">六壬神课（课程·案例）</a></div></main><script>(function(){var b=document.getElementById("themeBtn");if(!b)return;var r=document.documentElement;function e(){var t=r.getAttribute("data-theme");if(t)return t;return(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}function p(){b.textContent=e()==="dark"?"☀ 白":"☾ 黑"}b.addEventListener("click",function(){var n=e()==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("xy_theme",n)}catch(x){}p()});p()})();</script><script>
+(function(){
+  var KEY_MODE='ds_study_mode';
+  var cards=[].slice.call(document.querySelectorAll('.sec-card'));
+  var btns=[].slice.call(document.querySelectorAll('.sbtn[data-mode]'));
+  function setSubs(card, openAll){
+    var subs=[].slice.call(card.querySelectorAll('.sub-card'));
+    subs.forEach(function(s, idx){ s.open = openAll ? true : (idx === 0); });
+  }
+  function applyMode(m){
+    btns.forEach(function(b){b.classList.toggle('on',b.dataset.mode===m)});
+    cards.forEach(function(c){
+      var k=c.dataset.kind||'other';
+      var show=true;
+      if(m==='bazi') show=(k==='bazi'||k==='summary');
+      else if(m==='liuren') show=(k==='liuren'||k==='summary');
+      c.dataset.hidden=show?'0':'1';
+      if(show){
+        if(m==='full'){ c.open=true; setSubs(c,true); }
+        else if(m==='bazi'){ c.open=(k==='bazi'); setSubs(c,false); }
+        else if(m==='liuren'){ c.open=(k==='liuren'); setSubs(c,false); }
+        else { c.open=(k==='bazi'||k==='liuren'||k==='core'); setSubs(c,false); }
+      }
+    });
+    var tog=document.getElementById('togAll');
+    if(tog) tog.textContent=(m==='full')?'全部收起':'全部展开';
+    try{localStorage.setItem(KEY_MODE,m)}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){applyMode(b.dataset.mode)})});
+  var tog=document.getElementById('togAll');
+  if(tog){
+    tog.addEventListener('click',function(){
+      var vis=cards.filter(function(c){return c.dataset.hidden!=='1'});
+      var allSubs=[].concat.apply([],vis.map(function(c){return [].slice.call(c.querySelectorAll('.sub-card'))}));
+      var anyClosed=vis.some(function(c){return !c.open})||allSubs.some(function(s){return !s.open});
+      vis.forEach(function(c){c.open=anyClosed});
+      allSubs.forEach(function(s){s.open=anyClosed});
+      tog.textContent=anyClosed?'全部收起':'全部展开';
+    });
+  }
+  var wzq=document.getElementById('wzq');
+  if(wzq){
+    wzq.addEventListener('input',function(){
+      var kw=wzq.value.trim();
+      cards.forEach(function(c){
+        var hit=!kw||c.textContent.indexOf(kw)>=0;
+        c.dataset.hidden=hit?'0':'1';
+        if(kw&&hit) c.open=true;
+      });
+    });
+  }
+  if(btns.length){
+    var init='quick';
+    try{var sv=localStorage.getItem(KEY_MODE);if(sv&&['quick','full','bazi','liuren'].indexOf(sv)>=0)init=sv}catch(e){}
+    if((init==='bazi'&&!cards.some(function(c){return c.dataset.kind==='bazi'}))||
+       (init==='liuren'&&!cards.some(function(c){return c.dataset.kind==='liuren'}))){
+      init='quick';
+    }
+    applyMode(init);
+  }
+  var rb=document.getElementById('rdBtn');
+  if(rb){
+    var k=rb.dataset.k;
+    function g(){try{return JSON.parse(localStorage.getItem('ds-read')||'{}')}catch(e){return{}}}
+    function paint(){
+      var on=!!g()[k];
+      rb.textContent=on?'✓ 已掌握（再点取消）':'☐ 标记为已读';
+      rb.classList.toggle('done',on);
+    }
+    rb.onclick=function(){
+      var r=g(); if(r[k]) delete r[k]; else r[k]=Date.now();
+      try{localStorage.setItem('ds-read',JSON.stringify(r))}catch(e){}
+      paint();
+    };
+    paint();
+  }
+})();
+</script></body></html>

@@ -209,6 +209,66 @@ tr:last-child td{border-bottom:0}
 th:first-child,td:first-child{min-width:4.5em;font-weight:500}
 table.has-src th:last-child,table.has-src td:last-child{font-size:12px;color:var(--muted);min-width:5.5em;max-width:10em}
 
+/* 手机端多列长表自动转为全宽规则卡：彻底告别 4 列挤成竖条面条 */
+@media (max-width:679px){
+  .tw.rtable{border:0;background:transparent;overflow:visible;margin:8px 0}
+  .tw.rtable table,.tw.rtable tbody{display:block;width:100%}
+  .tw.rtable thead{display:none}
+  .tw.rtable tr{
+    display:block;margin:0 0 8px;padding:10px 12px;
+    background:var(--bg);border:1px solid var(--line);border-radius:11px;
+  }
+  .tw.rtable tr:last-child{margin-bottom:0}
+  .tw.rtable td{
+    display:block;padding:3px 0;border:0;min-width:0!important;max-width:none!important;
+    font-size:14px;line-height:1.68;
+  }
+  .tw.rtable td:first-child{
+    font-size:14.5px;font-weight:600;color:var(--acc);
+    padding:0 0 5px;margin-bottom:4px;border-bottom:1px dashed var(--line);
+  }
+  .tw.rtable td:not(:first-child)::before{
+    content:attr(data-lb);display:inline-block;margin-right:6px;
+    padding:0 6px;border-radius:5px;background:var(--soft);color:var(--ink2);
+    font-size:11px;font-weight:600;vertical-align:1px;
+  }
+  .tw.rtable table.has-src td:last-child{
+    margin-top:4px;padding-top:4px;font-size:11.5px;color:var(--muted);
+  }
+  .tw.rtable table.has-src td:last-child::before{
+    background:transparent;padding:0;color:var(--muted);font-weight:400;content:"出处：";
+  }
+}
+
+/* 二级子节折叠卡（###）：长模块清爽分层，点哪节展哪节 */
+.sub-card{
+  margin:8px 0;border:1px solid var(--line);border-radius:11px;
+  background:var(--card);overflow:hidden;
+}
+.sub-card>summary{
+  cursor:pointer;list-style:none;padding:10px 12px;
+  display:flex;align-items:center;gap:8px;user-select:none;
+  font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.4;
+}
+.sub-card>summary::-webkit-details-marker{display:none}
+.sub-card>summary::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--acc);opacity:.75;flex:none}
+.sub-card>summary .sub-ttl{flex:1;min-width:0}
+.sub-card>summary .sub-cnt{flex:none;font-size:11px;font-weight:400;color:var(--muted)}
+.sub-card>summary .sub-ar{flex:none;font-size:14px;color:var(--muted);transition:transform .16s}
+.sub-card[open]>summary{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 45%,var(--card))}
+.sub-card[open]>summary .sub-ar{transform:rotate(90deg);color:var(--acc)}
+.sub-body{padding:10px 12px 12px}
+.sub-body>:first-child{margin-top:0}
+.sub-body>:last-child{margin-bottom:0}
+
+/* 顶部重要提示条（如医学免责提示） */
+.warn-banner{
+  margin:0 0 12px;padding:9px 13px;border-radius:10px;
+  background:var(--acc-soft);border-left:3.5px solid var(--acc);
+  font-size:13px;line-height:1.6;color:var(--ink2);
+}
+.warn-banner p{margin:0;font-size:13px;color:var(--ink2)}
+
 /* 问诊单搜索框 */
 .wz-sch{margin:0 0 12px}
 .wz-sch input{
@@ -312,6 +372,10 @@ ARTICLE_JS = """
   var KEY_MODE='ds_study_mode';
   var cards=[].slice.call(document.querySelectorAll('.sec-card'));
   var btns=[].slice.call(document.querySelectorAll('.sbtn[data-mode]'));
+  function setSubs(card, openAll){
+    var subs=[].slice.call(card.querySelectorAll('.sub-card'));
+    subs.forEach(function(s, idx){ s.open = openAll ? true : (idx === 0); });
+  }
   function applyMode(m){
     btns.forEach(function(b){b.classList.toggle('on',b.dataset.mode===m)});
     cards.forEach(function(c){
@@ -321,12 +385,14 @@ ARTICLE_JS = """
       else if(m==='liuren') show=(k==='liuren'||k==='summary');
       c.dataset.hidden=show?'0':'1';
       if(show){
-        if(m==='full') c.open=true;
-        else if(m==='bazi') c.open=(k==='bazi');
-        else if(m==='liuren') c.open=(k==='liuren');
-        else c.open=(k==='bazi'||k==='liuren'||k==='core');
+        if(m==='full'){ c.open=true; setSubs(c,true); }
+        else if(m==='bazi'){ c.open=(k==='bazi'); setSubs(c,false); }
+        else if(m==='liuren'){ c.open=(k==='liuren'); setSubs(c,false); }
+        else { c.open=(k==='bazi'||k==='liuren'||k==='core'); setSubs(c,false); }
       }
     });
+    var tog=document.getElementById('togAll');
+    if(tog) tog.textContent=(m==='full')?'全部收起':'全部展开';
     try{localStorage.setItem(KEY_MODE,m)}catch(e){}
   }
   btns.forEach(function(b){b.addEventListener('click',function(){applyMode(b.dataset.mode)})});
@@ -334,8 +400,10 @@ ARTICLE_JS = """
   if(tog){
     tog.addEventListener('click',function(){
       var vis=cards.filter(function(c){return c.dataset.hidden!=='1'});
-      var anyClosed=vis.some(function(c){return !c.open});
+      var allSubs=[].concat.apply([],vis.map(function(c){return [].slice.call(c.querySelectorAll('.sub-card'))}));
+      var anyClosed=vis.some(function(c){return !c.open})||allSubs.some(function(s){return !s.open});
       vis.forEach(function(c){c.open=anyClosed});
+      allSubs.forEach(function(s){s.open=anyClosed});
       tog.textContent=anyClosed?'全部收起':'全部展开';
     });
   }
@@ -353,14 +421,12 @@ ARTICLE_JS = """
   if(btns.length){
     var init='quick';
     try{var sv=localStorage.getItem(KEY_MODE);if(sv&&['quick','full','bazi','liuren'].indexOf(sv)>=0)init=sv}catch(e){}
-    // 如果本篇没有对应术数模块，回退到极简速读
     if((init==='bazi'&&!cards.some(function(c){return c.dataset.kind==='bazi'}))||
        (init==='liuren'&&!cards.some(function(c){return c.dataset.kind==='liuren'}))){
       init='quick';
     }
     applyMode(init);
   }
-  // 标记已读
   var rb=document.getElementById('rdBtn');
   if(rb){
     var k=rb.dataset.k;
@@ -404,15 +470,63 @@ def clean_h2_title(t):
     t = re.sub(r'（[^）]*(?:出自|盲派|通解|逐条)[^）]*）', '', t)
     return t.strip()
 
+def enhance_tables(h):
+    def repl_tw(m):
+        inner = m.group(1)
+        ths = [re.sub(r'<[^>]+>', '', t).strip() for t in re.findall(r'<th[^>]*>(.*?)</th>', inner, flags=re.S)]
+        if not ths:
+            return m.group(0)
+        has_src = (ths[-1] == '出处')
+        # 3列及以上，或包含较长单元格的表格在手机端自动卡片化
+        tds_plain = [re.sub(r'<[^>]+>', '', t).strip() for t in re.findall(r'<td[^>]*>(.*?)</td>', inner, flags=re.S)]
+        max_td = max((len(x) for x in tds_plain), default=0)
+        is_rtable = (len(ths) >= 3) or (len(ths) == 2 and max_td >= 22)
+        if has_src:
+            inner = inner.replace('<table>', '<table class="has-src">', 1)
+        if is_rtable:
+            def tag_tr(rm):
+                row_html = rm.group(0)
+                idx = [0]
+                def tag_td(dm):
+                    i = idx[0]
+                    idx[0] += 1
+                    lb = html.escape(ths[i]) if i < len(ths) else ''
+                    return '<td data-lb="%s">' % lb
+                return re.sub(r'<td>', tag_td, row_html)
+            inner = re.sub(r'<tbody>[\s\S]*?</tbody>', lambda bm: re.sub(r'<tr>[\s\S]*?</tr>', tag_tr, bm.group(0)), inner)
+            return '<div class="tw rtable">%s</div>' % inner
+        return '<div class="tw">%s</div>' % inner
+    return re.sub(r'<div class="tw">([\s\S]*?)</div>', repl_tw, h)
+
+def wrap_subsections(sec_html):
+    h3s = re.findall(r'<h3[^>]*>.*?</h3>', sec_html, flags=re.S)
+    if len(h3s) < 2:
+        return sec_html
+    parts = re.split(r'(<h3[^>]*>.*?</h3>)', sec_html, flags=re.S)
+    out = [parts[0]] if parts[0].strip() else []
+    sub_idx = 0
+    for i in range(1, len(parts), 2):
+        h3_tag = parts[i]
+        sub_body = parts[i + 1] if i + 1 < len(parts) else ''
+        htxt = re.sub(r'<[^>]+>', '', h3_tag).strip()
+        rows = len(re.findall(r'<tr\b', sub_body)) - len(re.findall(r'<thead>', sub_body))
+        lis = len(re.findall(r'<li\b', sub_body))
+        cnt = rows if rows > 0 else lis
+        cnt_html = ('<span class="sub-cnt">%d 条</span>' % cnt) if cnt > 0 else ''
+        open_attr = ' open' if sub_idx == 0 else ''
+        out.append(
+            '<details class="sub-card"%s><summary><span class="sub-ttl">%s</span>%s<span class="sub-ar">›</span></summary>'
+            '<div class="sub-body">%s</div></details>' % (open_attr, html.escape(htxt), cnt_html, sub_body.strip())
+        )
+        sub_idx += 1
+    return ''.join(out)
+
 def decorate_html(h):
-    # 把出处注 〔...〕 弱化为淡雅标签
     h = re.sub(r'〔([^〕]{1,40})〕', r'<span class="src-tag">\1</span>', h)
-    # 标出含「出处」列的表格，让最后一列样式弱化
-    h = re.sub(r'<table>(\s*<thead>\s*<tr>(?:(?!</tr>).)*<th>出处</th>)', r'<table class="has-src">\1', h, flags=re.S)
+    h = enhance_tables(h)
     return h
 
 def split_sections(body_html, is_wenzhen=False, is_shifan=False):
-    # 拆出开头导读（首个 h2 之前的 blockquote/p/hr）和各 h2 区块
     parts = re.split(r'(<h2 id="[^"]+">.*?</h2>)', body_html, flags=re.S)
     preface = parts[0].strip()
     preface = re.sub(r'<hr\s*/?>\s*$', '', preface).strip()
@@ -439,6 +553,8 @@ def split_sections(body_html, is_wenzhen=False, is_shifan=False):
             sub_cnt = len(re.findall(r'<tr\b', sec_html)) - len(re.findall(r'<thead>', sec_html))
         cnt_lbl = ('%d 节' % sub_cnt) if re.search(r'<h3\b', sec_html) else (('%d 条' % sub_cnt) if sub_cnt > 0 else '')
         sec_html = decorate_html(sec_html)
+        if not is_wenzhen and not is_shifan:
+            sec_html = wrap_subsections(sec_html)
         open_attr = ' open' if default_open else ''
         card = (
             '<details class="sec-card k-%s" id="%s" data-kind="%s"%s>'
@@ -454,10 +570,14 @@ def split_sections(body_html, is_wenzhen=False, is_shifan=False):
         sec_cards.append(card)
     preface_html = ''
     if preface:
-        preface_html = (
-            '<details class="preface-fold"><summary>📖 编排与读法说明（可选）</summary>'
-            '<div class="preface-body">%s</div></details>'
-        ) % decorate_html(preface)
+        plain_pre = re.sub(r'<[^>]+>', '', preface).strip()
+        if len(plain_pre) <= 160:
+            preface_html = '<div class="warn-banner">%s</div>' % decorate_html(preface)
+        else:
+            preface_html = (
+                '<details class="preface-fold"><summary>📖 编排与读法说明（可选）</summary>'
+                '<div class="preface-body">%s</div></details>'
+            ) % decorate_html(preface)
     return preface_html, ''.join(sec_cards), kinds_present
 
 def build(md_path, prev_info=None, next_info=None):
@@ -552,7 +672,7 @@ def build(md_path, prev_info=None, next_info=None):
         html.escape(title), CSS, html.escape(short_title), top_quiz,
         ('<span class="hero-badge">%d 道自测题</span>' % q_count) if q_count else '',
         html.escape(short_title), html.escape(subtitle),
-        bar_html, brief_html, secs_html, preface_html, foot_html,
+        bar_html, preface_html, brief_html, secs_html, foot_html,
         THEME_JS, ARTICLE_JS,
     )
 
