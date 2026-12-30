@@ -1,98 +1,310 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>断事图 · 象义随身</title><script>(function(){try{var t=localStorage.getItem("xy_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><style>
-/* 阅读材料配色（2026-10-22 用户：原来的朱砂配色「作为阅读材料看着太累」）
-   原则：底色柔和不刺眼、正文深灰不纯黑、粗体不变色、朱砂只留给小标记。 */
-:root{--bg:#faf8f3;--card:#ffffff;--ink:#33302b;--ink2:#5c574f;--muted:#948c80;--line:#ebe5da;
---acc:#a8573f;--soft:#f3efe7;--th:#f5f1ea}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1b19;--card:#242320;--ink:#dcd6cc;--ink2:#b5aea3;--muted:#8d867b;--line:#36332e;
---acc:#c98a6f;--soft:#2a2825;--th:#2a2825}}
-:root[data-theme="dark"]{--bg:#1c1b19;--card:#242320;--ink:#dcd6cc;--ink2:#b5aea3;--muted:#8d867b;--line:#36332e;
---acc:#c98a6f;--soft:#2a2825;--th:#2a2825}
-.theme-btn{width:60px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font-size:12px;padding:3px 0;cursor:pointer;font-family:inherit}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;max-width:100%;overflow-x:clip}
-body{margin:0;max-width:100%;overflow-x:clip;background:var(--bg);color:var(--ink);font:17px/1.95 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.01em}
-main{width:100%;max-width:720px;margin:0 auto;padding:0 18px 80px}
-@media (min-width:1000px){main:not(.ix){max-width:980px}}
-.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center}
-.top a{color:var(--muted);text-decoration:none;font-size:14px}.top b{flex:1;text-align:center;font-size:15px;font-weight:500;color:var(--ink2)}
-.hero{margin:28px 0 10px;padding:0 0 18px;border-bottom:1px solid var(--line)}
-.hero small{letter-spacing:.24em;color:var(--acc);font-size:12px}
-.hero h1{margin:6px 0 4px;font-family:"Noto Serif SC",Songti SC,serif;font-size:28px;font-weight:600;letter-spacing:.06em;color:var(--ink)}
-.hero p{margin:0;color:var(--ink2);font-size:15px}
-.toc{display:flex;flex-wrap:wrap;gap:4px 14px;margin:14px 0 6px}
-.toc a{font-size:14px;color:var(--ink2);text-decoration:none;border-bottom:1px dotted var(--muted)}
-h2{font-family:"Noto Serif SC",Songti SC,serif;font-size:22px;font-weight:600;margin:48px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);color:var(--ink);overflow-wrap:anywhere}
-h3{font-size:18px;font-weight:600;margin:30px 0 8px;color:var(--ink);overflow-wrap:anywhere}
-h3::before{content:"";display:inline-block;width:4px;height:15px;border-radius:2px;background:var(--acc);margin-right:8px;vertical-align:-1px;opacity:.7}
-p,li{font-size:17px;color:var(--ink);overflow-wrap:anywhere;word-break:break-word}
-strong{color:inherit;font-weight:600}
-blockquote{margin:14px 0;padding:12px 16px;background:var(--soft);border-radius:8px;color:var(--ink2);border:0;overflow-wrap:anywhere}
-blockquote p,blockquote li{margin:4px 0;font-size:16px;color:var(--ink2)}
-pre{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0;padding:12px 14px;background:var(--soft);border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:14.5px;line-height:1.75;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;overflow-wrap:anywhere}
-pre code{font-family:inherit;font-size:inherit;white-space:inherit;background:none;padding:0}
-.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;border:1px solid var(--line);border-radius:8px;background:var(--card)}
-table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7}
-th{background:var(--th);color:var(--ink2);text-align:left;font-weight:600;white-space:normal}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);min-width:4.5em;overflow-wrap:anywhere;word-break:break-word}
-tr:last-child td{border-bottom:0}
-th:first-child,td:first-child{min-width:4em;white-space:normal}
-hr{border:0;border-top:1px solid var(--line);margin:36px 0}
-ul{padding-left:1.2em}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>断事图 · 象义随身</title><script>(function(){try{var t=localStorage.getItem("xy_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><style>
+:root{
+  --bg:#f5f2eb; --card:#fffdf9; --ink:#2b2723; --ink2:#59534b; --muted:#8c8478;
+  --line:#e6dfd2; --acc:#a84e36; --acc-soft:#f7ece8; --soft:#efeae0; --th:#f3eee4;
+  --ok:#367550; --ok-soft:#e7f3ec; --bazi:#9c4a32; --liuren:#49598f;
+  --shadow:0 1px 2px rgba(45,35,20,.05), 0 6px 18px rgba(45,35,20,.045);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+    --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+    --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+    --shadow:0 2px 8px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+  --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+  --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+  --shadow:0 2px 8px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;max-width:100%;overflow-x:clip}
+body{
+  margin:0;max-width:100%;overflow-x:clip;background:var(--bg);color:var(--ink);
+  font:15.5px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+main{width:100%;max-width:760px;margin:0 auto;padding:0 16px 88px}
 
-main.ix{max-width:980px}
-.ix .hero{border:0;padding-bottom:6px}
-.ix .hero p{max-width:34em}
-.stat{display:flex;gap:18px;margin:14px 0 4px;color:var(--ink2);font-size:13px}
-.stat b{font-size:22px;font-family:"Noto Serif SC",Songti SC,serif;color:var(--acc);margin-right:4px}
-.resume{display:none;margin:12px 0 0;padding:12px 16px;border-radius:12px;background:var(--soft);text-decoration:none;color:var(--ink);font-size:14.5px;border:1px solid var(--line)}
-.resume.on{display:flex;justify-content:space-between;align-items:center}
-.resume b{color:var(--acc)}
-.sch{position:relative;margin:18px 0 6px}
-.sch input{width:100%;height:44px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);padding:0 18px;font-size:15px;outline:0}
+/* 顶栏 */
+.top{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:saturate(1.5) blur(12px);-webkit-backdrop-filter:saturate(1.5) blur(12px);
+  border-bottom:1px solid var(--line);padding:10px 14px;
+  display:flex;gap:8px;align-items:center;
+}
+.top a{color:var(--ink2);text-decoration:none;font-size:13.5px;white-space:nowrap}
+.top b{flex:1;text-align:center;font-size:15px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-act{display:flex;align-items:center;gap:6px;flex:none}
+.top-pill{
+  padding:4px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc)!important;
+  font-size:12px!important;font-weight:600;text-decoration:none;
+}
+.theme-btn{
+  border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);
+  font-size:12px;padding:4px 10px;cursor:pointer;font-family:inherit;white-space:nowrap;
+}
+
+/* 文章抬头 */
+.hero{margin:18px 0 12px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.hero-meta{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.hero small{letter-spacing:.18em;color:var(--acc);font-size:11.5px;font-weight:600}
+.hero-badge{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+.hero h1{margin:4px 0 4px;font-family:"Noto Serif SC",Songti SC,serif;font-size:24px;font-weight:600;letter-spacing:.05em;color:var(--ink);line-height:1.35}
+.hero p{margin:0;color:var(--ink2);font-size:14px;line-height:1.6}
+
+/* 导读折叠条（收起冗长前言） */
+.preface-fold{margin:10px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);overflow:hidden}
+.preface-fold>summary{
+  cursor:pointer;list-style:none;padding:9px 13px;font-size:13px;color:var(--ink2);
+  display:flex;align-items:center;justify-content:space-between;font-weight:500;
+}
+.preface-fold>summary::-webkit-details-marker{display:none}
+.preface-fold>summary::after{content:"展开 ▾";font-size:11.5px;color:var(--muted)}
+.preface-fold[open]>summary::after{content:"收起 ▴"}
+.preface-body{padding:2px 13px 12px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.preface-body blockquote{margin:6px 0 0;padding:0;background:none}
+.preface-body p{margin:6px 0;font-size:13.5px;color:var(--ink2)}
+
+/* 吸顶学习模式条：极简速读 / 完整深读 / 只看八字 / 只看六壬 */
+.study-bar{
+  position:sticky;top:46px;z-index:15;
+  margin:0 -16px 14px;padding:8px 16px;
+  background:color-mix(in srgb,var(--bg) 94%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;
+}
+.study-bar::-webkit-scrollbar{display:none}
+.sbtn{
+  flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:500;cursor:pointer;
+  font-family:inherit;white-space:nowrap;transition:all .15s;
+}
+.sbtn.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.sbtn-sp{margin-left:auto}
+.sbtn-ghost{background:transparent;border-style:dashed;color:var(--muted);font-size:12px}
+
+/* 核心速记卡（置顶高亮） */
+.brief-card{
+  margin:0 0 14px;padding:15px 16px 13px;border-radius:var(--radius);
+  background:var(--card);border:1px solid color-mix(in srgb,var(--acc) 32%,var(--line));
+  border-top:3px solid var(--acc);box-shadow:var(--shadow);
+}
+.brief-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.brief-hd b{font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;color:var(--acc);letter-spacing:.04em}
+.brief-hd span{font-size:11.5px;color:var(--muted)}
+.brief-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.brief-list li{
+  display:flex;align-items:flex-start;gap:9px;font-size:14.5px;line-height:1.68;
+  padding:7px 10px;border-radius:9px;background:var(--soft);color:var(--ink);
+}
+.brief-list li i{
+  flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;
+  display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;
+  background:var(--acc);color:#fff;
+}
+
+/* 可折叠模块卡片 */
+.sec-card{
+  margin:10px 0;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--card);box-shadow:var(--shadow);overflow:hidden;
+}
+.sec-card[data-hidden="1"]{display:none}
+.sec-card>summary{
+  cursor:pointer;list-style:none;padding:13px 15px;
+  display:flex;align-items:center;gap:9px;user-select:none;
+  transition:background .15s;
+}
+.sec-card>summary::-webkit-details-marker{display:none}
+.sec-card>summary:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.sec-card[open]>summary{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 50%,var(--card))}
+.sec-tag{
+  flex:none;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;
+  background:var(--soft);color:var(--ink2);
+}
+.sec-card.k-bazi .sec-tag{background:color-mix(in srgb,var(--bazi) 14%,transparent);color:var(--bazi)}
+.sec-card.k-liuren .sec-tag{background:color-mix(in srgb,var(--liuren) 14%,transparent);color:var(--liuren)}
+.sec-card.k-case .sec-tag{background:var(--ok-soft);color:var(--ok)}
+.sec-ttl{flex:1;min-width:0;font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;font-weight:600;color:var(--ink);line-height:1.4}
+.sec-cnt{flex:none;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sec-ar{flex:none;font-size:16px;color:var(--muted);transition:transform .18s}
+.sec-card[open]>summary .sec-ar{transform:rotate(90deg);color:var(--acc)}
+.sec-body{padding:12px 15px 16px}
+.sec-body>:first-child{margin-top:0}
+.sec-body>:last-child{margin-bottom:0}
+
+/* 正文与表格（紧凑清晰、出处弱化） */
+h2{font-family:"Noto Serif SC",Songti SC,serif;font-size:18px;font-weight:600;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--ink)}
+h3{font-size:15.5px;font-weight:600;margin:20px 0 8px;color:var(--ink);line-height:1.45}
+h3::before{content:"";display:inline-block;width:3.5px;height:13px;border-radius:2px;background:var(--acc);margin-right:7px;vertical-align:-1px;opacity:.8}
+p,li{font-size:15px;line-height:1.78;color:var(--ink);overflow-wrap:anywhere;word-break:break-word;margin:8px 0}
+ul,ol{padding-left:1.3em;margin:8px 0}
+li{margin:4px 0}
+strong{color:var(--ink);font-weight:600}
+blockquote{margin:10px 0;padding:10px 13px;background:var(--soft);border-left:3px solid var(--line);border-radius:0 8px 8px 0;color:var(--ink2)}
+blockquote p,blockquote li{margin:4px 0;font-size:14px;color:var(--ink2);line-height:1.7}
+pre{
+  max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  margin:10px 0;padding:10px 12px;background:var(--soft);border:1px solid var(--line);
+  border-radius:8px;font-family:inherit;font-size:13.5px;line-height:1.7;color:var(--ink);
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre code{font-family:inherit;font-size:inherit;white-space:inherit;background:none;padding:0}
+.src-tag{display:inline-block;font-size:11.5px;color:var(--muted);background:var(--soft);padding:0 6px;border-radius:4px;margin:0 2px;vertical-align:1px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+th{background:var(--th);color:var(--ink2);text-align:left;font-weight:600;font-size:12.5px;white-space:normal}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);min-width:4em;overflow-wrap:anywhere;word-break:break-word}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{min-width:4.5em;font-weight:500}
+table.has-src th:last-child,table.has-src td:last-child{font-size:12px;color:var(--muted);min-width:5.5em;max-width:10em}
+
+/* 问诊单搜索框 */
+.wz-sch{margin:0 0 12px}
+.wz-sch input{
+  width:100%;height:42px;border:1px solid var(--line);border-radius:12px;
+  background:var(--card);color:var(--ink);padding:0 14px;font-size:14.5px;outline:0;
+  box-shadow:var(--shadow);
+}
+.wz-sch input:focus{border-color:var(--acc)}
+
+/* 底部行动卡（已读 + 马上刷题 + 上下篇） */
+.foot-card{
+  margin:22px 0 0;padding:16px;border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.foot-acts{display:flex;gap:10px;flex-wrap:wrap}
+.foot-btn{
+  flex:1;min-width:130px;padding:11px 14px;border-radius:11px;font-size:14.5px;font-weight:600;
+  text-align:center;text-decoration:none;cursor:pointer;font-family:inherit;
+  border:1px solid var(--line);background:var(--soft);color:var(--ink);transition:all .15s;
+}
+.foot-btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.foot-btn.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.pager a{font-size:13px;color:var(--ink2);text-decoration:none;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pager a:hover{color:var(--acc)}
+.ext-links{margin:16px 2px 0;font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.ext-links a{color:var(--acc);text-decoration:none}
+
+main.ix{max-width:860px}
+.ix-hero{
+  margin:14px 0 14px;padding:18px 18px 16px;border-radius:16px;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.ix-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ix-hero small{display:block;letter-spacing:.2em;color:var(--acc);font-size:11.5px;font-weight:600}
+.ix-hero h1{margin:3px 0 4px;font-family:"Noto Serif SC",Songti SC,serif;font-size:24px;font-weight:600;letter-spacing:.05em;color:var(--ink)}
+.ix-hero p{margin:0;color:var(--ink2);font-size:13.5px;line-height:1.6}
+.ix-prog-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 6px;font-size:12.5px;color:var(--ink2)}
+.ix-prog-row b{color:var(--acc)}
+.prog{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);width:0;border-radius:3px;transition:width .3s}
+.ix-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.ix-btn{
+  flex:1;min-width:120px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px 14px;border-radius:11px;font-size:13.5px;font-weight:600;text-decoration:none;
+  border:1px solid var(--line);background:var(--soft);color:var(--ink);
+}
+.ix-btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.resume{display:none}
+.resume.on{display:inline-flex}
+
+.sch{margin:0 0 10px}
+.sch input{
+  width:100%;height:42px;border:1px solid var(--line);border-radius:12px;
+  background:var(--card);color:var(--ink);padding:0 15px;font-size:14.5px;outline:0;
+  box-shadow:var(--shadow);
+}
 .sch input:focus{border-color:var(--acc)}
-.gp{margin:26px 0 0}
-.gp h2{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:0;border:0;font-size:19px}
-.gp h2::before{content:"";align-self:center;width:5px;height:18px;border-radius:3px;background:var(--c,var(--acc))}
-.gp h2 em{font-style:normal;font-size:12px;color:var(--muted);font-family:-apple-system,sans-serif}
-.gp h2 small{flex-basis:100%;margin-left:13px;font-size:13px;font-weight:400;color:var(--muted);font-family:-apple-system,sans-serif}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tl{display:flex;gap:11px;align-items:flex-start;padding:13px 13px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);
-border-left:4px solid var(--c);box-shadow:0 1px 3px rgba(80,50,20,.05);transition:transform .12s,box-shadow .12s}
+
+.cat-pills{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.cat-pills::-webkit-scrollbar{display:none}
+.cpill{
+  flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:500;cursor:pointer;font-family:inherit;
+}
+.cpill.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+
+.gp{margin:16px 0 0}
+.gp h2{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:0;border:0;font-size:16px}
+.gp h2::before{content:"";width:4px;height:15px;border-radius:2px;background:var(--c,var(--acc))}
+.gp h2 em{font-style:normal;font-size:11.5px;color:var(--muted);font-family:-apple-system,sans-serif;font-weight:400}
+.gp h2 small{margin-left:auto;font-size:12px;font-weight:400;color:var(--muted);font-family:-apple-system,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tl{
+  display:flex;gap:10px;align-items:flex-start;padding:12px 12px;border-radius:13px;
+  background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);
+  box-shadow:var(--shadow);transition:transform .12s,border-color .15s,box-shadow .15s;
+}
 .tl:active{transform:scale(.985)}
-.tl .ng{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-size:16px;font-weight:700;font-family:"Noto Serif SC",Songti SC,serif;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
-.tl div{min-width:0}
-.tl b{display:block;font-size:16px;line-height:1.35;font-family:"Noto Serif SC",Songti SC,serif}
-.tl span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;font-size:12.5px;line-height:1.5;color:var(--muted)}
-.flow .grid{counter-reset:s}
-.flow .tl{border-left:1px solid var(--line);border-top:4px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 7%,var(--card)),var(--card))}
-.flow .tl .ng{background:var(--c);color:#fff;border-radius:50%;width:30px;height:30px;font-size:15px}
-.none{display:none;text-align:center;color:var(--muted);padding:30px 0}
-.pg{display:block;font-style:normal;font-size:11.5px;color:var(--muted);margin-top:4px}.pg b{display:inline;font:inherit;color:var(--ok,#3f7a56)}
-.prog{margin:14px 0 4px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--acc);width:0}
-.how{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:var(--soft);font-size:13.5px;color:var(--ink2);line-height:1.75}
-@media (min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.flow .grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tl:hover{box-shadow:0 4px 14px rgba(80,50,20,.1);transform:translateY(-1px)}}
-@media (min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-</style></head><body><div class="top"><a href="../mobile/">‹ 象义随身</a><b>断事图</b><button type="button" class="theme-btn" id="themeBtn">☾ 黑</button></div><main class="ix"><div class="hero"><small>断事图</small><h1>从一件事读盘</h1><p>算不了认知以外的命。每一篇先讲这件事在现实里怎么回事，再讲八字、六壬怎么看，最后是案例和断之前要问清的事。</p><div class="how"><b>怎么读</b>：先走上面「入门四步」(来意→时辰→问诊单→示范)；再按你要断的事翻对应的一篇——每篇先读开头「先看这一页」，读完点末尾「练这一篇」，答对了再往下。<br><span id="ovr"></span></div><div class="prog"><i id="ovb"></i></div><a href="lian.html" style="display:inline-block;margin:10px 0 0;padding:6px 16px;border-radius:18px;border:1px solid var(--acc);color:var(--acc);text-decoration:none;font-size:14px">做题练习 ›</a><div class="stat"><span><b>35</b>篇</span><span><b>5</b>类事</span></div><a class="resume" id="resume" href="#"><span>继续上次：<b></b></span><span>›</span></a></div><div class="sch"><input id="q" type="search" placeholder="搜一件事，如：婚姻 跳槽 失物" autocomplete="off"></div><section class="gp flow" data-g="start"><h2>入门四步<small>先走这四步，再翻具体的事</small></h2><div class="grid"><a class="tl" href="ly.html" data-k="来意" data-q="来意来意客人坐下来，他到底想问什么" data-p="ly" data-n="18" style="--c:#a8573f"><i class="ng" style="--c:#a8573f">1</i><div><b>来意</b><span>客人坐下来，他到底想问什么</span><em class="pg"></em></div></a><a class="tl" href="sc.html" data-k="时辰" data-q="时辰时辰报来的时间准不准、不准怎么定——排盘之前的那一关" data-p="sc" data-n="14" style="--c:#a8573f"><i class="ng" style="--c:#a8573f">2</i><div><b>时辰</b><span>报来的时间准不准、不准怎么定——排盘之前的那一关</span><em class="pg"></em></div></a><a class="tl" href="wz.html" data-k="问诊单" data-q="问诊单问诊单开口前确认什么，其余先断后验（各篇汇总）" data-p="wz" data-n="0" style="--c:#a8573f"><i class="ng" style="--c:#a8573f">3</i><div><b>问诊单</b><span>开口前确认什么，其余先断后验（各篇汇总）</span><em class="pg"></em></div></a><a class="tl" href="sf.html" data-k="示范" data-q="示范示范拿一个盲派真盘，把断事图从头走一遍" data-p="sf" data-n="10" style="--c:#a8573f"><i class="ng" style="--c:#a8573f">4</i><div><b>示范</b><span>拿一个盲派真盘，把断事图从头走一遍</span><em class="pg"></em></div></a></div></section><section class="gp" data-g="ren" style="--c:#5f7ba6"><h2>看人<em>4</em><small>这个人是什么样的人、在哪一档</small></h2><div class="grid"><a class="tl" href="xg.html" data-k="性格" data-q="性格性格这个人是什么样的人" data-p="xg" data-n="23" style="--c:#5f7ba6"><i class="ng" style="--c:#5f7ba6">性</i><div><b>性格</b><span>这个人是什么样的人</span><em class="pg"></em></div></a><a class="tl" href="xm.html" data-k="相貌" data-q="相貌相貌长什么样、胖瘦高矮、眼睛耳朵、穿着打扮" data-p="xm" data-n="15" style="--c:#5f7ba6"><i class="ng" style="--c:#5f7ba6">相</i><div><b>相貌</b><span>长什么样、胖瘦高矮、眼睛耳朵、穿着打扮</span><em class="pg"></em></div></a><a class="tl" href="cc.html" data-k="层次" data-q="层次层次这个人在社会上大概在哪一档——钱、官、学历、职业的尺子" data-p="cc" data-n="17" style="--c:#5f7ba6"><i class="ng" style="--c:#5f7ba6">层</i><div><b>层次</b><span>这个人在社会上大概在哪一档——钱、官、学历、职业的尺子</span><em class="pg"></em></div></a><a class="tl" href="nl.html" data-k="人生年龄" data-q="人生年龄人生年龄表什么事一般在几岁发生——断应期前先对一遍" data-p="nl" data-n="17" style="--c:#5f7ba6"><i class="ng" style="--c:#5f7ba6">人</i><div><b>人生年龄表</b><span>什么事一般在几岁发生——断应期前先对一遍</span><em class="pg"></em></div></a></div></section><section class="gp" data-g="work" style="--c:#b07a1a"><h2>事业财运<em>8</em><small>官、职、财、学、合作</small></h2><div class="grid"><a class="tl" href="gz.html" data-k="官职" data-q="官职官职这个人能当多大的官" data-p="gz" data-n="34" style="--c:#b07a1a"><i class="ng" style="--c:#b07a1a">官</i><div><b>官职</b><span>这个人能当多大的官</span><em class="pg"></em></div></a><a class="tl" href="kg.html" data-k="考公" data-q="考公考公考编考不考得上、进的是什么单位、上岸以后" data-p="kg" data-n="21" style="--c:#b07a1a"><i class="ng" style="--c:#b07a1a">考</i><div><b>考公考编</b><span>考不考得上、进的是什么单位、上岸以后</span><em class="pg"></em></div></a><a class="tl" href="zy.html" data-k="职业" data-q="职业职业做什么行当、在体制内还是外面、稳不稳" data-p="zy" data-n="19" style="--c:#b07a1a"><i class="ng" style="--c:#b07a1a">职</i><div><b>职业</b><span>做什么行当、在体制内还是外面、稳不稳</span><em class="pg"></em></div></a><a class="tl" href="jt.html" data-k="进退" data-q="进退进退去留辞职、跳槽、调动、这件事还要不要接着做" data-p="jt" data-n="24" style="--c:#b07a1a"><i class="ng" style="--c:#b07a1a">进</i><div><b>进退去留</b><span>辞职、跳槽、调动、这件事还要不要接着做</span><em class="pg"></em></div></a><a class="tl" href="cy.html" data-k="财运" data-q="财运财运一个人能挣多少、怎么挣、存不存得住" data-p="cy" data-n="39" style="--c:#b07a1a"><i class="ng" style="--c:#b07a1a">财</i><div><b>财运</b><span>一个人能挣多少、怎么挣、存不存得住</span><em class="pg"></em></div></a><a class="tl" href="gs.html" data-k="公司经营" data-q="公司经营公司经营这个人能不能做老板、做多大、会不会倒" data-p="gs" data-n="28" style="--c:#b07a1a"><i class="ng" style="--c:#b07a1a">公</i><div><b>公司经营</b><span>这个人能不能做老板、做多大、会不会倒</span><em class="pg"></em></div></a><a class="tl" href="hz.html" data-k="合作" data-q="合作合作找人合伙、谈生意、签合同、托人办事——成不成、对方靠不靠得住" data-p="hz" data-n="19" style="--c:#b07a1a"><i class="ng" style="--c:#b07a1a">合</i><div><b>合作</b><span>找人合伙、谈生意、签合同、托人办事——成不成、对方靠不靠得住</span><em class="pg"></em></div></a><a class="tl" href="xy.html" data-k="学业" data-q="学业学业读到什么程度、学什么、考不考得上" data-p="xy" data-n="27" style="--c:#b07a1a"><i class="ng" style="--c:#b07a1a">学</i><div><b>学业</b><span>读到什么程度、学什么、考不考得上</span><em class="pg"></em></div></a></div></section><section class="gp" data-g="love" style="--c:#b85c7a"><h2>感情家庭<em>6</em><small>感情、婚姻、子女、六亲</small></h2><div class="grid"><a class="tl" href="gq.html" data-k="感情" data-q="感情感情恋爱、桃花、同居、情人——还没进婚姻（或在婚姻外）的那一段" data-p="gq" data-n="18" style="--c:#b85c7a"><i class="ng" style="--c:#b85c7a">感</i><div><b>感情</b><span>恋爱、桃花、同居、情人——还没进婚姻（或在婚姻外）的那一段</span><em class="pg"></em></div></a><a class="tl" href="hy.html" data-k="婚姻" data-q="婚姻婚姻有没有、好不好、几次、什么时候" data-p="hy" data-n="36" style="--c:#b85c7a"><i class="ng" style="--c:#b85c7a">婚</i><div><b>婚姻</b><span>有没有、好不好、几次、什么时候</span><em class="pg"></em></div></a><a class="tl" href="hh.html" data-k="合婚" data-q="合婚合婚两个人合不合——拿两个八字一起看" data-p="hh" data-n="15" style="--c:#b85c7a"><i class="ng" style="--c:#b85c7a">合</i><div><b>合婚</b><span>两个人合不合——拿两个八字一起看</span><em class="pg"></em></div></a><a class="tl" href="zn.html" data-k="子女" data-q="子女子女有没有、几个、男女、能不能生、孩子怎么样" data-p="zn" data-n="27" style="--c:#b85c7a"><i class="ng" style="--c:#b85c7a">子</i><div><b>子女</b><span>有没有、几个、男女、能不能生、孩子怎么样</span><em class="pg"></em></div></a><a class="tl" href="fm.html" data-k="父母" data-q="父母父母出身、缘分、父母的身体与婚姻" data-p="fm" data-n="14" style="--c:#b85c7a"><i class="ng" style="--c:#b85c7a">父</i><div><b>父母</b><span>出身、缘分、父母的身体与婚姻</span><em class="pg"></em></div></a><a class="tl" href="xd.html" data-k="兄弟朋友" data-q="兄弟朋友兄弟朋友手足、朋友、同事、合伙人，是帮我还是分我" data-p="xd" data-n="12" style="--c:#b85c7a"><i class="ng" style="--c:#b85c7a">兄</i><div><b>兄弟朋友</b><span>手足、朋友、同事、合伙人，是帮我还是分我</span><em class="pg"></em></div></a></div></section><section class="gp" data-g="fate" style="--c:#4f8a6d"><h2>运势健康<em>5</em><small>流年、疾病、意外、寿元，以及断出凶之后</small></h2><div class="grid"><a class="tl" href="ln.html" data-k="流年" data-q="流年流年运势「我今年怎么样」——这一年、这一步运、这个月" data-p="ln" data-n="20" style="--c:#4f8a6d"><i class="ng" style="--c:#4f8a6d">流</i><div><b>流年运势</b><span>「我今年怎么样」——这一年、这一步运、这个月</span><em class="pg"></em></div></a><a class="tl" href="jb.html" data-k="疾病" data-q="疾病疾病这个人哪里有病、急还是慢、救不救得回" data-p="jb" data-n="36" style="--c:#4f8a6d"><i class="ng" style="--c:#4f8a6d">疾</i><div><b>疾病</b><span>这个人哪里有病、急还是慢、救不救得回</span><em class="pg"></em></div></a><a class="tl" href="yw.html" data-k="意外" data-q="意外意外灾险车祸、摔伤、被打、水火、中毒、自伤" data-p="yw" data-n="17" style="--c:#4f8a6d"><i class="ng" style="--c:#4f8a6d">意</i><div><b>意外灾险</b><span>车祸、摔伤、被打、水火、中毒、自伤</span><em class="pg"></em></div></a><a class="tl" href="sy.html" data-k="寿元" data-q="寿元寿元活多久、怎么走、哪几年是坎" data-p="sy" data-n="16" style="--c:#4f8a6d"><i class="ng" style="--c:#4f8a6d">寿</i><div><b>寿元</b><span>活多久、怎么走、哪几年是坎</span><em class="pg"></em></div></a><a class="tl" href="hj.html" data-k="化解" data-q="化解化解断出凶以后怎么办" data-p="hj" data-n="11" style="--c:#4f8a6d"><i class="ng" style="--c:#4f8a6d">化</i><div><b>化解</b><span>断出凶以后怎么办</span><em class="pg"></em></div></a></div></section><section class="gp" data-g="misc" style="--c:#7a6aa8"><h2>事件杂项<em>8</em><small>官司、房产、出行、失物、天气、求人、是非、玄学</small></h2><div class="grid"><a class="tl" href="ss.html" data-k="官司" data-q="官司官司打不打得赢、会不会坐牢、判多久" data-p="ss" data-n="27" style="--c:#7a6aa8"><i class="ng" style="--c:#7a6aa8">官</i><div><b>官司</b><span>打不打得赢、会不会坐牢、判多久</span><em class="pg"></em></div></a><a class="tl" href="fc.html" data-k="房产" data-q="房产房产有没有房、几套、买卖搬迁、装修动土、家宅安不安" data-p="fc" data-n="21" style="--c:#7a6aa8"><i class="ng" style="--c:#7a6aa8">房</i><div><b>房产</b><span>有没有房、几套、买卖搬迁、装修动土、家宅安不安</span><em class="pg"></em></div></a><a class="tl" href="cx.html" data-k="出行" data-q="出行出行走不走得了、在外好不好、人回不回来" data-p="cx" data-n="29" style="--c:#7a6aa8"><i class="ng" style="--c:#7a6aa8">出</i><div><b>出行</b><span>走不走得了、在外好不好、人回不回来</span><em class="pg"></em></div></a><a class="tl" href="sw.html" data-k="失物" data-q="失物失物丢了没有、在哪、找不找得回、贼是谁" data-p="sw" data-n="20" style="--c:#7a6aa8"><i class="ng" style="--c:#7a6aa8">失</i><div><b>失物</b><span>丢了没有、在哪、找不找得回、贼是谁</span><em class="pg"></em></div></a><a class="tl" href="xr.html" data-k="小人是非" data-q="小人是非小人是非口舌、被坑、被抢功、跟领导不对付" data-p="xr" data-n="15" style="--c:#7a6aa8"><i class="ng" style="--c:#7a6aa8">小</i><div><b>小人是非</b><span>口舌、被坑、被抢功、跟领导不对付</span><em class="pg"></em></div></a><a class="tl" href="tq.html" data-k="天气" data-q="天气天气下不下雨、什么时候转晴、风大不大" data-p="tq" data-n="23" style="--c:#7a6aa8"><i class="ng" style="--c:#7a6aa8">天</i><div><b>天气</b><span>下不下雨、什么时候转晴、风大不大</span><em class="pg"></em></div></a><a class="tl" href="qr.html" data-k="求人" data-q="求人求人办事见不见得到、事成不成、会不会被忽悠" data-p="qr" data-n="20" style="--c:#7a6aa8"><i class="ng" style="--c:#7a6aa8">求</i><div><b>求人办事</b><span>见不见得到、事成不成、会不会被忽悠</span><em class="pg"></em></div></a><a class="tl" href="xs.html" data-k="玄学" data-q="玄学玄学与修行有没有这方面的缘分、适不适合学、会不会出家" data-p="xs" data-n="18" style="--c:#7a6aa8"><i class="ng" style="--c:#7a6aa8">玄</i><div><b>玄学与修行</b><span>有没有这方面的缘分、适不适合学、会不会出家</span><em class="pg"></em></div></a></div></section><p class="none" id="none">没有找到。换个词试试。</p></main><script>(function(){var b=document.getElementById("themeBtn");if(!b)return;var r=document.documentElement;function e(){var t=r.getAttribute("data-theme");if(t)return t;return(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}function p(){b.textContent=e()==="dark"?"☀ 白":"☾ 黑"}b.addEventListener("click",function(){var n=e()==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("xy_theme",n)}catch(x){}p()});p()})();</script><script>
+.tl .ng{
+  flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+  font-style:normal;font-size:15px;font-weight:700;font-family:"Noto Serif SC",Songti SC,serif;
+  color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);
+}
+.tl div{min-width:0;flex:1}
+.tl b{display:block;font-size:15px;line-height:1.35;font-family:"Noto Serif SC",Songti SC,serif;font-weight:600}
+.tl span{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font-size:12px;line-height:1.45;color:var(--muted)}
+.flow .tl .ng{background:var(--c);color:#fff;border-radius:50%;width:28px;height:28px;font-size:13.5px}
+.pg{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:5px}
+.pg b{display:inline;font:inherit;color:var(--ok);font-weight:600}
+.none{display:none;text-align:center;color:var(--muted);padding:32px 0;font-size:14px}
+@media (min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.flow .grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tl:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line));transform:translateY(-1px)}}
+</style></head><body><div class="top"><a href="../mobile/">‹ 象义随身</a><b>断事图</b><button type="button" class="theme-btn" id="themeBtn">☾ 黑</button></div><main class="ix"><section class="ix-hero"><div class="ix-top"><div><small>断事图 · 35 篇</small><h1>从一件事读盘</h1><p>每篇默认「极简速读」：先抓核心速记，再看八字/六壬干货，案例与常识按需展开。</p></div></div><div class="ix-prog-row"><span id="ovr">载入进度…</span><b id="ovpct">0%</b></div><div class="prog"><i id="ovb"></i></div><div class="ix-actions"><a class="ix-btn pri" href="lian.html">⚡ 做题练习（720 题）</a><a class="ix-btn resume" id="resume" href="#">继续：<b></b> ›</a></div></section><div class="sch"><input id="q" type="search" placeholder="搜一件事，如：婚姻 跳槽 失物 财运" autocomplete="off"></div><div class="cat-pills"><button type="button" class="cpill on" data-cat="all">全部（35）</button><button type="button" class="cpill" data-cat="start">入门四步</button><button type="button" class="cpill" data-cat="ren">看人</button><button type="button" class="cpill" data-cat="work">事业财运</button><button type="button" class="cpill" data-cat="love">感情家庭</button><button type="button" class="cpill" data-cat="fate">运势健康</button><button type="button" class="cpill" data-cat="misc">事件杂项</button></div><section class="gp flow" data-g="start"><h2>入门四步<small>先走这四步，再翻具体的事</small></h2><div class="grid"><a class="tl" href="ly.html" data-k="来意" data-q="来意来意客人坐下来，他到底想问什么" data-p="ly" data-n="18" style="--c:#a8573f"><i class="ng" style="--c:#a8573f">1</i><div><b>来意</b><span>客人坐下来，他到底想问什么</span><em class="pg"></em></div></a><a class="tl" href="sc.html" data-k="时辰" data-q="时辰时辰报来的时间准不准、不准怎么定——排盘之前的那一关" data-p="sc" data-n="14" style="--c:#a8573f"><i class="ng" style="--c:#a8573f">2</i><div><b>时辰</b><span>报来的时间准不准、不准怎么定——排盘之前的那一关</span><em class="pg"></em></div></a><a class="tl" href="wz.html" data-k="问诊单" data-q="问诊单问诊单开口前确认什么，其余先断后验（各篇汇总）" data-p="wz" data-n="0" style="--c:#a8573f"><i class="ng" style="--c:#a8573f">3</i><div><b>问诊单</b><span>开口前确认什么，其余先断后验（各篇汇总）</span><em class="pg"></em></div></a><a class="tl" href="sf.html" data-k="示范" data-q="示范示范拿一个盲派真盘，把断事图从头走一遍" data-p="sf" data-n="10" style="--c:#a8573f"><i class="ng" style="--c:#a8573f">4</i><div><b>示范</b><span>拿一个盲派真盘，把断事图从头走一遍</span><em class="pg"></em></div></a></div></section><section class="gp" data-g="ren" style="--c:#4d6f99"><h2>看人<em>4</em><small>性格、相貌、层次与年龄尺</small></h2><div class="grid"><a class="tl" href="xg.html" data-k="性格" data-q="性格性格这个人是什么样的人" data-p="xg" data-n="23" style="--c:#4d6f99"><i class="ng" style="--c:#4d6f99">性</i><div><b>性格</b><span>这个人是什么样的人</span><em class="pg"></em></div></a><a class="tl" href="xm.html" data-k="相貌" data-q="相貌相貌长什么样、胖瘦高矮、眼睛耳朵、穿着打扮" data-p="xm" data-n="15" style="--c:#4d6f99"><i class="ng" style="--c:#4d6f99">相</i><div><b>相貌</b><span>长什么样、胖瘦高矮、眼睛耳朵、穿着打扮</span><em class="pg"></em></div></a><a class="tl" href="cc.html" data-k="层次" data-q="层次层次这个人在社会上大概在哪一档——钱、官、学历、职业的尺子" data-p="cc" data-n="17" style="--c:#4d6f99"><i class="ng" style="--c:#4d6f99">层</i><div><b>层次</b><span>这个人在社会上大概在哪一档——钱、官、学历、职业的尺子</span><em class="pg"></em></div></a><a class="tl" href="nl.html" data-k="人生年龄" data-q="人生年龄人生年龄表什么事一般在几岁发生——断应期前先对一遍" data-p="nl" data-n="17" style="--c:#4d6f99"><i class="ng" style="--c:#4d6f99">人</i><div><b>人生年龄表</b><span>什么事一般在几岁发生——断应期前先对一遍</span><em class="pg"></em></div></a></div></section><section class="gp" data-g="work" style="--c:#a8741a"><h2>事业财运<em>8</em><small>官、职、财、学、合作</small></h2><div class="grid"><a class="tl" href="gz.html" data-k="官职" data-q="官职官职这个人能当多大的官" data-p="gz" data-n="34" style="--c:#a8741a"><i class="ng" style="--c:#a8741a">官</i><div><b>官职</b><span>这个人能当多大的官</span><em class="pg"></em></div></a><a class="tl" href="kg.html" data-k="考公" data-q="考公考公考编考不考得上、进的是什么单位、上岸以后" data-p="kg" data-n="21" style="--c:#a8741a"><i class="ng" style="--c:#a8741a">考</i><div><b>考公考编</b><span>考不考得上、进的是什么单位、上岸以后</span><em class="pg"></em></div></a><a class="tl" href="zy.html" data-k="职业" data-q="职业职业做什么行当、在体制内还是外面、稳不稳" data-p="zy" data-n="19" style="--c:#a8741a"><i class="ng" style="--c:#a8741a">职</i><div><b>职业</b><span>做什么行当、在体制内还是外面、稳不稳</span><em class="pg"></em></div></a><a class="tl" href="jt.html" data-k="进退" data-q="进退进退去留辞职、跳槽、调动、这件事还要不要接着做" data-p="jt" data-n="24" style="--c:#a8741a"><i class="ng" style="--c:#a8741a">进</i><div><b>进退去留</b><span>辞职、跳槽、调动、这件事还要不要接着做</span><em class="pg"></em></div></a><a class="tl" href="cy.html" data-k="财运" data-q="财运财运一个人能挣多少、怎么挣、存不存得住" data-p="cy" data-n="39" style="--c:#a8741a"><i class="ng" style="--c:#a8741a">财</i><div><b>财运</b><span>一个人能挣多少、怎么挣、存不存得住</span><em class="pg"></em></div></a><a class="tl" href="gs.html" data-k="公司经营" data-q="公司经营公司经营这个人能不能做老板、做多大、会不会倒" data-p="gs" data-n="28" style="--c:#a8741a"><i class="ng" style="--c:#a8741a">公</i><div><b>公司经营</b><span>这个人能不能做老板、做多大、会不会倒</span><em class="pg"></em></div></a><a class="tl" href="hz.html" data-k="合作" data-q="合作合作找人合伙、谈生意、签合同、托人办事——成不成、对方靠不靠得住" data-p="hz" data-n="19" style="--c:#a8741a"><i class="ng" style="--c:#a8741a">合</i><div><b>合作</b><span>找人合伙、谈生意、签合同、托人办事——成不成、对方靠不靠得住</span><em class="pg"></em></div></a><a class="tl" href="xy.html" data-k="学业" data-q="学业学业读到什么程度、学什么、考不考得上" data-p="xy" data-n="27" style="--c:#a8741a"><i class="ng" style="--c:#a8741a">学</i><div><b>学业</b><span>读到什么程度、学什么、考不考得上</span><em class="pg"></em></div></a></div></section><section class="gp" data-g="love" style="--c:#ad5270"><h2>感情家庭<em>6</em><small>感情、婚姻、子女、六亲</small></h2><div class="grid"><a class="tl" href="gq.html" data-k="感情" data-q="感情感情恋爱、桃花、同居、情人——还没进婚姻（或在婚姻外）的那一段" data-p="gq" data-n="18" style="--c:#ad5270"><i class="ng" style="--c:#ad5270">感</i><div><b>感情</b><span>恋爱、桃花、同居、情人——还没进婚姻（或在婚姻外）的那一段</span><em class="pg"></em></div></a><a class="tl" href="hy.html" data-k="婚姻" data-q="婚姻婚姻有没有、好不好、几次、什么时候" data-p="hy" data-n="36" style="--c:#ad5270"><i class="ng" style="--c:#ad5270">婚</i><div><b>婚姻</b><span>有没有、好不好、几次、什么时候</span><em class="pg"></em></div></a><a class="tl" href="hh.html" data-k="合婚" data-q="合婚合婚两个人合不合——拿两个八字一起看" data-p="hh" data-n="15" style="--c:#ad5270"><i class="ng" style="--c:#ad5270">合</i><div><b>合婚</b><span>两个人合不合——拿两个八字一起看</span><em class="pg"></em></div></a><a class="tl" href="zn.html" data-k="子女" data-q="子女子女有没有、几个、男女、能不能生、孩子怎么样" data-p="zn" data-n="27" style="--c:#ad5270"><i class="ng" style="--c:#ad5270">子</i><div><b>子女</b><span>有没有、几个、男女、能不能生、孩子怎么样</span><em class="pg"></em></div></a><a class="tl" href="fm.html" data-k="父母" data-q="父母父母出身、缘分、父母的身体与婚姻" data-p="fm" data-n="14" style="--c:#ad5270"><i class="ng" style="--c:#ad5270">父</i><div><b>父母</b><span>出身、缘分、父母的身体与婚姻</span><em class="pg"></em></div></a><a class="tl" href="xd.html" data-k="兄弟朋友" data-q="兄弟朋友兄弟朋友手足、朋友、同事、合伙人，是帮我还是分我" data-p="xd" data-n="12" style="--c:#ad5270"><i class="ng" style="--c:#ad5270">兄</i><div><b>兄弟朋友</b><span>手足、朋友、同事、合伙人，是帮我还是分我</span><em class="pg"></em></div></a></div></section><section class="gp" data-g="fate" style="--c:#3d7d5e"><h2>运势健康<em>5</em><small>流年、疾病、意外、寿元、化解</small></h2><div class="grid"><a class="tl" href="ln.html" data-k="流年" data-q="流年流年运势「我今年怎么样」——这一年、这一步运、这个月" data-p="ln" data-n="20" style="--c:#3d7d5e"><i class="ng" style="--c:#3d7d5e">流</i><div><b>流年运势</b><span>「我今年怎么样」——这一年、这一步运、这个月</span><em class="pg"></em></div></a><a class="tl" href="jb.html" data-k="疾病" data-q="疾病疾病这个人哪里有病、急还是慢、救不救得回" data-p="jb" data-n="36" style="--c:#3d7d5e"><i class="ng" style="--c:#3d7d5e">疾</i><div><b>疾病</b><span>这个人哪里有病、急还是慢、救不救得回</span><em class="pg"></em></div></a><a class="tl" href="yw.html" data-k="意外" data-q="意外意外灾险车祸、摔伤、被打、水火、中毒、自伤" data-p="yw" data-n="17" style="--c:#3d7d5e"><i class="ng" style="--c:#3d7d5e">意</i><div><b>意外灾险</b><span>车祸、摔伤、被打、水火、中毒、自伤</span><em class="pg"></em></div></a><a class="tl" href="sy.html" data-k="寿元" data-q="寿元寿元活多久、怎么走、哪几年是坎" data-p="sy" data-n="16" style="--c:#3d7d5e"><i class="ng" style="--c:#3d7d5e">寿</i><div><b>寿元</b><span>活多久、怎么走、哪几年是坎</span><em class="pg"></em></div></a><a class="tl" href="hj.html" data-k="化解" data-q="化解化解断出凶以后怎么办" data-p="hj" data-n="11" style="--c:#3d7d5e"><i class="ng" style="--c:#3d7d5e">化</i><div><b>化解</b><span>断出凶以后怎么办</span><em class="pg"></em></div></a></div></section><section class="gp" data-g="misc" style="--c:#6d5e99"><h2>事件杂项<em>8</em><small>官司、房产、出行、失物等</small></h2><div class="grid"><a class="tl" href="ss.html" data-k="官司" data-q="官司官司打不打得赢、会不会坐牢、判多久" data-p="ss" data-n="27" style="--c:#6d5e99"><i class="ng" style="--c:#6d5e99">官</i><div><b>官司</b><span>打不打得赢、会不会坐牢、判多久</span><em class="pg"></em></div></a><a class="tl" href="fc.html" data-k="房产" data-q="房产房产有没有房、几套、买卖搬迁、装修动土、家宅安不安" data-p="fc" data-n="21" style="--c:#6d5e99"><i class="ng" style="--c:#6d5e99">房</i><div><b>房产</b><span>有没有房、几套、买卖搬迁、装修动土、家宅安不安</span><em class="pg"></em></div></a><a class="tl" href="cx.html" data-k="出行" data-q="出行出行走不走得了、在外好不好、人回不回来" data-p="cx" data-n="29" style="--c:#6d5e99"><i class="ng" style="--c:#6d5e99">出</i><div><b>出行</b><span>走不走得了、在外好不好、人回不回来</span><em class="pg"></em></div></a><a class="tl" href="sw.html" data-k="失物" data-q="失物失物丢了没有、在哪、找不找得回、贼是谁" data-p="sw" data-n="20" style="--c:#6d5e99"><i class="ng" style="--c:#6d5e99">失</i><div><b>失物</b><span>丢了没有、在哪、找不找得回、贼是谁</span><em class="pg"></em></div></a><a class="tl" href="xr.html" data-k="小人是非" data-q="小人是非小人是非口舌、被坑、被抢功、跟领导不对付" data-p="xr" data-n="15" style="--c:#6d5e99"><i class="ng" style="--c:#6d5e99">小</i><div><b>小人是非</b><span>口舌、被坑、被抢功、跟领导不对付</span><em class="pg"></em></div></a><a class="tl" href="tq.html" data-k="天气" data-q="天气天气下不下雨、什么时候转晴、风大不大" data-p="tq" data-n="23" style="--c:#6d5e99"><i class="ng" style="--c:#6d5e99">天</i><div><b>天气</b><span>下不下雨、什么时候转晴、风大不大</span><em class="pg"></em></div></a><a class="tl" href="qr.html" data-k="求人" data-q="求人求人办事见不见得到、事成不成、会不会被忽悠" data-p="qr" data-n="20" style="--c:#6d5e99"><i class="ng" style="--c:#6d5e99">求</i><div><b>求人办事</b><span>见不见得到、事成不成、会不会被忽悠</span><em class="pg"></em></div></a><a class="tl" href="xs.html" data-k="玄学" data-q="玄学玄学与修行有没有这方面的缘分、适不适合学、会不会出家" data-p="xs" data-n="18" style="--c:#6d5e99"><i class="ng" style="--c:#6d5e99">玄</i><div><b>玄学与修行</b><span>有没有这方面的缘分、适不适合学、会不会出家</span><em class="pg"></em></div></a></div></section><p class="none" id="none">没有找到，换个词试试。</p></main><script>(function(){var b=document.getElementById("themeBtn");if(!b)return;var r=document.documentElement;function e(){var t=r.getAttribute("data-theme");if(t)return t;return(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}function p(){b.textContent=e()==="dark"?"☀ 白":"☾ 黑"}b.addEventListener("click",function(){var n=e()==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("xy_theme",n)}catch(x){}p()});p()})();</script><script>
 (function(){
-  var KEY='ds-last';
+  var KEY='ds-last', curCat='all';
   var tiles=[].slice.call(document.querySelectorAll('.tl'));
+  var gps=[].slice.call(document.querySelectorAll('.gp'));
   tiles.forEach(function(t){t.addEventListener('click',function(){try{localStorage.setItem(KEY,t.dataset.k)}catch(e){}})});
-  try{var k=localStorage.getItem(KEY),t=tiles.filter(function(x){return x.dataset.k===k})[0],r=document.getElementById('resume');
-    if(t&&r){r.href=t.getAttribute('href');r.querySelector('b').textContent=t.querySelector('b').textContent;r.classList.add('on')}}catch(e){}
-  try{var rd=JSON.parse(localStorage.getItem('ds-read')||'{}'),qs=JSON.parse(localStorage.getItem('xy_ds_kq_v1')||'{}').q||{};
-    var nr=0,tn=0,td=0,tot=0;
-    tiles.forEach(function(t){var p=t.dataset.p,n=+t.dataset.n,e=t.querySelector('.pg'),r=!!rd[t.dataset.k],d=0;
+  try{
+    var k=localStorage.getItem(KEY),t=tiles.filter(function(x){return x.dataset.k===k})[0],r=document.getElementById('resume');
+    if(t&&r){r.href=t.getAttribute('href');r.querySelector('b').textContent=t.querySelector('b').textContent;r.classList.add('on')}
+  }catch(e){}
+  try{
+    var rd=JSON.parse(localStorage.getItem('ds-read')||'{}'),qs=JSON.parse(localStorage.getItem('xy_ds_kq_v1')||'{}').q||{};
+    var nr=0,td=0,tot=0;
+    tiles.forEach(function(t){
+      var p=t.dataset.p,n=+t.dataset.n,e=t.querySelector('.pg'),r=!!rd[t.dataset.k],d=0;
       if(n){Object.keys(qs).forEach(function(i){if(i.indexOf(p+'-')===0)d++})}
       tot+=n;td+=d;if(r)nr++;
-      var s=[];if(r)s.push('<b>已读</b>');if(n)s.push('练 '+d+'/'+n);e.innerHTML=s.join(' · ')});
+      var s=[];if(r)s.push('<b>✓ 已读</b>');if(n)s.push(d+'/'+n+' 题');e.innerHTML=s.join(' · ')
+    });
     document.getElementById('ovr').innerHTML='已读 <b>'+nr+'</b>/'+tiles.length+' 篇 · 已练 <b>'+td+'</b>/'+tot+' 题';
-    document.getElementById('ovb').style.width=Math.round((nr/tiles.length*0.5+(tot?td/tot*0.5:0))*100)+'%'}catch(e){}
+    var pct=Math.round((nr/tiles.length*0.5+(tot?td/tot*0.5:0))*100);
+    document.getElementById('ovpct').textContent=pct+'%';
+    document.getElementById('ovb').style.width=pct+'%';
+  }catch(e){}
   var q=document.getElementById('q');
-  q.addEventListener('input',function(){
+  var cpills=[].slice.call(document.querySelectorAll('.cpill'));
+  function filter(){
     var w=q.value.trim().split(/\s+/).filter(Boolean),any=false;
-    tiles.forEach(function(t){var ok=w.every(function(x){return t.dataset.q.indexOf(x)>=0});t.style.display=ok?'':'none';if(ok)any=true});
-    [].forEach.call(document.querySelectorAll('.gp'),function(g){g.style.display=[].some.call(g.querySelectorAll('.tl'),function(t){return t.style.display!=='none'})?'':'none'});
+    gps.forEach(function(g){
+      var gOk=(curCat==='all'||g.dataset.g===curCat);
+      var gAny=false;
+      [].forEach.call(g.querySelectorAll('.tl'),function(t){
+        var ok=gOk&&w.every(function(x){return t.dataset.q.indexOf(x)>=0});
+        t.style.display=ok?'':'none';
+        if(ok){gAny=true;any=true;}
+      });
+      g.style.display=gAny?'':'none';
+    });
     document.getElementById('none').style.display=any?'none':'block';
+  }
+  q.addEventListener('input',filter);
+  cpills.forEach(function(p){
+    p.addEventListener('click',function(){
+      curCat=p.dataset.cat;
+      cpills.forEach(function(x){x.classList.toggle('on',x===p)});
+      filter();
+    });
   });
 })();
 </script></body></html>

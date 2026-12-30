@@ -1,0 +1,333 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>断事图 · 出行：走不走得了、在外好不好、人回不回来 · 象义随身</title><script>(function(){try{var t=localStorage.getItem("xy_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><style>
+:root{
+  --bg:#f5f2eb; --card:#fffdf9; --ink:#2b2723; --ink2:#59534b; --muted:#8c8478;
+  --line:#e6dfd2; --acc:#a84e36; --acc-soft:#f7ece8; --soft:#efeae0; --th:#f3eee4;
+  --ok:#367550; --ok-soft:#e7f3ec; --bazi:#9c4a32; --liuren:#49598f;
+  --shadow:0 1px 2px rgba(45,35,20,.05), 0 6px 18px rgba(45,35,20,.045);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+    --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+    --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+    --shadow:0 2px 8px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+  --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+  --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+  --shadow:0 2px 8px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;max-width:100%;overflow-x:clip}
+body{
+  margin:0;max-width:100%;overflow-x:clip;background:var(--bg);color:var(--ink);
+  font:15.5px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+main{width:100%;max-width:760px;margin:0 auto;padding:0 16px 88px}
+
+/* 顶栏 */
+.top{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:saturate(1.5) blur(12px);-webkit-backdrop-filter:saturate(1.5) blur(12px);
+  border-bottom:1px solid var(--line);padding:10px 14px;
+  display:flex;gap:8px;align-items:center;
+}
+.top a{color:var(--ink2);text-decoration:none;font-size:13.5px;white-space:nowrap}
+.top b{flex:1;text-align:center;font-size:15px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-act{display:flex;align-items:center;gap:6px;flex:none}
+.top-pill{
+  padding:4px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc)!important;
+  font-size:12px!important;font-weight:600;text-decoration:none;
+}
+.theme-btn{
+  border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);
+  font-size:12px;padding:4px 10px;cursor:pointer;font-family:inherit;white-space:nowrap;
+}
+
+/* 文章抬头 */
+.hero{margin:18px 0 12px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.hero-meta{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.hero small{letter-spacing:.18em;color:var(--acc);font-size:11.5px;font-weight:600}
+.hero-badge{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+.hero h1{margin:4px 0 4px;font-family:"Noto Serif SC",Songti SC,serif;font-size:24px;font-weight:600;letter-spacing:.05em;color:var(--ink);line-height:1.35}
+.hero p{margin:0;color:var(--ink2);font-size:14px;line-height:1.6}
+
+/* 导读折叠条（收起冗长前言） */
+.preface-fold{margin:10px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);overflow:hidden}
+.preface-fold>summary{
+  cursor:pointer;list-style:none;padding:9px 13px;font-size:13px;color:var(--ink2);
+  display:flex;align-items:center;justify-content:space-between;font-weight:500;
+}
+.preface-fold>summary::-webkit-details-marker{display:none}
+.preface-fold>summary::after{content:"展开 ▾";font-size:11.5px;color:var(--muted)}
+.preface-fold[open]>summary::after{content:"收起 ▴"}
+.preface-body{padding:2px 13px 12px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.preface-body blockquote{margin:6px 0 0;padding:0;background:none}
+.preface-body p{margin:6px 0;font-size:13.5px;color:var(--ink2)}
+
+/* 吸顶学习模式条：极简速读 / 完整深读 / 只看八字 / 只看六壬 */
+.study-bar{
+  position:sticky;top:46px;z-index:15;
+  margin:0 -16px 14px;padding:8px 16px;
+  background:color-mix(in srgb,var(--bg) 94%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;
+}
+.study-bar::-webkit-scrollbar{display:none}
+.sbtn{
+  flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:500;cursor:pointer;
+  font-family:inherit;white-space:nowrap;transition:all .15s;
+}
+.sbtn.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.sbtn-sp{margin-left:auto}
+.sbtn-ghost{background:transparent;border-style:dashed;color:var(--muted);font-size:12px}
+
+/* 核心速记卡（置顶高亮） */
+.brief-card{
+  margin:0 0 14px;padding:15px 16px 13px;border-radius:var(--radius);
+  background:var(--card);border:1px solid color-mix(in srgb,var(--acc) 32%,var(--line));
+  border-top:3px solid var(--acc);box-shadow:var(--shadow);
+}
+.brief-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.brief-hd b{font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;color:var(--acc);letter-spacing:.04em}
+.brief-hd span{font-size:11.5px;color:var(--muted)}
+.brief-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.brief-list li{
+  display:flex;align-items:flex-start;gap:9px;font-size:14.5px;line-height:1.68;
+  padding:7px 10px;border-radius:9px;background:var(--soft);color:var(--ink);
+}
+.brief-list li i{
+  flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;
+  display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;
+  background:var(--acc);color:#fff;
+}
+
+/* 可折叠模块卡片 */
+.sec-card{
+  margin:10px 0;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--card);box-shadow:var(--shadow);overflow:hidden;
+}
+.sec-card[data-hidden="1"]{display:none}
+.sec-card>summary{
+  cursor:pointer;list-style:none;padding:13px 15px;
+  display:flex;align-items:center;gap:9px;user-select:none;
+  transition:background .15s;
+}
+.sec-card>summary::-webkit-details-marker{display:none}
+.sec-card>summary:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.sec-card[open]>summary{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 50%,var(--card))}
+.sec-tag{
+  flex:none;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;
+  background:var(--soft);color:var(--ink2);
+}
+.sec-card.k-bazi .sec-tag{background:color-mix(in srgb,var(--bazi) 14%,transparent);color:var(--bazi)}
+.sec-card.k-liuren .sec-tag{background:color-mix(in srgb,var(--liuren) 14%,transparent);color:var(--liuren)}
+.sec-card.k-case .sec-tag{background:var(--ok-soft);color:var(--ok)}
+.sec-ttl{flex:1;min-width:0;font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;font-weight:600;color:var(--ink);line-height:1.4}
+.sec-cnt{flex:none;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sec-ar{flex:none;font-size:16px;color:var(--muted);transition:transform .18s}
+.sec-card[open]>summary .sec-ar{transform:rotate(90deg);color:var(--acc)}
+.sec-body{padding:12px 15px 16px}
+.sec-body>:first-child{margin-top:0}
+.sec-body>:last-child{margin-bottom:0}
+
+/* 正文与表格（紧凑清晰、出处弱化） */
+h2{font-family:"Noto Serif SC",Songti SC,serif;font-size:18px;font-weight:600;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--ink)}
+h3{font-size:15.5px;font-weight:600;margin:20px 0 8px;color:var(--ink);line-height:1.45}
+h3::before{content:"";display:inline-block;width:3.5px;height:13px;border-radius:2px;background:var(--acc);margin-right:7px;vertical-align:-1px;opacity:.8}
+p,li{font-size:15px;line-height:1.78;color:var(--ink);overflow-wrap:anywhere;word-break:break-word;margin:8px 0}
+ul,ol{padding-left:1.3em;margin:8px 0}
+li{margin:4px 0}
+strong{color:var(--ink);font-weight:600}
+blockquote{margin:10px 0;padding:10px 13px;background:var(--soft);border-left:3px solid var(--line);border-radius:0 8px 8px 0;color:var(--ink2)}
+blockquote p,blockquote li{margin:4px 0;font-size:14px;color:var(--ink2);line-height:1.7}
+pre{
+  max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  margin:10px 0;padding:10px 12px;background:var(--soft);border:1px solid var(--line);
+  border-radius:8px;font-family:inherit;font-size:13.5px;line-height:1.7;color:var(--ink);
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre code{font-family:inherit;font-size:inherit;white-space:inherit;background:none;padding:0}
+.src-tag{display:inline-block;font-size:11.5px;color:var(--muted);background:var(--soft);padding:0 6px;border-radius:4px;margin:0 2px;vertical-align:1px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+th{background:var(--th);color:var(--ink2);text-align:left;font-weight:600;font-size:12.5px;white-space:normal}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);min-width:4em;overflow-wrap:anywhere;word-break:break-word}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{min-width:4.5em;font-weight:500}
+table.has-src th:last-child,table.has-src td:last-child{font-size:12px;color:var(--muted);min-width:5.5em;max-width:10em}
+
+/* 问诊单搜索框 */
+.wz-sch{margin:0 0 12px}
+.wz-sch input{
+  width:100%;height:42px;border:1px solid var(--line);border-radius:12px;
+  background:var(--card);color:var(--ink);padding:0 14px;font-size:14.5px;outline:0;
+  box-shadow:var(--shadow);
+}
+.wz-sch input:focus{border-color:var(--acc)}
+
+/* 底部行动卡（已读 + 马上刷题 + 上下篇） */
+.foot-card{
+  margin:22px 0 0;padding:16px;border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.foot-acts{display:flex;gap:10px;flex-wrap:wrap}
+.foot-btn{
+  flex:1;min-width:130px;padding:11px 14px;border-radius:11px;font-size:14.5px;font-weight:600;
+  text-align:center;text-decoration:none;cursor:pointer;font-family:inherit;
+  border:1px solid var(--line);background:var(--soft);color:var(--ink);transition:all .15s;
+}
+.foot-btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.foot-btn.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.pager a{font-size:13px;color:var(--ink2);text-decoration:none;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pager a:hover{color:var(--acc)}
+.ext-links{margin:16px 2px 0;font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.ext-links a{color:var(--acc);text-decoration:none}
+</style></head><body><div class="top"><a href="index.html">‹ 断事图</a><b>出行</b><div class="top-act"><a class="top-pill" href="lian.html?ch=cx">练 29 题</a><button type="button" class="theme-btn" id="themeBtn">☾ 黑</button></div></div><main><div class="hero"><div class="hero-meta"><small>断事图</small><span class="hero-badge">29 道自测题</span></div><h1>出行</h1><p>走不走得了、在外好不好、人回不回来</p></div><div class="study-bar" role="toolbar" aria-label="阅读模式"><button type="button" class="sbtn on" data-mode="quick">⚡ 极简速读</button><button type="button" class="sbtn" data-mode="full">完整深读</button><button type="button" class="sbtn" data-mode="bazi">只看八字</button><button type="button" class="sbtn" data-mode="liuren">只看六壬</button><button type="button" class="sbtn sbtn-ghost sbtn-sp" id="togAll">全部展开</button></div><section class="brief-card"><div class="brief-hd"><b>⚡ 核心速记（先抓这 7 条）</b><span>30 秒掌握</span></div><ol class="brief-list"><li><i>1</i><span>**四柱空间与去留**：年柱远方海外、月柱祖籍家乡、日支居所、时柱门户（比年柱更远）；功神在日支宜在家，在年时宜出门。</span></li><li><i>2</i><span>**离乡与守乡**：月日支一冲必背井离乡，一合自然离不开；月柱功神被年日冲克主背祖离乡。</span></li><li><i>3</i><span>**盲派驿马（与传统不同）**：申子辰马在寅午戌、寅午戌马在申子辰、巳酉丑马在亥卯未、亥卯未马在巳酉丑；以年日查，日柱尤显；逢合主停留不动。</span></li><li><i>4</i><span>**出国与外派**：大运流年自坐马星、马星逢冲、或冲开门户（如丑未冲）主远行出国；中国法律不承认双重国籍，区分绿卡与入籍。</span></li><li><i>5</i><span>**跑动型职业**：辰为车与走动（辰酉合导游）；卯酉冲/禄冲财逢驿马到处跑；印包财局＋申主车辆出租与运输。</span></li><li><i>6</i><span>**车辆与出事**：车看时柱门户（及辰、申、酉）；门户或车象受冲穿易出车祸或丢车。</span></li><li><i>7</i><span>**六壬看这一趟**：五成七战定可行否；中末空半路回；顺则游逆则归；伏吟人没走远。</span></li></ol></section><details class="sec-card k-common" id="一-常识-出行是怎么回事" data-kind="common"><summary><span class="sec-tag">常识</span><span class="sec-ttl">常识：出行是怎么回事</span><span class="sec-cnt">3 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><h3 id="1-1-出行的种类">1.1 出行的种类</h3>
+<div class="tw"><table><thead><tr><th>种类</th><th>是什么</th><th>一般多久</th></tr></thead><tbody><tr><td class="nw"><strong>旅游</strong></td><td class="nw">出去玩</td><td class="nw">几天到几周</td></tr><tr><td class="nw"><strong>出差</strong></td><td>单位派出去办事</td><td class="nw">几天到几个月</td></tr><tr><td class="nw"><strong>驻外、外派</strong></td><td>长期派到外地或国外的分支机构</td><td class="nw">一年到几年</td></tr><tr><td class="nw"><strong>外地务工</strong></td><td>离开家乡去城市打工</td><td>常年在外，过年回家</td></tr><tr><td class="nw"><strong>调动</strong></td><td>工作调到别的城市</td><td class="nw">长期</td></tr><tr><td class="nw"><strong>留学</strong></td><td class="nw">去国外读书</td><td class="nw">几年</td></tr><tr><td class="nw"><strong>移民</strong></td><td>换国籍或长期定居国外</td><td class="nw">长期</td></tr><tr><td class="nw"><strong>搬家、迁居</strong></td><td class="nw">换城市生活</td><td class="nw">长期</td></tr><tr><td class="nw"><strong>跑动型职业</strong></td><td>司机、运输、快递外卖、销售、导游</td><td class="nw">天天在路上</td></tr></tbody></table></div>
+<p>⭐ <strong>跟断命有关的一点</strong>：盲派把远近看四柱宫位（年时远、月日近），把跑动看驿马、门户与禄冲财。先问清是哪一种出行，才不会把跑业务的<q class="yw">动</q>断成要移民。</p>
+<h3 id="1-2-出国的几条路">1.2 出国的几条路</h3>
+<div class="tw"><table><thead><tr><th>途径</th><th>要点</th></tr></thead><tbody><tr><td class="nw"><strong>旅游签证</strong></td><td class="nw">短期</td></tr><tr><td class="nw"><strong>留学签证</strong></td><td>读书期间可居留</td></tr><tr><td class="nw"><strong>工作签证</strong></td><td>被国外单位聘用</td></tr><tr><td><strong>绿卡、永久居留</strong></td><td>可长期居住，仍是原国籍</td></tr><tr><td><strong>入籍（换国籍）</strong></td><td>取得外国国籍；<strong>中国法律不承认双重国籍</strong>，入外籍会自动失去中国国籍</td></tr><tr><td class="nw"><strong>劳务输出</strong></td><td>通过中介去国外务工</td></tr></tbody></table></div>
+<h3 id="1-3-人在外的常见情况">1.3 人在外的常见情况</h3>
+<div class="tw"><table><thead><tr><th>情况</th><th>样子</th></tr></thead><tbody><tr><td class="nw">在外<strong>发展得好</strong></td><td>外地有事业、成家、定居</td></tr><tr><td class="nw"><strong>奔波辛苦</strong></td><td>在外工作累、不称心</td></tr><tr><td class="nw"><strong>想走走不了</strong></td><td>签证、工作、家里拖住</td></tr><tr><td class="nw"><strong>出去了想回来</strong></td><td>半路回头、在外待不住</td></tr><tr><td class="nw"><strong>一去不回</strong></td><td>在外定居，或失联</td></tr><tr><td class="nw"><strong>在外出事</strong></td><td>车祸、生病、被骗、官司</td></tr><tr><td class="nw"><strong>跑掉、失联</strong></td><td>离家出走、躲债、私奔</td></tr></tbody></table></div></div></details><details class="sec-card k-bazi" id="二-八字怎么对上-出自盲派资料-逐条带出处" data-kind="bazi" open><summary><span class="sec-tag">八字</span><span class="sec-ttl">八字怎么对上</span><span class="sec-cnt">6 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><h3 id="2-1-远和近-出门还是在家-四柱空间类象">2.1 远和近、出门还是在家（四柱空间类象）</h3>
+<div class="tw"><table class="has-src"><thead><tr><th>盘上</th><th>断</th><th>出处</th></tr></thead><tbody><tr><td>⭐ <strong>年柱＝远方、海外、边缘；时柱＝门户、出门</strong></td><td>时柱门户代表比年柱更远的地方；<strong>断是否出远门，看年柱和时柱</strong></td><td><span class="src">初级·宫位取象与吉凶</span><span class="src">中级·四柱宫位类象</span></td></tr><tr><td><strong>月柱＝祖籍、家乡、根；日支＝居所、工作场所（家）</strong></td><td>辨本地与远方的基本空间坐标</td><td><span class="src">初级·宫位取象与吉凶</span></td></tr><tr><td>⭐ <strong>出门好还是在家好</strong></td><td><strong>用的东西（功神所在）在日支，最好不要出去；用的东西在年、时两头，肯定出去好</strong></td><td><span class="src">初级·宫位取象与吉凶</span></td></tr><tr><td>⭐ <strong>月日支一冲 vs 一合</strong></td><td><strong>月日支一冲，必背井离乡，离开祖籍</strong>；<strong>月日支一合，自然离不开</strong>（配偶宫合到月令，多找同乡、同学、同事）</td><td><span class="src">初级·宫位取象与吉凶</span></td></tr><tr><td class="nw"><strong>出门用的车</strong></td><td><strong>看车就在时柱上找</strong>（时代表门户，出门代步工具）；地支中<strong>辰、申</strong>也有车、运输、走动之象</td><td><span class="src">中级·四柱宫位类象</span><span class="src">中级·干支类象</span></td></tr></tbody></table></div>
+<h3 id="2-2-驿马-动神-盲派独特查法">2.2 驿马：动神（盲派独特查法）</h3>
+<p>盲派只讲五个神煞：<strong>禄神、羊刃、墓库、驿马、空亡</strong><span class="src">中级·神煞类象</span>。</p>
+<p><strong>盲派驿马查法（与传统说法不同）</strong>：</p>
+<div class="tw"><table><thead><tr><th>年支或日支</th><th>驿马所在</th><th>说明</th></tr></thead><tbody><tr><td class="nw"><strong>申、子、辰</strong></td><td class="nw"><strong>寅、午、戌</strong></td><td>见寅、午、戌都算驿马</td></tr><tr><td class="nw"><strong>寅、午、戌</strong></td><td class="nw"><strong>申、子、辰</strong></td><td>见申、子、辰都算驿马</td></tr><tr><td class="nw"><strong>巳、酉、丑</strong></td><td class="nw"><strong>亥、卯、未</strong></td><td>见亥、卯、未都算驿马</td></tr><tr><td class="nw"><strong>亥、卯、未</strong></td><td class="nw"><strong>巳、酉、丑</strong></td><td>见巳、酉、丑都算驿马</td></tr></tbody></table></div>
+<p><span class="src">中级·神煞类象</span></p>
+<div class="tw"><table class="has-src"><thead><tr><th>规则</th><th>断</th><th>出处</th></tr></thead><tbody><tr><td class="nw"><strong>查法</strong></td><td>以<strong>年柱和日柱</strong>为主（<strong>日柱尤其明显</strong>），见他支或大运、流年即为驿马</td><td><span class="src">中级·神煞类象</span></td></tr><tr><td class="nw"><strong>含义与物象</strong></td><td>表示走动、外出、远行、游走、迁移、奔忙；物象为<strong>车、船、马</strong></td><td><span class="src">中级·神煞类象</span></td></tr><tr><td class="nw">⭐ <strong>驿马逢合</strong></td><td><strong>表示停留、不动之意</strong></td><td><span class="src">中级·神煞类象</span></td></tr></tbody></table></div>
+<h3 id="2-3-离乡-背祖与远嫁">2.3 离乡、背祖与远嫁</h3>
+<div class="tw"><table class="has-src"><thead><tr><th>现实</th><th>盘上</th><th>出处</th></tr></thead><tbody><tr><td class="nw"><strong>背祖离乡</strong></td><td>月柱功神（吉神）<strong>被年柱或日柱冲克</strong> ⇒ 背祖离乡、六亲缘浅、同胞不和</td><td><span class="src">初级·宫位取象与吉凶</span></td></tr><tr><td class="nw"><strong>必背井离乡</strong></td><td class="nw"><strong>月日支一冲</strong></td><td><span class="src">初级·宫位取象与吉凶</span></td></tr><tr><td><strong>远赴国外开餐馆</strong></td><td>年支卯禄被两酉冲：年上主远方，背井离乡；卯禄有钱财饮食之意 ⇒ 到国外开小餐馆</td><td><span class="src">初级·十天干与五行干支特性</span></td></tr><tr><td><strong>远嫁海外（台湾）</strong></td><td>坤造 <code>壬寅 癸丑 辛亥 己亥</code>：夫宫亥与<strong>年柱寅合</strong>，年主远方与年长 ⇒ 断嫁六千里外大 60 岁老头，果去台湾嫁 86 岁老人</td><td><span class="src">初级·宫位取象与吉凶</span></td></tr></tbody></table></div>
+<h3 id="2-4-出国-外派与远行-对照常识-1-2">2.4 出国、外派与远行（对照常识 1.2）</h3>
+<div class="tw"><table class="has-src"><thead><tr><th>现实</th><th>盘上</th><th>出处</th></tr></thead><tbody><tr><td class="nw"><strong>技术人才出国</strong></td><td>乾造 <code>戊午 乙丑 己亥 辛未</code>：己巳运<strong>自坐马星</strong>表示出国；2009 己丑年<strong>丑未冲开门户</strong>、食神制杀做功 ⇒ 出国</td><td><span class="src">高级·职业象法七·技术人员</span></td></tr><tr><td><strong>外企高管赴远方（大连）</strong></td><td>坤造 <code>辛亥 庚寅 壬申 壬寅</code>：2007 丁亥年<strong>巳亥冲，马星逢冲主远方</strong>，寅为东北 ⇒ 去大连</td><td><span class="src">高级·职业象法七·技术人员</span></td></tr><tr><td class="nw"><strong>业务出国工作</strong></td><td>印合到门户之财，印坐未土<strong>驿马临财星</strong> ⇒ 癸未年出国工作</td><td><span class="src">专题·口才与求财</span></td></tr><tr><td><strong>辞职出国（新加坡）</strong></td><td><strong>子丑合到门户，临驿马星</strong>；年上食神被冲动主去远方 ⇒ 壬午年辞职去新加坡</td><td><span class="src">专题·会计、医生、老师</span></td></tr></tbody></table></div>
+<p>⚠️ <strong>常识注</strong>：中国法律不承认双重国籍，入外籍会自动失去中国国籍；断出国身份时区分<q class="yw">工作签证/绿卡</q>与<q class="yw">入籍</q>，不要混淆。</p>
+<p>⚠️ <strong>盲派资料未专讲</strong>：出国<strong>签证、绿卡、入籍</strong>能不能办成，以及<strong>移民</strong>的专门固定格局，盲派资料未专讲。</p>
+<h3 id="2-5-跑动多的人-对照常识-1-1-跑动型职业">2.5 跑动多的人（对照常识 1.1<q class="yw">跑动型职业</q>）</h3>
+<div class="tw"><table class="has-src"><thead><tr><th>现实</th><th>盘上</th><th>出处</th></tr></thead><tbody><tr><td class="nw">⭐ <strong>导游</strong></td><td>坤造 <code>己卯 戊辰 甲辰 癸酉</code>：<strong>辰为走动、车</strong>，酉在门户主远方，<strong>辰酉合</strong>表到处走动 ⇒ 导游</td><td><span class="src">中级·干支类象</span></td></tr><tr><td class="nw"><strong>到处跑做生意</strong></td><td>坤造 <code>癸卯 辛酉 辛酉 辛卯</code>：财在门户和远方，<strong>卯酉冲、禄做功</strong> ⇒ 跑来跑去做生意，很辛苦</td><td><span class="src">中级·神煞类象</span></td></tr><tr><td><strong>满世界跑（商贸）</strong></td><td>乾造 <code>戊申 甲寅 庚戌 戊寅</code>：月时财包局，寅申冲做功，<strong>禄冲财逢驿马</strong> ⇒ 满世界跑</td><td><span class="src">高级·职业象法二·生意人</span></td></tr><tr><td><strong>车辆出租与运输</strong></td><td>乾造 <code>甲寅 壬申 丙申 辛卯</code>：<strong>印包财局落门户</strong>，申主车与运输，年月日均<strong>驿马逢冲</strong> ⇒ 车辆出租、五金建材</td><td><span class="src">高级·职业象法二·生意人</span></td></tr><tr><td><strong>跑业务、做销售</strong></td><td><strong>食伤落门户或年上生财临驿马星</strong>，或财星虚透带驿马在年时；流年马星逢冲（如巳亥冲、子午冲）⇒ 靠口才到处跑着赚钱</td><td><span class="src">专题·口才与求财</span></td></tr><tr><td class="nw"><strong>职业十神对应</strong></td><td>伤官有用可为<strong>导游</strong>、生意人；比肩有用可为<strong>司机</strong>、体力劳动者</td><td><span class="src">初级·十神类象</span></td></tr></tbody></table></div>
+<h3 id="2-6-车辆-在外出事与什么时候动-对照常识-1-3">2.6 车辆、在外出事与什么时候动（对照常识 1.3）</h3>
+<div class="tw"><table class="has-src"><thead><tr><th>现实</th><th>盘上</th><th>出处</th></tr></thead><tbody><tr><td><strong>买车与车被抢、找回</strong></td><td>坤造 <code>辛亥 庚子 庚寅 己卯</code>：卯财在时柱表车，癸卯运买车；原局子卯破车有问题，丁丑年车被抢，戊寅年合回</td><td><span class="src">中级·四柱宫位类象</span></td></tr><tr><td class="nw"><strong>车祸受伤</strong></td><td>乾造 <code>丁未 癸卯 辛卯 丁酉</code>：酉为车，乙酉年丙戌月<strong>卯酉冲</strong>、戌月引动 ⇒ 车祸受伤</td><td><span class="src">中级·象的应用</span></td></tr><tr><td><strong>门户受穿出车祸</strong></td><td>乾造 <code>壬寅 乙巳 丙寅 丁酉</code>：酉临门户为车象，丙戌年<strong>丙戌穿酉</strong> ⇒ 车祸破财</td><td><span class="src">高级·职业象法七·技术人员</span></td></tr><tr><td class="nw"><strong>什么时候动</strong></td><td>大运流年见<strong>驿马逢冲</strong>、<strong>冲开门户</strong>（如丑未冲未）、或冲动年/时远方之字主出发变动；<strong>驿马逢合</strong>则停留不动</td><td><span class="src">中级·神煞类象</span><span class="src">高级·职业象法七·技术人员</span></td></tr></tbody></table></div>
+<p>⚠️ <strong>盲派资料未专讲</strong>：八字里单纯<q class="yw"><strong>休闲旅游</strong></q>这一趟顺不顺，以及<q class="yw">几岁出去、几岁回来</q>的通用口诀。</p></div></details><details class="sec-card k-liuren" id="三-六壬怎么看-出自-大六壬通解" data-kind="liuren" open><summary><span class="sec-tag">六壬</span><span class="sec-ttl">六壬怎么看</span><span class="sec-cnt">8 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><blockquote><p>六壬是<strong>一事一课</strong>：问的是<strong>这一趟</strong>能不能走、路上顺不顺、<strong>这个人</strong>什么时候回来。</p></blockquote>
+<h3 id="3-1-这一趟能不能走-五成七战">3.1 这一趟能不能走：五成七战</h3>
+<blockquote><p><q class="yw"><strong>出行先看天干踪，务求地道五成逢。中末两仪玩其意，七战当须断是凶。</strong></q><br>注：<q class="yw"><strong>天干踪</strong>指<strong>天盘日干所临处</strong>。<strong>五成，为德、合、生、旺、相</strong>。<strong>七战，指刑、害、冲、克、空、墓、绝</strong>。</q><span class="src">通解上 p228｜PDF p243</span></p></blockquote>
+<div class="tw"><table><thead><tr><th></th><th>内容</th><th>断</th></tr></thead><tbody><tr><td class="nw"><strong>五成</strong></td><td>德、合、生、旺、相</td><td class="nw">吉，可行</td></tr><tr><td class="nw"><strong>七战</strong></td><td>刑、害、冲、克、空、墓、绝</td><td class="nw">凶，不可行</td></tr></tbody></table></div>
+<blockquote><p>💡 找到日干寄宫在天盘的位置，看它落在什么关系上，五成里占一个就偏吉，七战里占一个就偏凶。</p></blockquote>
+<h3 id="3-2-路上-三传看行程">3.2 路上：三传看行程</h3>
+<blockquote><p><q class="yw"><strong>中末逢空初不空，行人半路欲回程。初中空陷末传助，在此艰难在彼丰。</strong></q><span class="src">通解上 p228｜PDF p243</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>三传</th><th>断</th><th>对照常识 1.3</th></tr></thead><tbody><tr><td>初传不空、<strong>中末空</strong></td><td class="nw"><strong>半路要回来</strong></td><td class="nw">出去了待不住</td></tr><tr><td>初中空陷、<strong>末传有长生财禄</strong></td><td><strong>在此艰难在彼丰</strong>——这里难，到那边好</td><td class="nw">外地发展得好</td></tr><tr><td>末传脱气、空亡、官鬼</td><td>不可进，<strong>不动为吉</strong></td><td class="nw">别去</td></tr><tr><td class="nw"><strong>支墓做干财</strong></td><td><q class="yw"><strong>商贩哭将来</strong></q>——出行经商凶</td><td class="nw">外出做生意赔</td></tr></tbody></table></div>
+<p><strong>驿马</strong>：<q class="yw">占出行见驿马是<strong>好事</strong>（主动、可成行）；占家宅、疾病比较忌讳驿马</q><span class="src">第 20 课</span>——<strong>同一个马，占出行吉，占家宅凶</strong>。</p>
+<h3 id="3-3-人什么时候回来-行人">3.3 人什么时候回来：行人</h3>
+<blockquote><p><q class="yw"><strong>二马</strong>，天马、驿马<strong>临初传，又逢生旺，主行人即回</strong>。中传稍迟，末传又稍迟。如<strong>乘传送、白虎则急</strong>……<strong>如入墓夹克则不行</strong>。</q><span class="src">通解上 p231｜PDF p246</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>二马落在</th><th>归期</th></tr></thead><tbody><tr><td class="nw"><strong>初传</strong>且生旺</td><td class="nw"><strong>即回</strong></td></tr><tr><td class="nw">中传</td><td class="nw">稍迟</td></tr><tr><td class="nw">末传</td><td class="nw">又稍迟</td></tr><tr><td>乘传送（申）、白虎</td><td class="nw"><strong>急</strong></td></tr><tr><td><strong>入墓</strong>（如亥马加辰）、<strong>夹克</strong></td><td class="nw"><strong>回不来</strong></td></tr></tbody></table></div>
+<blockquote><p>⭐ <q class="yw"><strong>传逆贵逆日用前，白虎催程返故园</strong></q>——<q class="yw"><strong>顺则游，逆则归</strong></q>：三传顺行、贵人顺治＝人还在往外走；<strong>逆行＝要回来了</strong>。<span class="src">通解上 p231｜PDF p246</span><br><q class="yw">行人逢<strong>马落长生</strong>或<strong>马落空亡</strong>，则<strong>行人不归</strong>。</q><span class="src">通解上 p76｜PDF p91</span></p></blockquote>
+<h3 id="3-4-跑掉的人找不找得到-逃亡">3.4 跑掉的人找不找得到：逃亡</h3>
+<blockquote><p><q class="yw"><strong>追寻达士详日德，捕捉逃奴看支刑。德克刑神必易获，刑克日德定难寻。</strong>……<strong>伏吟主近无依遐</strong>。</q><span class="src">通解上 p244｜PDF p259</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>见到</th><th>断</th><th>对照常识 1.3</th></tr></thead><tbody><tr><td class="nw">日德克支刑</td><td class="nw"><strong>容易找到</strong></td><td class="nw">—</td></tr><tr><td class="nw">支刑克日德</td><td class="nw"><strong>难找</strong></td><td class="nw">—</td></tr><tr><td class="nw"><strong>伏吟</strong></td><td class="nw"><strong>人没走远</strong></td><td>离家出走、躲在附近</td></tr></tbody></table></div>
+<h3 id="3-5-路上的关卡与阻碍-出行章">3.5 路上的关卡与阻碍（出行章）</h3>
+<blockquote><p><span class="src">通解上 p229–230｜PDF p244–245</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>见到</th><th>断</th></tr></thead><tbody><tr><td class="nw"><strong>驿马加空亡</strong></td><td>出行不定，不利出行</td></tr><tr><td><strong>台士</strong>（月建，又名小时煞）乘蛇虎加干支</td><td class="nw">阻滞，主惊恐</td></tr><tr><td><strong>关隔</strong>（天罡加四仲）</td><td>道路四塞，何时能通</td></tr><tr><td><strong>斩关课</strong>（魁罡加日干支发用）</td><td class="nw">有关卡出现</td></tr><tr><td>传见寅卯未子，将乘贵龙阴合</td><td><strong>天地独通</strong>，最利逃亡、出行</td></tr><tr><td>三传皆空，前后无吉神（<strong>逼迫难进退</strong>）</td><td>看<strong>干前一位之神</strong>知因（作鬼则看乘将：阴人缠绕、衣食缺憾）</td></tr><tr><td><strong>狐假虎威</strong>（干被克，全靠支制）</td><td><strong>别妄动</strong>，一出本宅就遭克</td></tr></tbody></table></div>
+<h3 id="3-6-走水路还是陆路">3.6 走水路还是陆路</h3>
+<blockquote><p><q class="yw"><strong>远行谁不渡江河，发用支干要合和。干逢生旺宜行陆，支上无伤听棹歌。</strong></q><span class="src">通解上 p230｜PDF p245</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>规则</th><th>断</th></tr></thead><tbody><tr><td><strong>干为陆路、支为水路</strong></td><td>干逢生旺陆路安全，支逢生旺水路安全</td></tr><tr><td><strong>河井相加</strong>：壬癸子（三河）之一加卯辰酉（三井）之一</td><td>舟不可行，有<strong>沉溺之灾</strong></td></tr><tr><td>干支课传见<strong>卯辰</strong></td><td>不宜（卯为舟船，辰为关卡）</td></tr><tr><td class="nw">卯被干支冲破</td><td class="nw">水路不利</td></tr><tr><td><strong>太岁遭虚</strong>：神后加太岁位发用</td><td class="nw">水患</td></tr><tr><td><strong>登明（亥）加四季发用</strong></td><td>水受土制，舟行为宜</td></tr></tbody></table></div>
+<h3 id="3-7-走不走-去哪边-出行章">3.7 走不走、去哪边（出行章）</h3>
+<blockquote><p><span class="src">通解上 p230–232｜PDF p245–247</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>见到</th><th>断</th></tr></thead><tbody><tr><td>玄武劫煞加干，遥克占人年命上神</td><td class="nw">陆路防<strong>盗劫</strong></td></tr><tr><td>白虎临干克年命</td><td class="nw">客中<strong>卧病</strong></td></tr><tr><td><strong>年命与日支三合或六合</strong>（本命恋宅）</td><td>即使二马丁神发用，也<strong>难动身</strong></td></tr><tr><td><strong>干凶支吉</strong>（干＝本地，支＝异乡）</td><td class="nw">急往他乡有益</td></tr><tr><td class="nw">干吉支凶</td><td class="nw">在家为宜</td></tr><tr><td><strong>初旺相、末传休囚</strong></td><td class="nw">所往之地不吉</td></tr><tr><td><strong>初囚死、末传旺</strong></td><td class="nw">异乡有机缘</td></tr><tr><td>三传皆土，旬丁天马加季神发用</td><td><strong>游子课</strong>，主奔走西东，出行吉</td></tr><tr><td>阳将传阴（二阴包阳） / 阴将传阳</td><td>传阳宜动，传阴宜静（口诀<q class="yw">传阳宜动传阴静</q>）</td></tr><tr><td class="nw"><strong>旺禄临身</strong></td><td><q class="yw">徒妄作</q>，稍有动作就遇阳刃</td></tr><tr><td>贵人、德神登天门</td><td class="nw">出行大利</td></tr></tbody></table></div>
+<blockquote><p>💡 原书意思：占出行<strong>以末传为要</strong>，得失看末传；到达之后的吉凶，<strong>看支上之神</strong>。</p></blockquote>
+<h3 id="3-8-行人补充-几时回-来不来-有没有信">3.8 行人补充：几时回、来不来、有没有信</h3>
+<blockquote><p><span class="src">通解上 p232–236｜PDF p247–251</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>看什么</th><th>断</th></tr></thead><tbody><tr><td><strong>支上传干 / 干上传支</strong></td><td class="nw">人来</td></tr><tr><td class="nw"><strong>干克支上神</strong></td><td>离彼方；干上神与支作六合则难回</td></tr><tr><td><strong>刚日伏吟</strong>见丁马 / <strong>柔日</strong>丁马逢刑战</td><td>立刻到草堂 / 关河虽远亦还乡</td></tr><tr><td class="nw"><strong>中传空亡</strong></td><td>途中有阻；<strong>返吟四绝人必至</strong></td></tr><tr><td><strong>正时天乙入支干</strong></td><td class="nw">行人即至</td></tr><tr><td><strong>天上行年遇陷空</strong></td><td>客中染患；<strong>行年加孟吉、加仲灾、加季凶</strong></td></tr><tr><td>行年上神与支辰<strong>相离三位以上</strong></td><td>不归；巳亥临＝近，寅申临＝无期</td></tr><tr><td>行年临三四课 / 日之二课</td><td>来期速 / 到时迟</td></tr><tr><td><strong>天罡加孟 / 仲 / 季</strong></td><td>迟 / 在途 / 速到</td></tr><tr><td><strong>阳日用神之墓、阴日用神之绝</strong></td><td class="nw">到日</td></tr><tr><td class="nw"><strong>传墓入墓</strong></td><td>归心迫；<strong>间进间退</strong>＝他乡阻隔</td></tr><tr><td>天罡加日辰之前 / 之后</td><td>千里迢迢必着鞭 / 咫尺不思旋</td></tr><tr><td>朱雀、天鸡、信神 + 驿马天马</td><td>音信频；三神空陷＝音信杳然</td></tr><tr><td>三神<strong>生合日干</strong> / <strong>干克三神</strong></td><td>书信必来 / 书信不寄</td></tr><tr><td><strong>初克末 / 末克初</strong></td><td>人已还 / 车未驾</td></tr><tr><td>传将合三六、干支罗网</td><td>眷恋他乡、淹留客舍</td></tr></tbody></table></div>
+<p><strong>应期按距离</strong>：三千里看大将军下之神，<strong>千里看岁支</strong>，五百里看月建，百里看日干所临，五十里看正时，二三里看天罡。⚠️ 原书强调：<strong>只凭神煞不验</strong>，要类神同时入课传。</p></div></details><details class="sec-card k-bazi" id="四-案例-出自盲派资料" data-kind="bazi" open><summary><span class="sec-tag">八字</span><span class="sec-ttl">案例</span><span class="sec-cnt">3 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><h3 id="外地-出国-远嫁">外地、出国、远嫁</h3>
+<ul><li><strong>软件工程师出国</strong>（乾：<code>戊午 乙丑 己亥 辛未</code>）：己巳运自坐马星主出国，2009 己丑年丑未冲开门户、食神制杀做功而出国<span class="src">高级·职业象法七·技术人员</span></li><li><strong>高管赴大连</strong>（坤：<code>辛亥 庚寅 壬申 壬寅</code>）：丁亥年巳亥冲，马星逢冲主远方，寅为东北，赴大连工作<span class="src">高级·职业象法七·技术人员</span></li><li><strong>远嫁台湾</strong>（坤：<code>壬寅 癸丑 辛亥 己亥</code>）：夫宫亥合年柱寅（远方、年长），断嫁六千里外大 60 岁老人，果嫁台湾 86 岁老者<span class="src">初级·宫位取象与吉凶</span></li></ul>
+<h3 id="跑动的人">跑动的人</h3>
+<ul><li><strong>导游</strong>（坤：<code>己卯 戊辰 甲辰 癸酉</code>）：辰为车与走动，酉在门户，辰酉合表到处走动，为导游<span class="src">中级·干支类象</span></li><li><strong>到处跑做生意</strong>（坤：<code>癸卯 辛酉 辛酉 辛卯</code>）：财在门户和远方，卯酉冲、禄做功，跑来跑去做生意很辛苦<span class="src">中级·神煞类象</span></li><li><strong>商贸满世界跑</strong>（乾：<code>戊申 甲寅 庚戌 戊寅</code>）：月时财包局，寅申冲、禄冲财逢驿马，满世界跑<span class="src">高级·职业象法二·生意人</span></li><li><strong>车辆出租与运输</strong>（乾：<code>甲寅 壬申 丙申 辛卯</code>）：印包财局落门户，申主车辆运输，年月日驿马逢冲，做出租车与建材<span class="src">高级·职业象法二·生意人</span></li></ul>
+<h3 id="车辆与在外出事">车辆与在外出事</h3>
+<ul><li><strong>车被抢后找回</strong>（坤：<code>辛亥 庚子 庚寅 己卯</code>）：卯财在时为车，原局子卯破，丁丑年车被抢，戊寅年合回<span class="src">中级·四柱宫位类象</span></li><li><strong>卯酉冲车祸</strong>（乾：<code>丁未 癸卯 辛卯 丁酉</code>）：酉为车，乙酉年丙戌月卯酉冲、戌月引动，车祸受伤<span class="src">中级·象的应用</span></li><li><strong>门户受穿车祸</strong>（乾：<code>壬寅 乙巳 丙寅 丁酉</code>）：酉临门户为车，丙戌年丙戌穿酉，车祸破财<span class="src">高级·职业象法七·技术人员</span></li></ul></div></details><details class="sec-card k-check" id="五-开盘确认与先断后验" data-kind="check"><summary><span class="sec-tag">问诊</span><span class="sec-ttl">开盘确认与先断后验</span><span class="sec-cnt">6 条</span><span class="sec-ar">›</span></summary><div class="sec-body"><p><strong>开口前只确认下面几件</strong>（盘上看不出来，或是问法不同方法就不同）：</p>
+<div class="tw"><table><thead><tr><th>先确认</th><th>为什么</th><th>不确认会错在哪</th></tr></thead><tbody><tr><td><strong>问的是哪件事</strong>：能不能走？在外好不好？什么时候回来？</td><td>八字看一辈子在本地还是外地，六壬看这一趟</td><td>用八字回答<q class="yw">这周的航班能不能走</q></td></tr><tr><td><strong>问的是谁</strong>：本人、孩子、配偶？</td><td>四柱宫位对应的人不同</td><td>孩子远行断到本人身上</td></tr><tr><td><strong>现在人在哪</strong>：家里、外地、国外？</td><td>远近是相对的，先定<q class="yw">本地</q>是哪里</td><td class="nw">本地外地颠倒</td></tr></tbody></table></div>
+<p><strong>其余的不要先问，先看盘、先开口，再用对方的反应验证</strong>：</p>
+<div class="tw"><table><thead><tr><th>盘上先看</th><th>先怎么说（一句话，让对方点头或摇头）</th><th>为什么</th></tr></thead><tbody><tr><td>功神在年时 vs 日支、月日冲合</td><td>“你是离开出生地发展更好的命，早年就有离乡走动。”</td><td>2.1、2.3：功神在年时宜出门，月日冲主背井离乡</td></tr><tr><td>跑动组合（禄冲财、辰酉合、门户驿马）</td><td>“你的工作本来就要常在外面跑。”</td><td>2.5：把职业跑动当<q class="yw">要移民</q>会断错</td></tr><tr><td>时柱门户或车象受冲穿</td><td>“这一年出门在路上要小心，开车的多留神。”</td><td>2.6：时柱门户与车象受冲穿易有车祸破财</td></tr></tbody></table></div>
+<p>⚠️ <strong>分寸</strong>：盘上断得出的先说，别把<q class="yw">断</q>变成<q class="yw">审</q>；对方接不上的，回头检查盘，不要追着解释。</p></div></details><details class="sec-card k-summary" id="六-读完这一篇-你能断什么" data-kind="summary"><summary><span class="sec-tag">小结</span><span class="sec-ttl">读完这一篇，你能断什么</span><span class="sec-ar">›</span></summary><div class="sec-body"><ol><li><strong>远近与去留</strong>：年时主远、月日主近；功神在日支宜在家，在年时宜出门；月日支冲必离乡，合则不离。</li><li><strong>盲派驿马</strong>：申子辰马在寅午戌、寅午戌马在申子辰、巳酉丑马在亥卯未、亥卯未马在巳酉丑（以年日查，日柱尤显）；驿马逢合则停留不动。</li><li><strong>出国与外派</strong>：大运流年自坐马星、冲开门户（如丑未冲）或马星逢冲，主远行出国。</li><li><strong>跑动型职业</strong>：辰酉合导游、卯酉冲/禄冲财逢驿马到处跑、印包财局＋申主车辆运输。</li><li><strong>车辆与出事</strong>：车看时柱门户（及辰、申、酉），受冲穿易车祸或丢车。</li><li>六壬看<strong>这一趟</strong>：五成七战；中末空半路回；<strong>顺则游、逆则归</strong>；伏吟人没走远。</li></ol>
+<p><strong>还断不了的</strong>（盲派资料未专讲）：八字里几岁出去、几岁回来的通用口诀；出国签证、入籍办不办得成；单纯短期休闲旅游这一趟顺不顺（八字层面）。</p></div></details><details class="preface-fold"><summary>📖 编排与读法说明（可选）</summary><div class="preface-body"><blockquote><p><strong>为什么从常识讲起</strong>：<q class="yw">出行</q>在现实里包括好多种：出差、旅游、去外地打工、驻外、留学、移民、跑运输、搬家离乡，还有<q class="yw">人出去了，什么时候回来</q>。盘上看出<q class="yw">驿马逢冲</q>，你得知道是<strong>跑业务销售</strong>、<strong>开车跑运输</strong>、<strong>出国调动</strong>，还是<strong>车祸</strong>——盲派实战里这几种都可能落在驿马与门户的动象下面。</p>
+<p><strong>这一篇分五部分</strong>：<br><strong>一、常识</strong>：出行的种类、出国的几条路、人在外的常见情况（这部分是常识，不是命理规则）<br><strong>二、八字怎么对上</strong>：远近与去留 → 盲派驿马 → 离乡远嫁 → 出国调动 → 跑动多的人 → 车辆与在外出事 → 什么时候动（全部出自盲派资料，逐条带出处）<br><strong>三、六壬怎么看</strong>：这一趟能不能走、人什么时候回来、跑掉的人找不找得到（出自《大六壬通解》）<br><strong>四、案例</strong><br><strong>五、开盘确认与先断后验</strong></p>
+<p>⚠️ <strong>读法</strong>：第一部分是常识；第二部分只用盲派八字资料，第三部分出自《大六壬通解》，<strong>资料没讲到的写明<q class="yw">盲派资料未专讲</q></strong>。并排放的<q class="yw">对应</q>是把常识和资料原话摆到一起——<strong>原话为准</strong>。</p>
+<p>⚠️ 车祸、外伤的细节在<q class="yw">疾病</q>篇 2.7，这里只提一句。</p></blockquote></div></details><section class="foot-card"><div class="foot-acts"><button id="rdBtn" type="button" class="foot-btn" data-k="出行">☐ 标记为已读</button><a class="foot-btn pri" href="lian.html?ch=cx">马上练这一篇（29 题）›</a></div><div class="pager"><a href="xy.html">‹ 上一篇：学业</a><a href="fm.html">下一篇：父母 ›</a></div></section><div class="ext-links"><span>延伸：</span><a href="https://nevergiveup0618.github.io/mangpai-course/">盲派八字（课程·题库）</a><a href="https://nevergiveup0618.github.io/liuren-course/">六壬神课（课程·案例）</a></div></main><script>(function(){var b=document.getElementById("themeBtn");if(!b)return;var r=document.documentElement;function e(){var t=r.getAttribute("data-theme");if(t)return t;return(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}function p(){b.textContent=e()==="dark"?"☀ 白":"☾ 黑"}b.addEventListener("click",function(){var n=e()==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("xy_theme",n)}catch(x){}p()});p()})();</script><script>
+(function(){
+  var KEY_MODE='ds_study_mode';
+  var cards=[].slice.call(document.querySelectorAll('.sec-card'));
+  var btns=[].slice.call(document.querySelectorAll('.sbtn[data-mode]'));
+  function applyMode(m){
+    btns.forEach(function(b){b.classList.toggle('on',b.dataset.mode===m)});
+    cards.forEach(function(c){
+      var k=c.dataset.kind||'other';
+      var show=true;
+      if(m==='bazi') show=(k==='bazi'||k==='summary');
+      else if(m==='liuren') show=(k==='liuren'||k==='summary');
+      c.dataset.hidden=show?'0':'1';
+      if(show){
+        if(m==='full') c.open=true;
+        else if(m==='bazi') c.open=(k==='bazi');
+        else if(m==='liuren') c.open=(k==='liuren');
+        else c.open=(k==='bazi'||k==='liuren'||k==='core');
+      }
+    });
+    try{localStorage.setItem(KEY_MODE,m)}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){applyMode(b.dataset.mode)})});
+  var tog=document.getElementById('togAll');
+  if(tog){
+    tog.addEventListener('click',function(){
+      var vis=cards.filter(function(c){return c.dataset.hidden!=='1'});
+      var anyClosed=vis.some(function(c){return !c.open});
+      vis.forEach(function(c){c.open=anyClosed});
+      tog.textContent=anyClosed?'全部收起':'全部展开';
+    });
+  }
+  var wzq=document.getElementById('wzq');
+  if(wzq){
+    wzq.addEventListener('input',function(){
+      var kw=wzq.value.trim();
+      cards.forEach(function(c){
+        var hit=!kw||c.textContent.indexOf(kw)>=0;
+        c.dataset.hidden=hit?'0':'1';
+        if(kw&&hit) c.open=true;
+      });
+    });
+  }
+  if(btns.length){
+    var init='quick';
+    try{var sv=localStorage.getItem(KEY_MODE);if(sv&&['quick','full','bazi','liuren'].indexOf(sv)>=0)init=sv}catch(e){}
+    // 如果本篇没有对应术数模块，回退到极简速读
+    if((init==='bazi'&&!cards.some(function(c){return c.dataset.kind==='bazi'}))||
+       (init==='liuren'&&!cards.some(function(c){return c.dataset.kind==='liuren'}))){
+      init='quick';
+    }
+    applyMode(init);
+  }
+  // 标记已读
+  var rb=document.getElementById('rdBtn');
+  if(rb){
+    var k=rb.dataset.k;
+    function g(){try{return JSON.parse(localStorage.getItem('ds-read')||'{}')}catch(e){return{}}}
+    function paint(){
+      var on=!!g()[k];
+      rb.textContent=on?'✓ 已掌握（再点取消）':'☐ 标记为已读';
+      rb.classList.toggle('done',on);
+    }
+    rb.onclick=function(){
+      var r=g(); if(r[k]) delete r[k]; else r[k]=Date.now();
+      try{localStorage.setItem('ds-read',JSON.stringify(r))}catch(e){}
+      paint();
+    };
+    paint();
+  }
+})();
+</script></body></html>

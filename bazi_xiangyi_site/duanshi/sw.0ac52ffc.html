@@ -1,0 +1,317 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>断事图 · 失物：丢了没有、在哪、找不找得回、贼是谁 · 象义随身</title><script>(function(){try{var t=localStorage.getItem("xy_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><style>
+:root{
+  --bg:#f5f2eb; --card:#fffdf9; --ink:#2b2723; --ink2:#59534b; --muted:#8c8478;
+  --line:#e6dfd2; --acc:#a84e36; --acc-soft:#f7ece8; --soft:#efeae0; --th:#f3eee4;
+  --ok:#367550; --ok-soft:#e7f3ec; --bazi:#9c4a32; --liuren:#49598f;
+  --shadow:0 1px 2px rgba(45,35,20,.05), 0 6px 18px rgba(45,35,20,.045);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+    --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+    --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+    --shadow:0 2px 8px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+  --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+  --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+  --shadow:0 2px 8px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;max-width:100%;overflow-x:clip}
+body{
+  margin:0;max-width:100%;overflow-x:clip;background:var(--bg);color:var(--ink);
+  font:15.5px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+main{width:100%;max-width:760px;margin:0 auto;padding:0 16px 88px}
+
+/* 顶栏 */
+.top{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:saturate(1.5) blur(12px);-webkit-backdrop-filter:saturate(1.5) blur(12px);
+  border-bottom:1px solid var(--line);padding:10px 14px;
+  display:flex;gap:8px;align-items:center;
+}
+.top a{color:var(--ink2);text-decoration:none;font-size:13.5px;white-space:nowrap}
+.top b{flex:1;text-align:center;font-size:15px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-act{display:flex;align-items:center;gap:6px;flex:none}
+.top-pill{
+  padding:4px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc)!important;
+  font-size:12px!important;font-weight:600;text-decoration:none;
+}
+.theme-btn{
+  border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);
+  font-size:12px;padding:4px 10px;cursor:pointer;font-family:inherit;white-space:nowrap;
+}
+
+/* 文章抬头 */
+.hero{margin:18px 0 12px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.hero-meta{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.hero small{letter-spacing:.18em;color:var(--acc);font-size:11.5px;font-weight:600}
+.hero-badge{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+.hero h1{margin:4px 0 4px;font-family:"Noto Serif SC",Songti SC,serif;font-size:24px;font-weight:600;letter-spacing:.05em;color:var(--ink);line-height:1.35}
+.hero p{margin:0;color:var(--ink2);font-size:14px;line-height:1.6}
+
+/* 导读折叠条（收起冗长前言） */
+.preface-fold{margin:10px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);overflow:hidden}
+.preface-fold>summary{
+  cursor:pointer;list-style:none;padding:9px 13px;font-size:13px;color:var(--ink2);
+  display:flex;align-items:center;justify-content:space-between;font-weight:500;
+}
+.preface-fold>summary::-webkit-details-marker{display:none}
+.preface-fold>summary::after{content:"展开 ▾";font-size:11.5px;color:var(--muted)}
+.preface-fold[open]>summary::after{content:"收起 ▴"}
+.preface-body{padding:2px 13px 12px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.preface-body blockquote{margin:6px 0 0;padding:0;background:none}
+.preface-body p{margin:6px 0;font-size:13.5px;color:var(--ink2)}
+
+/* 吸顶学习模式条：极简速读 / 完整深读 / 只看八字 / 只看六壬 */
+.study-bar{
+  position:sticky;top:46px;z-index:15;
+  margin:0 -16px 14px;padding:8px 16px;
+  background:color-mix(in srgb,var(--bg) 94%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;
+}
+.study-bar::-webkit-scrollbar{display:none}
+.sbtn{
+  flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:500;cursor:pointer;
+  font-family:inherit;white-space:nowrap;transition:all .15s;
+}
+.sbtn.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.sbtn-sp{margin-left:auto}
+.sbtn-ghost{background:transparent;border-style:dashed;color:var(--muted);font-size:12px}
+
+/* 核心速记卡（置顶高亮） */
+.brief-card{
+  margin:0 0 14px;padding:15px 16px 13px;border-radius:var(--radius);
+  background:var(--card);border:1px solid color-mix(in srgb,var(--acc) 32%,var(--line));
+  border-top:3px solid var(--acc);box-shadow:var(--shadow);
+}
+.brief-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.brief-hd b{font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;color:var(--acc);letter-spacing:.04em}
+.brief-hd span{font-size:11.5px;color:var(--muted)}
+.brief-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.brief-list li{
+  display:flex;align-items:flex-start;gap:9px;font-size:14.5px;line-height:1.68;
+  padding:7px 10px;border-radius:9px;background:var(--soft);color:var(--ink);
+}
+.brief-list li i{
+  flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;
+  display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;
+  background:var(--acc);color:#fff;
+}
+
+/* 可折叠模块卡片 */
+.sec-card{
+  margin:10px 0;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--card);box-shadow:var(--shadow);overflow:hidden;
+}
+.sec-card[data-hidden="1"]{display:none}
+.sec-card>summary{
+  cursor:pointer;list-style:none;padding:13px 15px;
+  display:flex;align-items:center;gap:9px;user-select:none;
+  transition:background .15s;
+}
+.sec-card>summary::-webkit-details-marker{display:none}
+.sec-card>summary:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.sec-card[open]>summary{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 50%,var(--card))}
+.sec-tag{
+  flex:none;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;
+  background:var(--soft);color:var(--ink2);
+}
+.sec-card.k-bazi .sec-tag{background:color-mix(in srgb,var(--bazi) 14%,transparent);color:var(--bazi)}
+.sec-card.k-liuren .sec-tag{background:color-mix(in srgb,var(--liuren) 14%,transparent);color:var(--liuren)}
+.sec-card.k-case .sec-tag{background:var(--ok-soft);color:var(--ok)}
+.sec-ttl{flex:1;min-width:0;font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;font-weight:600;color:var(--ink);line-height:1.4}
+.sec-cnt{flex:none;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sec-ar{flex:none;font-size:16px;color:var(--muted);transition:transform .18s}
+.sec-card[open]>summary .sec-ar{transform:rotate(90deg);color:var(--acc)}
+.sec-body{padding:12px 15px 16px}
+.sec-body>:first-child{margin-top:0}
+.sec-body>:last-child{margin-bottom:0}
+
+/* 正文与表格（紧凑清晰、出处弱化） */
+h2{font-family:"Noto Serif SC",Songti SC,serif;font-size:18px;font-weight:600;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--ink)}
+h3{font-size:15.5px;font-weight:600;margin:20px 0 8px;color:var(--ink);line-height:1.45}
+h3::before{content:"";display:inline-block;width:3.5px;height:13px;border-radius:2px;background:var(--acc);margin-right:7px;vertical-align:-1px;opacity:.8}
+p,li{font-size:15px;line-height:1.78;color:var(--ink);overflow-wrap:anywhere;word-break:break-word;margin:8px 0}
+ul,ol{padding-left:1.3em;margin:8px 0}
+li{margin:4px 0}
+strong{color:var(--ink);font-weight:600}
+blockquote{margin:10px 0;padding:10px 13px;background:var(--soft);border-left:3px solid var(--line);border-radius:0 8px 8px 0;color:var(--ink2)}
+blockquote p,blockquote li{margin:4px 0;font-size:14px;color:var(--ink2);line-height:1.7}
+pre{
+  max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  margin:10px 0;padding:10px 12px;background:var(--soft);border:1px solid var(--line);
+  border-radius:8px;font-family:inherit;font-size:13.5px;line-height:1.7;color:var(--ink);
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre code{font-family:inherit;font-size:inherit;white-space:inherit;background:none;padding:0}
+.src-tag{display:inline-block;font-size:11.5px;color:var(--muted);background:var(--soft);padding:0 6px;border-radius:4px;margin:0 2px;vertical-align:1px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+th{background:var(--th);color:var(--ink2);text-align:left;font-weight:600;font-size:12.5px;white-space:normal}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);min-width:4em;overflow-wrap:anywhere;word-break:break-word}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{min-width:4.5em;font-weight:500}
+table.has-src th:last-child,table.has-src td:last-child{font-size:12px;color:var(--muted);min-width:5.5em;max-width:10em}
+
+/* 问诊单搜索框 */
+.wz-sch{margin:0 0 12px}
+.wz-sch input{
+  width:100%;height:42px;border:1px solid var(--line);border-radius:12px;
+  background:var(--card);color:var(--ink);padding:0 14px;font-size:14.5px;outline:0;
+  box-shadow:var(--shadow);
+}
+.wz-sch input:focus{border-color:var(--acc)}
+
+/* 底部行动卡（已读 + 马上刷题 + 上下篇） */
+.foot-card{
+  margin:22px 0 0;padding:16px;border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.foot-acts{display:flex;gap:10px;flex-wrap:wrap}
+.foot-btn{
+  flex:1;min-width:130px;padding:11px 14px;border-radius:11px;font-size:14.5px;font-weight:600;
+  text-align:center;text-decoration:none;cursor:pointer;font-family:inherit;
+  border:1px solid var(--line);background:var(--soft);color:var(--ink);transition:all .15s;
+}
+.foot-btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.foot-btn.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.pager a{font-size:13px;color:var(--ink2);text-decoration:none;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pager a:hover{color:var(--acc)}
+.ext-links{margin:16px 2px 0;font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.ext-links a{color:var(--acc);text-decoration:none}
+</style></head><body><div class="top"><a href="index.html">‹ 断事图</a><b>失物</b><div class="top-act"><a class="top-pill" href="lian.html?ch=sw">练 20 题</a><button type="button" class="theme-btn" id="themeBtn">☾ 黑</button></div></div><main><div class="hero"><div class="hero-meta"><small>断事图</small><span class="hero-badge">20 道自测题</span></div><h1>失物</h1><p>丢了没有、在哪、找不找得回、贼是谁</p></div><div class="study-bar" role="toolbar" aria-label="阅读模式"><button type="button" class="sbtn on" data-mode="quick">⚡ 极简速读</button><button type="button" class="sbtn" data-mode="full">完整深读</button><button type="button" class="sbtn" data-mode="bazi">只看八字</button><button type="button" class="sbtn" data-mode="liuren">只看六壬</button><button type="button" class="sbtn sbtn-ghost sbtn-sp" id="togAll">全部展开</button></div><section class="brief-card"><div class="brief-hd"><b>⚡ 核心速记（先抓这 7 条）</b><span>30 秒掌握</span></div><ol class="brief-list"><li><i>1</i><span>**先分情况**：多数「丢了」其实是放错了地方；其次落在外面、熟人家人拿了；被偷、被骗、借出去没还较少。</span></li><li><i>2</i><span>**六壬占失物主线**：丢没丢→在哪→贼是谁→找不找得回→什么时候→跑掉的人。</span></li><li><i>3</i><span>**丢没丢**：我克彼＝书还在我的范围内；鬼空亡不能克日＝必定非遗失；空的若是类神结论反过来＝东西真没了。</span></li><li><i>4</i><span>**在哪**：类神定物；发用上克下＝低处；临日阴＝室内；加墓＝容器里；地支定方位，数定件数。</span></li><li><i>5</i><span>**贼是谁**：占贼行藏须视鬼，玄神生克看加临，卜赃失得凭财断，子孙休旺定追寻；玄武螣蛇天空鬼贼脱盗兄弟皆为偷窃之神。</span></li><li><i>6</i><span>**盲派八字看失盗**：盲派资料未专讲八字寻物通则；实断中禄当财逢劫财泄禄易被盗，穿了门口（时柱）注意车被盗，时上车象逢官杀丑阴暗冲破防失车。</span></li><li><i>7</i><span>**纪律**：断出被偷、熟人拿了，不要点名，只说方位特征关系远近。</span></li></ol></section><details class="sec-card k-common" id="一-常识-东西不见了" data-kind="common"><summary><span class="sec-tag">常识</span><span class="sec-ttl">常识：东西不见了</span><span class="sec-cnt">3 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><h3 id="1-1-东西不见的几种情况">1.1 东西不见的几种情况</h3>
+<div class="tw"><table><thead><tr><th>情况</th><th>常见程度</th><th>样子</th></tr></thead><tbody><tr><td><strong>放错地方、忘了</strong></td><td class="nw"><strong>最常见</strong></td><td>就在家里、车里、包里、办公室</td></tr><tr><td class="nw"><strong>落在外面</strong></td><td class="nw">常见</td><td>商场、出租车、饭店，常能找回</td></tr><tr><td><strong>被家里人、熟人拿了</strong></td><td class="nw">时有</td><td>家人收起来、孩子拿走、熟人顺手</td></tr><tr><td class="nw"><strong>被偷</strong></td><td class="nw">少一些</td><td>入室盗窃、扒窃、单位财物被盗</td></tr><tr><td class="nw"><strong>被骗走</strong></td><td class="nw">越来越多</td><td>电信诈骗、网络诈骗、熟人借钱不还</td></tr><tr><td class="nw"><strong>借出去没还</strong></td><td class="nw">常见</td><td>借给朋友、亲戚</td></tr></tbody></table></div>
+<p>⭐ <strong>跟断命有关的一点</strong>：六壬里专门先判<strong>是不是真丢了</strong>——<q class="yw"><strong>鬼空则不能克我，必定非遗失</strong></q>（见 2.1）。现实里多数<q class="yw">丢了</q>其实是没丢，这一步最要紧。</p>
+<h3 id="1-2-被偷-被骗以后">1.2 被偷、被骗以后</h3>
+<div class="tw"><table><thead><tr><th>事</th><th>要点</th></tr></thead><tbody><tr><td class="nw"><strong>报警</strong></td><td>被盗被骗都应报警；数额到一定程度（各地标准不同，一般一两千元以上）公安会立案</td></tr><tr><td><strong>调监控、查记录</strong></td><td>现在多数案子靠监控、转账记录破</td></tr><tr><td class="nw"><strong>追赃</strong></td><td>抓到人后追回赃物、赃款，常常只能追回一部分</td></tr><tr><td class="nw"><strong>常见诈骗</strong></td><td>冒充客服退款、冒充公检法、刷单返利、网恋投资、冒充熟人借钱</td></tr><tr><td class="nw"><strong>防范</strong></td><td>不轻信陌生来电、不转账到<q class="yw">安全账户</q>、贵重物品分开放</td></tr></tbody></table></div>
+<h3 id="1-3-人不见了">1.3 人不见了</h3>
+<div class="tw"><table><thead><tr><th>情况</th><th>样子</th></tr></thead><tbody><tr><td>孩子离家出走、老人走失</td><td class="nw">多在附近</td></tr><tr><td class="nw">成年人失联</td><td>躲债、躲人、外出没告诉家里</td></tr><tr><td>私奔、卷款跑了</td><td class="nw">有预谋</td></tr><tr><td><strong>报警不用等 24 小时</strong></td><td>人员走失、失联可以立即报警</td></tr></tbody></table></div></div></details><details class="sec-card k-liuren" id="二-六壬怎么看-出自-大六壬通解" data-kind="liuren" open><summary><span class="sec-tag">六壬</span><span class="sec-ttl">六壬怎么看</span><span class="sec-cnt">6 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><h3 id="2-1-第一步-丢没丢">2.1 第一步：丢没丢</h3>
+<blockquote><p>原书作者的失物实占（丢了一本六壬书，怀疑丢在超市或别人家）<span class="src">通解上 p29｜PDF p44</span>：<br><q class="yw">首先，此课为<strong>元首课，我为主，书为客，我克彼，表示书还在我的范围内</strong></q><br><q class="yw">而<strong>三传明暗木鬼均空亡，不能克日，因此必定非遗失</strong></q><br>——结果：<q class="yw">正东方是一个黑耐克包，笔者打开包，<strong>一下就找到了书</strong></q>。</p></blockquote>
+<div class="tw"><table><thead><tr><th>盘上</th><th>断</th><th>对照常识 1.1</th></tr></thead><tbody><tr><td><strong>课体<q class="yw">我克彼</q></strong>（元首课等）</td><td>东西还在<strong>我的范围内</strong></td><td class="nw">放错地方</td></tr><tr><td class="nw"><strong>鬼空亡</strong></td><td>鬼不能克我 ⇒ <strong>必定非遗失</strong></td><td class="nw">没丢</td></tr><tr><td>⚠️ 空的若是<strong>类神</strong></td><td>结论反过来——东西真没了</td><td class="nw">真丢了</td></tr></tbody></table></div>
+<blockquote><p>⭐ <q class="yw"><strong>空亡是好消息还是坏消息，看它空的是什么</strong>。这一课空的是鬼……若空的是类神，结论就反过来了。</q><span class="src">第 17 课</span></p></blockquote>
+<p><strong>报信是不是真的</strong>：<q class="yw">报信全是虚的、别空欢喜（无中生有）</q><span class="src">课例 120</span>；<strong>天空</strong>是虚诈之神。</p>
+<h3 id="2-2-第二步-在哪">2.2 第二步：在哪</h3>
+<blockquote><p><q class="yw"><strong>发用上克下，表示书在室内较低的位置</strong></q><q class="yw">发用天将为朱雀，朱雀就是书的类神，<strong>临日阴，表示书在身边室内</strong></q><q class="yw"><strong>卯加日墓表示书在室内的容器内</strong></q><q class="yw">三传连茹，<strong>初传卯为正东方</strong>……<strong>卯为六数</strong>，正好东方摆了六个包与箱子</q><span class="src">通解上 p29</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>看什么</th><th>断什么</th></tr></thead><tbody><tr><td><strong>类神</strong>（丢的是什么，就找它的类神）</td><td>东西本身；类神临哪宫就在哪</td></tr><tr><td>发用上克下／下贼上</td><td>位置高低（上克下＝在低处）</td></tr><tr><td>临日阴等（内） / 临外</td><td class="nw"><strong>室内还是室外</strong></td></tr><tr><td class="nw">加墓</td><td><strong>在容器里</strong>（包、箱子、柜子）</td></tr><tr><td class="nw">类神的地支</td><td><strong>方位</strong>（卯＝正东）</td></tr><tr><td class="nw">类神的数</td><td><strong>件数</strong>（卯为六）</td></tr></tbody></table></div>
+<p><strong>失物的类神</strong><span class="src">第 12 课</span>：</p>
+<div class="tw"><table><thead><tr><th>丢的是</th><th>类神</th></tr></thead><tbody><tr><td>一般失物、亡失</td><td><strong>亥</strong>（主取索、亡失）、<strong>戌</strong>（主失钱物）</td></tr><tr><td class="nw">钱财</td><td><strong>妻财</strong>（日干所克）</td></tr><tr><td class="nw">文书、书</td><td class="nw"><strong>朱雀</strong></td></tr><tr><td>动物、具体物件</td><td>按支神类象取：<strong>申为猴、酉为玉</strong>、午为马、酉为鸡……</td></tr></tbody></table></div>
+<blockquote><p>课例：<q class="yw">申为猴、酉为玉，<strong>丢的是什么盘上直接写着</strong></q><span class="src">课例 126</span>；<q class="yw"><strong>鸡就在邻居家，还压在瓦盆底下</strong></q><span class="src">课例 129</span>。</p></blockquote>
+<h3 id="2-3-第三步-贼是谁-在哪">2.3 第三步：贼是谁、在哪</h3>
+<blockquote><p><q class="yw"><strong>占贼行藏须视鬼，玄神生克看加临。卜赃失得凭财断，子孙休旺定追寻。</strong></q><span class="src">通解上 p244｜PDF p259</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>看什么</th><th>断什么</th></tr></thead><tbody><tr><td class="nw"><strong>官鬼</strong></td><td class="nw">贼的行藏</td></tr><tr><td class="nw"><strong>玄武</strong></td><td>贼的<strong>方位与状态</strong>（所乘所临）</td></tr><tr><td class="nw"><strong>妻财</strong></td><td class="nw">失物、赃物</td></tr><tr><td class="nw"><strong>子孙</strong></td><td><strong>能不能追回</strong>——旺则获，休囚则难</td></tr></tbody></table></div>
+<blockquote><p><q class="yw"><strong>玄武、螣蛇、天空、鬼贼、脱盗、兄弟等皆为偷窃之神</strong>，断课时须要根据课传具体而论。</q><span class="src">通解上 p244</span></p></blockquote>
+<p><strong>对照常识 1.1</strong>：<q class="yw">兄弟</q>也是偷窃之神——正好对上<q class="yw"><strong>熟人、家里人拿了</strong></q>那一种。</p>
+<blockquote><p>课例：<q class="yw"><strong>贼有五人、住在东北五十里、丙丁日败露</strong></q><span class="src">课例 124</span>；<q class="yw"><strong>丢的是人参，还说得出两个来客穿什么颜色</strong></q><span class="src">课例 125</span>；<q class="yw"><strong>被人连哄带骗地脱走</strong></q><span class="src">课例 116</span>。</p></blockquote>
+<h3 id="2-4-第四步-找不找得回-抓不抓得到">2.4 第四步：找不找得回、抓不抓得到</h3>
+<div class="tw"><table class="has-src"><thead><tr><th>盘上</th><th>断</th><th>出处</th></tr></thead><tbody><tr><td class="nw"><strong>鬼逢刑冲克害</strong></td><td><strong>可以抓获</strong>，否则难捕</td><td>通解上 p244</td></tr><tr><td class="nw"><strong>子孙旺</strong></td><td>能抓获、能找回；<strong>子孙休囚</strong>则难</td><td class="nw">同上</td></tr><tr><td class="nw"><strong>玄武临克地</strong></td><td><q class="yw"><strong>捕贼以玄武为类神，若玄武临克地，自然得捉也</strong></q></td><td>通解上 p176</td></tr><tr><td><strong>自生入墓</strong>（寅加戌、巳加丑、申加辰、亥加未）</td><td><q class="yw">如人堕井中，呼天不应……<strong>占贼难获</strong></q></td><td>通解上 p67</td></tr><tr><td>类神根本不在课传里</td><td class="nw"><strong>找不回</strong></td><td class="nw">课例 128</td></tr><tr><td class="nw">玄武乘空</td><td class="nw">—</td><td class="nw">课例 121</td></tr><tr><td>脱了又落空、竹篮打水</td><td class="nw">—</td><td class="nw">课例 119</td></tr><tr><td>钱像流水接连耗、抓不住</td><td class="nw">—</td><td class="nw">课例 118</td></tr><tr><td>天黑了、贼照不出来</td><td>太阳（月将）照不到玄武</td><td class="nw">课例 114</td></tr></tbody></table></div>
+<p><strong>对照常识 1.2</strong>：<q class="yw">子孙旺能追回</q>——现实里是<strong>监控清楚、有人帮、追赃顺利</strong>；<q class="yw">自生入墓</q>——<strong>石沉大海</strong>。</p>
+<h3 id="2-5-什么时候">2.5 什么时候</h3>
+<div class="tw"><table><thead><tr><th>规则</th><th>出处 / 课例</th></tr></thead><tbody><tr><td class="nw">贼<strong>丙丁日败露</strong></td><td>课例 124（类神、应期）</td></tr><tr><td>求财的应期<q class="yw">以<strong>末传</strong>为主，得财时间看<strong>末传所合</strong>的支神</q>——⚠️ <strong>这是求财那一课的规则，失物借用</strong>，失物本身没有专门讲</td><td>通解上 p241（第 21 课）</td></tr></tbody></table></div>
+<p>⚠️ <strong>资料未讲</strong>：失物应期的专门口诀——课例里都是随课而断。</p>
+<h3 id="2-6-跑掉的人-对照常识-1-3">2.6 跑掉的人（对照常识 1.3）</h3>
+<blockquote><p><q class="yw"><strong>追寻达士详日德，捕捉逃奴看支刑。德克刑神必易获，刑克日德定难寻</strong>……<strong>伏吟主近无依遐</strong>。</q><span class="src">通解上 p244｜PDF p259</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>盘上</th><th>断</th></tr></thead><tbody><tr><td class="nw">日德克支刑</td><td class="nw"><strong>容易找到</strong></td></tr><tr><td class="nw">支刑克日德</td><td class="nw"><strong>难找</strong></td></tr><tr><td class="nw"><strong>伏吟</strong></td><td class="nw"><strong>人没走远</strong></td></tr><tr><td><strong>八专</strong>（干支一体）</td><td>人没走远，<strong>就藏在家里</strong>（课例 152）</td></tr><tr><td class="nw">连茹退行</td><td>人走不远，<strong>马上就回来</strong>（课例 150）</td></tr><tr><td class="nw">关隔</td><td>门被关死、人访不着（课例 145）</td></tr></tbody></table></div>
+<blockquote><p>课例：<q class="yw"><strong>婢女卷财逃走，钱藏在水里</strong></q><span class="src">课例 149</span>；<q class="yw"><strong>她说要去投河，先看『河覆不覆井』</strong></q><span class="src">课例 151</span>。</p></blockquote></div></details><details class="sec-card k-bazi" id="三-八字怎么对上-盲派八字体系" data-kind="bazi" open><summary><span class="sec-tag">八字</span><span class="sec-ttl">八字怎么对上</span><span class="sec-cnt">6 条</span><span class="sec-ar">›</span></summary><div class="sec-body"><blockquote><p>⚠️ <strong>说明</strong>：单次寻物、抓贼属六壬专长，<strong>盲派资料未专讲八字寻物的通用规则</strong>；以下仅整理盲派课程中关于<strong>被盗、失车、被骗、丢钱包</strong>以及<strong>盗贼象法</strong>的真实条文与命例。</p></blockquote>
+<div class="tw"><table class="has-src"><thead><tr><th>现实</th><th>盲派盘上看什么</th><th>出处</th></tr></thead><tbody><tr><td><strong>禄作财逢劫财泄禄被盗</strong></td><td>禄作用神最怕见劫财：<code>戊丙己己／午辰未巳</code> 甲寅运逢庚辰年，辰土劫财泄午禄为凶 ⇒ <strong>此年被偷盗破财</strong>；好在逢大运吉，<strong>破案后追回部分财物</strong></td><td>中级·财命专辑</td></tr><tr><td>⭐ <strong>门口被穿防车被盗</strong></td><td><q class="yw"><strong>穿了门口注意车被盗</strong></q>（时柱为门户，主车）</td><td>中级·十神类象；中级·四柱宫位类象</td></tr><tr><td><strong>汽车被盗且赎车被骗</strong></td><td><code>丁壬庚丁／巳寅戌丑</code> 时上丑印为车（门户）、为比劫库上坐丁官（盗贼象）；原局丁壬合贼不能作乱，癸未年癸冲开合、未冲丑，车被盗且汇钱赎车被骗</td><td>专题·宾主作用</td></tr><tr><td><strong>车被抢、次年追回</strong></td><td><code>辛庚庚己／亥子寅卯</code> 卯财在时上表车，原局子卯破；丁丑年（丁官、丑阴暗表盗贼）丁癸冲，车不受控被抢，因仅临时冲走癸，次年戊寅年一合找回</td><td>中级·四柱宫位类象</td></tr><tr><td><strong>丢钱包以丢失时间起八字</strong></td><td><code>丙壬壬丁／戌辰辰未</code> 钱包看财库戌，辰戌冲、丙壬冲为坐车丢失；但戌中丁透时干壬丁合回、未入日支辰库，财不失之象，戊申时找回（谢司机 500 元）</td><td>中级·财命专辑</td></tr><tr><td class="nw"><strong>被熟人骗财</strong></td><td><code>癸戊己甲／卯午酉戌</code> 劫财戊为忌，被表兄弟骗过两次</td><td>中级·财命专辑</td></tr></tbody></table></div>
+<p>⚠️ <strong>另一面（盗贼之象）</strong>：盲派十神类象中，<strong>劫财</strong>无功用可主骗子、偷窃贼，<strong>官杀</strong>人物类象也含盗贼<span class="src">中级·十神类象</span>；原局<strong>反局用比劫</strong>常见偷盗之象——如年上酉劫财（年主腿脚）专偷自行车摩托车（`</p>
+<div class="ichart"><div class="cols"><div class="c"><div class="p">年</div><span class="a w-mu">乙</span><span class="b w-jin">酉</span></div><div class="c"><div class="p">月</div><span class="a w-tu">己</span><span class="b w-mu">卯</span></div><div class="c day"><div class="p">日</div><span class="a w-jin">庚</span><span class="b w-shui">子</span></div><div class="c"><div class="p">时</div><span class="a w-tu">己</span><span class="b w-mu">卯</span></div></div></div>
+<p><code>），时上比劫（时主手）用手偷（</code></p>
+<div class="ichart"><div class="cols"><div class="c"><div class="p">年</div><span class="a w-jin">辛</span><span class="b w-shui">亥</span></div><div class="c"><div class="p">月</div><span class="a w-huo">丙</span><span class="b w-jin">申</span></div><div class="c day"><div class="p">日</div><span class="a w-tu">己</span><span class="b w-tu">丑</span></div><div class="c"><div class="p">时</div><span class="a w-mu">甲</span><span class="b w-tu">戌</span></div></div></div>
+<p>`）<span class="src">中级·命术轶闻解析；专题·宾主作用</span>。</p></div></details><details class="sec-card k-case" id="四-案例" data-kind="case"><summary><span class="sec-tag">案例</span><span class="sec-ttl">案例</span><span class="sec-cnt">2 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><h3 id="六壬-题号对应六壬神课-课例">六壬（题号对应六壬神课<q class="yw">课例</q>）</h3>
+<ul><li><strong>通解上 p29</strong> ⭐ 作者自占丢书：元首我克彼、鬼空非遗失，正东方包里找到（第 17 课完整演示）</li><li>例 114 辛亥日：天黑了、贼照不出来</li><li>例 115 己酉日：一看就知道他为丢东西来</li><li>例 116 甲午日：被人连哄带骗地脱走</li><li>例 117 庚子日：脱了还脱、层层虚诈</li><li>例 118 丁未日：钱像流水接连耗、抓不住</li><li>例 119 辛卯日：脱了又落空、竹篮打水</li><li>例 120 辛卯日：报信全是虚的、别空欢喜</li><li>例 121 乙亥日：玄武乘空</li><li>例 122 甲子日：丢的是钱财</li><li>例 123 壬申日：贼露原形</li><li>例 124 辛巳日：贼有五人、住在东北五十里、丙丁日败露</li><li>例 125 甲戌日：丢的是人参，还说得出两个来客穿什么颜色</li><li>例 126 丙午日：申为猴、酉为玉，丢的是什么盘上直接写着</li><li>例 127 丁亥日：午为马乘白虎，马被虎吃了</li><li>例 128 壬午日：马的类神根本不在课传里，所以找不回</li><li>例 129 辛亥日：鸡就在邻居家，还压在瓦盆底下</li></ul>
+<p><strong>跑掉的人</strong>：例 143–152（四面都是墙／收网追人／门被关死／弃死就生／舍生走损／进退两难／婢女卷财／马上就回来／投河／藏在家里）</p>
+<h3 id="八字-盲派真实命例">八字（盲派真实命例）</h3>
+<ul><li><strong>坤造 <code>戊丙己己／午辰未巳</code></strong>：午禄当财，庚辰年辰土劫财泄禄被偷盗破财，因甲寅大运吉破案追回部分<span class="src">中级·财命专辑</span></li><li><strong>乾造 <code>丁壬庚丁／巳寅戌丑</code></strong>：时上丑印为车、坐丁官为盗贼象，癸未年癸冲开丁壬合、未冲丑，车被盗且汇钱赎车被骗<span class="src">专题·宾主作用</span></li><li><strong>坤造 <code>辛庚庚己／亥子寅卯</code></strong>：时上卯财表车且子卯破，丁丑年丁官丑阴暗为贼、丁癸冲车被抢，戊寅年一合追回<span class="src">中级·四柱宫位类象</span></li><li><strong>失物起课 <code>丙壬壬丁／戌辰辰未</code></strong>：坐车丢钱包，辰戌冲丢失，丁透时干合回、未入日支辰库，戊申时找回<span class="src">中级·财命专辑</span></li><li><strong>乾造 <code>癸戊己甲／卯午酉戌</code></strong>：劫财戊为忌，被表兄弟骗过两次<span class="src">中级·财命专辑</span></li></ul></div></details><details class="sec-card k-check" id="五-开盘确认与先断后验" data-kind="check"><summary><span class="sec-tag">问诊</span><span class="sec-ttl">开盘确认与先断后验</span><span class="sec-cnt">6 条</span><span class="sec-ar">›</span></summary><div class="sec-body"><p><strong>开口前只确认下面几件</strong>（盘上看不出来，或是问法不同方法就不同）：</p>
+<div class="tw"><table><thead><tr><th>先确认</th><th>为什么</th><th>不确认会错在哪</th></tr></thead><tbody><tr><td class="nw"><strong>丢的是什么</strong></td><td>2.2：类神不同</td><td>丢的是钱，你去找朱雀</td></tr><tr><td><strong>问的是物还是人</strong></td><td>2.6：跑掉的人另有一套</td><td>用失物的法子找人</td></tr></tbody></table></div>
+<p><strong>其余的不要先问，先看盘、先开口，再用对方的反应验证</strong>：</p>
+<div class="tw"><table><thead><tr><th>盘上先看</th><th>先怎么说（一句话，让对方点头或摇头）</th><th>为什么</th></tr></thead><tbody><tr><td>丢没丢（范围：家里、车里、办公室）</td><td>“东西多半没出这个范围，是放错了地方。”</td><td>1.1：多数是放错了；六壬第一步就是判丢没丢</td></tr><tr><td>方位与特征（起课时间与范围）</td><td>起课后直接报方位：“在……方向，靠近……的位置。”</td><td>起课时间与范围；对方自己会说最后一次见在哪</td></tr><tr><td>熟人（兄弟也是偷窃之神）</td><td>“有熟人碰过，不一定是拿。”</td><td>漏掉熟人这一种</td></tr><tr><td class="nw">找不找得回</td><td>先断找不找得回，再问报警没有</td><td>1.2：断<q class="yw">找不找得回</q>时报警情况有用</td></tr></tbody></table></div>
+<p>⚠️ 断出<q class="yw">被偷</q><q class="yw">熟人拿了</q>时，<strong>不要点名</strong>——只说方位、特征、关系远近，让当事人自己去核实。</p></div></details><details class="sec-card k-summary" id="六-读完这一篇-你能断什么" data-kind="summary"><summary><span class="sec-tag">小结</span><span class="sec-ttl">读完这一篇，你能断什么</span><span class="sec-ar">›</span></summary><div class="sec-body"><ol><li><strong>丢没丢</strong>：我克彼＝还在我范围内；鬼空＝非遗失；空的是类神才是真丢。</li><li><strong>在哪</strong>：类神定物；临内外定室内室外；加墓在容器里；地支定方位、数定件数。</li><li><strong>贼是谁</strong>：鬼看行藏，玄武看方位状态；兄弟也是偷窃之神。</li><li><strong>找不找得回</strong>：鬼逢刑冲克害可获；子孙旺能追回；自生入墓难获。</li><li><strong>跑掉的人</strong>：伏吟、八专人没走远；连茹退行马上回。</li><li>盲派八字看<strong>失盗之年</strong>：禄当财逢劫财泄禄被盗；门口（时柱）被穿防车被盗；时上车象逢官杀丑阴暗冲破防失车；丢物起课看财库合回日主与否。</li></ol>
+<p><strong>还断不了的</strong>（资料未讲）：失物应期的专门口诀；<strong>网络诈骗</strong>这类新情况的专门象；盲派八字寻物的通用规则。</p></div></details><details class="preface-fold"><summary>📖 编排与读法说明（可选）</summary><div class="preface-body"><blockquote><p><strong>为什么从常识讲起</strong>：<strong>算不了认知以外的命</strong>。<q class="yw">东西不见了</q>在现实里多数是<strong>放错了地方</strong>，少数是<strong>被偷</strong>，还有<strong>被骗走</strong>、<strong>借出去没还</strong>、<strong>被家里人拿了</strong>。六壬原书作者自己丢书那一课，第一句就是<q class="yw"><strong>书还在我的范围内</strong></q>——后来在家里包里找到了。不先想清楚有哪几种可能，盘上看出来也说不准是哪一种。</p>
+<p><strong>这一篇分五部分</strong>：<br><strong>一、常识</strong>：东西不见的几种情况、被偷被骗怎么办、人走失怎么办（这部分是常识，不是命理规则）<br><strong>二、六壬怎么看</strong>（本篇的主角）：丢没丢 → 在哪 → 贼是谁 → 找不找得回 → 什么时候 → 跑掉的人（全部出自《大六壬通解》，逐条带出处）<br><strong>三、八字怎么对上</strong>（盲派八字体系）：哪些组合容易被盗失车破财（盲派资料未专讲八字寻物通则，仅录真实失盗与寻物命例）<br><strong>四、案例</strong><br><strong>五、开盘确认与先断后验</strong></p>
+<p>⚠️ <strong>读法</strong>：第一部分是我按公开常识写的；第二、三部分分别依据《大六壬通解》与盲派八字资料，<strong>资料没讲到的写明<q class="yw">盲派资料未专讲</q>或<q class="yw">资料未讲</q></strong>。并排放的<q class="yw">对应</q>是我把常识和原话摆到一起——<strong>原话为准</strong>。</p>
+<p>⭐ 这一篇和前面几篇不一样：<strong>占失物主要靠六壬</strong>（一事一课，问的就是<q class="yw">这一次</q>），八字只看一辈子或某年容不容易被盗、失车、破财。</p></blockquote></div></details><section class="foot-card"><div class="foot-acts"><button id="rdBtn" type="button" class="foot-btn" data-k="失物">☐ 标记为已读</button><a class="foot-btn pri" href="lian.html?ch=sw">马上练这一篇（20 题）›</a></div><div class="pager"><a href="xr.html">‹ 上一篇：小人是非</a><a href="tq.html">下一篇：天气 ›</a></div></section><div class="ext-links"><span>延伸：</span><a href="https://nevergiveup0618.github.io/mangpai-course/">盲派八字（课程·题库）</a><a href="https://nevergiveup0618.github.io/liuren-course/">六壬神课（课程·案例）</a></div></main><script>(function(){var b=document.getElementById("themeBtn");if(!b)return;var r=document.documentElement;function e(){var t=r.getAttribute("data-theme");if(t)return t;return(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}function p(){b.textContent=e()==="dark"?"☀ 白":"☾ 黑"}b.addEventListener("click",function(){var n=e()==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("xy_theme",n)}catch(x){}p()});p()})();</script><script>
+(function(){
+  var KEY_MODE='ds_study_mode';
+  var cards=[].slice.call(document.querySelectorAll('.sec-card'));
+  var btns=[].slice.call(document.querySelectorAll('.sbtn[data-mode]'));
+  function applyMode(m){
+    btns.forEach(function(b){b.classList.toggle('on',b.dataset.mode===m)});
+    cards.forEach(function(c){
+      var k=c.dataset.kind||'other';
+      var show=true;
+      if(m==='bazi') show=(k==='bazi'||k==='summary');
+      else if(m==='liuren') show=(k==='liuren'||k==='summary');
+      c.dataset.hidden=show?'0':'1';
+      if(show){
+        if(m==='full') c.open=true;
+        else if(m==='bazi') c.open=(k==='bazi');
+        else if(m==='liuren') c.open=(k==='liuren');
+        else c.open=(k==='bazi'||k==='liuren'||k==='core');
+      }
+    });
+    try{localStorage.setItem(KEY_MODE,m)}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){applyMode(b.dataset.mode)})});
+  var tog=document.getElementById('togAll');
+  if(tog){
+    tog.addEventListener('click',function(){
+      var vis=cards.filter(function(c){return c.dataset.hidden!=='1'});
+      var anyClosed=vis.some(function(c){return !c.open});
+      vis.forEach(function(c){c.open=anyClosed});
+      tog.textContent=anyClosed?'全部收起':'全部展开';
+    });
+  }
+  var wzq=document.getElementById('wzq');
+  if(wzq){
+    wzq.addEventListener('input',function(){
+      var kw=wzq.value.trim();
+      cards.forEach(function(c){
+        var hit=!kw||c.textContent.indexOf(kw)>=0;
+        c.dataset.hidden=hit?'0':'1';
+        if(kw&&hit) c.open=true;
+      });
+    });
+  }
+  if(btns.length){
+    var init='quick';
+    try{var sv=localStorage.getItem(KEY_MODE);if(sv&&['quick','full','bazi','liuren'].indexOf(sv)>=0)init=sv}catch(e){}
+    // 如果本篇没有对应术数模块，回退到极简速读
+    if((init==='bazi'&&!cards.some(function(c){return c.dataset.kind==='bazi'}))||
+       (init==='liuren'&&!cards.some(function(c){return c.dataset.kind==='liuren'}))){
+      init='quick';
+    }
+    applyMode(init);
+  }
+  // 标记已读
+  var rb=document.getElementById('rdBtn');
+  if(rb){
+    var k=rb.dataset.k;
+    function g(){try{return JSON.parse(localStorage.getItem('ds-read')||'{}')}catch(e){return{}}}
+    function paint(){
+      var on=!!g()[k];
+      rb.textContent=on?'✓ 已掌握（再点取消）':'☐ 标记为已读';
+      rb.classList.toggle('done',on);
+    }
+    rb.onclick=function(){
+      var r=g(); if(r[k]) delete r[k]; else r[k]=Date.now();
+      try{localStorage.setItem('ds-read',JSON.stringify(r))}catch(e){}
+      paint();
+    };
+    paint();
+  }
+})();
+</script></body></html>

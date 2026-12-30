@@ -1,0 +1,310 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>断事图 · 父母：出身、缘分、父母的身体与婚姻 · 象义随身</title><script>(function(){try{var t=localStorage.getItem("xy_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><style>
+:root{
+  --bg:#f5f2eb; --card:#fffdf9; --ink:#2b2723; --ink2:#59534b; --muted:#8c8478;
+  --line:#e6dfd2; --acc:#a84e36; --acc-soft:#f7ece8; --soft:#efeae0; --th:#f3eee4;
+  --ok:#367550; --ok-soft:#e7f3ec; --bazi:#9c4a32; --liuren:#49598f;
+  --shadow:0 1px 2px rgba(45,35,20,.05), 0 6px 18px rgba(45,35,20,.045);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+    --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+    --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+    --shadow:0 2px 8px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+  --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+  --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+  --shadow:0 2px 8px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;max-width:100%;overflow-x:clip}
+body{
+  margin:0;max-width:100%;overflow-x:clip;background:var(--bg);color:var(--ink);
+  font:15.5px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+main{width:100%;max-width:760px;margin:0 auto;padding:0 16px 88px}
+
+/* 顶栏 */
+.top{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:saturate(1.5) blur(12px);-webkit-backdrop-filter:saturate(1.5) blur(12px);
+  border-bottom:1px solid var(--line);padding:10px 14px;
+  display:flex;gap:8px;align-items:center;
+}
+.top a{color:var(--ink2);text-decoration:none;font-size:13.5px;white-space:nowrap}
+.top b{flex:1;text-align:center;font-size:15px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-act{display:flex;align-items:center;gap:6px;flex:none}
+.top-pill{
+  padding:4px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc)!important;
+  font-size:12px!important;font-weight:600;text-decoration:none;
+}
+.theme-btn{
+  border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);
+  font-size:12px;padding:4px 10px;cursor:pointer;font-family:inherit;white-space:nowrap;
+}
+
+/* 文章抬头 */
+.hero{margin:18px 0 12px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.hero-meta{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.hero small{letter-spacing:.18em;color:var(--acc);font-size:11.5px;font-weight:600}
+.hero-badge{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+.hero h1{margin:4px 0 4px;font-family:"Noto Serif SC",Songti SC,serif;font-size:24px;font-weight:600;letter-spacing:.05em;color:var(--ink);line-height:1.35}
+.hero p{margin:0;color:var(--ink2);font-size:14px;line-height:1.6}
+
+/* 导读折叠条（收起冗长前言） */
+.preface-fold{margin:10px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);overflow:hidden}
+.preface-fold>summary{
+  cursor:pointer;list-style:none;padding:9px 13px;font-size:13px;color:var(--ink2);
+  display:flex;align-items:center;justify-content:space-between;font-weight:500;
+}
+.preface-fold>summary::-webkit-details-marker{display:none}
+.preface-fold>summary::after{content:"展开 ▾";font-size:11.5px;color:var(--muted)}
+.preface-fold[open]>summary::after{content:"收起 ▴"}
+.preface-body{padding:2px 13px 12px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.preface-body blockquote{margin:6px 0 0;padding:0;background:none}
+.preface-body p{margin:6px 0;font-size:13.5px;color:var(--ink2)}
+
+/* 吸顶学习模式条：极简速读 / 完整深读 / 只看八字 / 只看六壬 */
+.study-bar{
+  position:sticky;top:46px;z-index:15;
+  margin:0 -16px 14px;padding:8px 16px;
+  background:color-mix(in srgb,var(--bg) 94%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;
+}
+.study-bar::-webkit-scrollbar{display:none}
+.sbtn{
+  flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:500;cursor:pointer;
+  font-family:inherit;white-space:nowrap;transition:all .15s;
+}
+.sbtn.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.sbtn-sp{margin-left:auto}
+.sbtn-ghost{background:transparent;border-style:dashed;color:var(--muted);font-size:12px}
+
+/* 核心速记卡（置顶高亮） */
+.brief-card{
+  margin:0 0 14px;padding:15px 16px 13px;border-radius:var(--radius);
+  background:var(--card);border:1px solid color-mix(in srgb,var(--acc) 32%,var(--line));
+  border-top:3px solid var(--acc);box-shadow:var(--shadow);
+}
+.brief-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.brief-hd b{font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;color:var(--acc);letter-spacing:.04em}
+.brief-hd span{font-size:11.5px;color:var(--muted)}
+.brief-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.brief-list li{
+  display:flex;align-items:flex-start;gap:9px;font-size:14.5px;line-height:1.68;
+  padding:7px 10px;border-radius:9px;background:var(--soft);color:var(--ink);
+}
+.brief-list li i{
+  flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;
+  display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;
+  background:var(--acc);color:#fff;
+}
+
+/* 可折叠模块卡片 */
+.sec-card{
+  margin:10px 0;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--card);box-shadow:var(--shadow);overflow:hidden;
+}
+.sec-card[data-hidden="1"]{display:none}
+.sec-card>summary{
+  cursor:pointer;list-style:none;padding:13px 15px;
+  display:flex;align-items:center;gap:9px;user-select:none;
+  transition:background .15s;
+}
+.sec-card>summary::-webkit-details-marker{display:none}
+.sec-card>summary:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.sec-card[open]>summary{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 50%,var(--card))}
+.sec-tag{
+  flex:none;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;
+  background:var(--soft);color:var(--ink2);
+}
+.sec-card.k-bazi .sec-tag{background:color-mix(in srgb,var(--bazi) 14%,transparent);color:var(--bazi)}
+.sec-card.k-liuren .sec-tag{background:color-mix(in srgb,var(--liuren) 14%,transparent);color:var(--liuren)}
+.sec-card.k-case .sec-tag{background:var(--ok-soft);color:var(--ok)}
+.sec-ttl{flex:1;min-width:0;font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;font-weight:600;color:var(--ink);line-height:1.4}
+.sec-cnt{flex:none;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sec-ar{flex:none;font-size:16px;color:var(--muted);transition:transform .18s}
+.sec-card[open]>summary .sec-ar{transform:rotate(90deg);color:var(--acc)}
+.sec-body{padding:12px 15px 16px}
+.sec-body>:first-child{margin-top:0}
+.sec-body>:last-child{margin-bottom:0}
+
+/* 正文与表格（紧凑清晰、出处弱化） */
+h2{font-family:"Noto Serif SC",Songti SC,serif;font-size:18px;font-weight:600;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--ink)}
+h3{font-size:15.5px;font-weight:600;margin:20px 0 8px;color:var(--ink);line-height:1.45}
+h3::before{content:"";display:inline-block;width:3.5px;height:13px;border-radius:2px;background:var(--acc);margin-right:7px;vertical-align:-1px;opacity:.8}
+p,li{font-size:15px;line-height:1.78;color:var(--ink);overflow-wrap:anywhere;word-break:break-word;margin:8px 0}
+ul,ol{padding-left:1.3em;margin:8px 0}
+li{margin:4px 0}
+strong{color:var(--ink);font-weight:600}
+blockquote{margin:10px 0;padding:10px 13px;background:var(--soft);border-left:3px solid var(--line);border-radius:0 8px 8px 0;color:var(--ink2)}
+blockquote p,blockquote li{margin:4px 0;font-size:14px;color:var(--ink2);line-height:1.7}
+pre{
+  max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  margin:10px 0;padding:10px 12px;background:var(--soft);border:1px solid var(--line);
+  border-radius:8px;font-family:inherit;font-size:13.5px;line-height:1.7;color:var(--ink);
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre code{font-family:inherit;font-size:inherit;white-space:inherit;background:none;padding:0}
+.src-tag{display:inline-block;font-size:11.5px;color:var(--muted);background:var(--soft);padding:0 6px;border-radius:4px;margin:0 2px;vertical-align:1px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+th{background:var(--th);color:var(--ink2);text-align:left;font-weight:600;font-size:12.5px;white-space:normal}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);min-width:4em;overflow-wrap:anywhere;word-break:break-word}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{min-width:4.5em;font-weight:500}
+table.has-src th:last-child,table.has-src td:last-child{font-size:12px;color:var(--muted);min-width:5.5em;max-width:10em}
+
+/* 问诊单搜索框 */
+.wz-sch{margin:0 0 12px}
+.wz-sch input{
+  width:100%;height:42px;border:1px solid var(--line);border-radius:12px;
+  background:var(--card);color:var(--ink);padding:0 14px;font-size:14.5px;outline:0;
+  box-shadow:var(--shadow);
+}
+.wz-sch input:focus{border-color:var(--acc)}
+
+/* 底部行动卡（已读 + 马上刷题 + 上下篇） */
+.foot-card{
+  margin:22px 0 0;padding:16px;border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.foot-acts{display:flex;gap:10px;flex-wrap:wrap}
+.foot-btn{
+  flex:1;min-width:130px;padding:11px 14px;border-radius:11px;font-size:14.5px;font-weight:600;
+  text-align:center;text-decoration:none;cursor:pointer;font-family:inherit;
+  border:1px solid var(--line);background:var(--soft);color:var(--ink);transition:all .15s;
+}
+.foot-btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.foot-btn.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.pager a{font-size:13px;color:var(--ink2);text-decoration:none;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pager a:hover{color:var(--acc)}
+.ext-links{margin:16px 2px 0;font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.ext-links a{color:var(--acc);text-decoration:none}
+</style></head><body><div class="top"><a href="index.html">‹ 断事图</a><b>父母</b><div class="top-act"><a class="top-pill" href="lian.html?ch=fm">练 14 题</a><button type="button" class="theme-btn" id="themeBtn">☾ 黑</button></div></div><main><div class="hero"><div class="hero-meta"><small>断事图</small><span class="hero-badge">14 道自测题</span></div><h1>父母</h1><p>出身、缘分、父母的身体与婚姻</p></div><div class="study-bar" role="toolbar" aria-label="阅读模式"><button type="button" class="sbtn on" data-mode="quick">⚡ 极简速读</button><button type="button" class="sbtn" data-mode="full">完整深读</button><button type="button" class="sbtn" data-mode="bazi">只看八字</button><button type="button" class="sbtn" data-mode="liuren">只看六壬</button><button type="button" class="sbtn sbtn-ghost sbtn-sp" id="togAll">全部展开</button></div><section class="brief-card"><div class="brief-hd"><b>⚡ 核心速记（先抓这 7 条）</b><span>30 秒掌握</span></div><ol class="brief-list"><li><i>1</i><span>**盲派父母取星**：不论男女命，以正偏财、官杀为父（无财官看大运）；以禄、食神、伤官为母（无则看比劫）；印星代表庇护状态、父母两个都表示。</span></li><li><i>2</i><span>**宫为主与体用同伤**：年月是父母宫；生身父母不可换，必须父母的体（宫）与用（星）同时受损才断过世。</span></li><li><i>3</i><span>**克父母六大组合**：父母星多现杂现；在年月不能立足；在日时不能立足；财临墓地父早死；临三刑夹刑；无帮扶受冲克穿坏或与主位唯一关联被穿断。</span></li><li><i>4</i><span>**父母离异与改嫁**：看到父母相克但无死亡信息，必为离异；父星双合伏吟父另娶，母星双合伏吟母改嫁；日主坐母星多随母。</span></li><li><i>5</i><span>**父母弃养与过继**：年月食神、财星或印星被坏/入墓，日时提供新家生机（合、财、食神、印或伏吟送出），主过继或姥姥奶奶养大。</span></li><li><i>6</i><span>**应期**：冲开空亡墓库、合闭原局开墓、穿断父母星与主位唯一关联、虚透于天或临死绝墓地。</span></li><li><i>7</i><span>**六壬**：占父母看生气和日本，父兼德神，母兼天后。</span></li></ol></section><details class="sec-card k-common" id="一-常识-家是怎么回事" data-kind="common"><summary><span class="sec-tag">常识</span><span class="sec-ttl">常识：家是怎么回事</span><span class="sec-cnt">3 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><h3 id="1-1-家庭的几种样子">1.1 家庭的几种样子</h3>
+<div class="tw"><table><thead><tr><th>样子</th><th>是什么</th></tr></thead><tbody><tr><td class="nw"><strong>双亲家庭</strong></td><td>父母都在、一起生活</td></tr><tr><td class="nw"><strong>单亲家庭</strong></td><td>父母离婚或一方去世，跟一方生活</td></tr><tr><td class="nw"><strong>重组家庭</strong></td><td>父或母再婚，有了继父、继母，可能有同父异母、同母异父的兄弟姐妹</td></tr><tr><td class="nw"><strong>收养、抱养</strong></td><td>不是亲生父母养大</td></tr><tr><td class="nw"><strong>过继</strong></td><td>过给亲戚（常是伯叔）名下</td></tr><tr><td class="nw"><strong>隔代抚养</strong></td><td>父母在外打工，由爷爷奶奶、外公外婆带（留守儿童）</td></tr><tr><td class="nw"><strong>上门女婿</strong></td><td>男方到女方家落户，孩子有时随母姓</td></tr></tbody></table></div>
+<h3 id="1-2-和父母的几种关系">1.2 和父母的几种关系</h3>
+<div class="tw"><table><thead><tr><th>关系</th><th>样子</th></tr></thead><tbody><tr><td class="nw"><strong>缘深</strong></td><td>常在身边、感情好、得父母帮助</td></tr><tr><td class="nw"><strong>缘浅</strong></td><td>不在身边、早早离家、感情淡</td></tr><tr><td class="nw"><strong>得父母帮</strong></td><td>父母安排工作、给房给钱</td></tr><tr><td class="nw"><strong>父母帮不上</strong></td><td>家里条件差，一切靠自己</td></tr><tr><td class="nw"><strong>父母成了负担</strong></td><td>父母生病要照顾、欠债要还</td></tr><tr><td class="nw"><strong>早年失去父母</strong></td><td class="nw">父或母早逝</td></tr></tbody></table></div>
+<h3 id="1-3-父母那一头的事">1.3 父母那一头的事</h3>
+<ul><li><strong>父母的健康</strong>：老了以后的慢性病、中风偏瘫、意外。</li><li><strong>父母的婚姻</strong>：离婚、再婚、一方有外遇。</li><li><strong>父母的职业和家境</strong>：决定孩子的<q class="yw">出身</q>，有的孩子接父母的班。</li><li><strong>父母的寿数</strong>：⚠️ 资料要求谨慎（见 2.4）。</li><li><strong>财产继承</strong>：父母去世后的房产、存款（另见<q class="yw">房产</q>篇 2.3）。</li></ul></div></details><details class="sec-card k-bazi" id="二-八字怎么对上-出自盲派八字资料-逐条带出处" data-kind="bazi" open><summary><span class="sec-tag">八字</span><span class="sec-ttl">八字怎么对上</span><span class="sec-cnt">7 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><h3 id="2-1-谁是父-谁是母-盲派独特取星法">2.1 谁是父，谁是母（盲派独特取星法）</h3>
+<blockquote><p>⭐ <strong>盲派不以传统<q class="yw">印为母</q>一刀切</strong>，而是有专门的父母星取法<span class="src">专题·六亲；中级·十神类象</span>：</p></blockquote>
+<div class="tw"><table class="has-src"><thead><tr><th>六亲</th><th>盲派取星规则</th><th>出处</th></tr></thead><tbody><tr><td class="nw"><strong>父星</strong></td><td>不论男女命，以<strong>正偏财、官杀</strong>为父亲；无财官时不看原局，以大运看</td><td>专题·六亲；中级·十神类象</td></tr><tr><td class="nw"><strong>母星</strong></td><td>不论男女命，以<strong>禄、食神、伤官</strong>当母亲星看；如无此，可以<strong>比肩、劫财</strong>看母</td><td>专题·六亲；中级·十神类象</td></tr><tr><td class="nw"><strong>印星</strong></td><td>印是父母星，<strong>两个都表示</strong>，它代表一种庇护状态（坏印主失去庇护）</td><td>中级·十神类象；专题·六亲</td></tr><tr><td><strong>外戚（岳父母/公婆）</strong></td><td>丈母娘在<strong>年上</strong>找（年上表外戚），与妻宫有关联的印、食伤皆可看</td><td>中级·四柱宫位类象</td></tr></tbody></table></div>
+<p><strong>经典辨析</strong>：乾造 <code>丙子 乙未 甲寅 丁卯</code>，若按传统以子印为母，子被未穿必早丧母，但实际母亲活了八十多岁——盲派以<strong>寅木禄带食神为母</strong>，落日支透年干，故母有寿<span class="src">高级·六亲班·父母死亡</span>。</p>
+<h3 id="2-2-宫为主-星为辅-体用同伤才断过世">2.2 宫为主，星为辅（体用同伤才断过世）</h3>
+<blockquote><p><q class="yw">八字里<strong>年月是父母亲的宫位，以宫为主，星为辅</strong>，所以看父母的情况一定要看年月宫位是否被坏，然后看父母星和父母宫的关系。</q><span class="src">专题·六亲</span><br>⭐ <q class="yw">看父母意思就不同了，生身父母只有一个，一生都是不能换的……<strong>如果父母之体（宫）用（星）同时出了问题，才断父母之过世</strong>。</q><span class="src">专题·体用</span></p></blockquote>
+<div class="tw"><table class="has-src"><thead><tr><th>宫位</th><th>六亲</th><th>出处</th></tr></thead><tbody><tr><td class="nw"><strong>年柱</strong></td><td>祖上、父母、公婆、岳父母</td><td>中级·四柱宫位类象</td></tr><tr><td class="nw"><strong>月柱</strong></td><td>父母、兄弟（父母本位在月）</td><td>中级·四柱宫位类象；干支奥义·十神与宫位</td></tr></tbody></table></div>
+<h3 id="2-3-父母死亡与身体-克父母的六大组合-对照常识-1-3">2.3 父母死亡与身体（克父母的六大组合，对照常识 1.3）</h3>
+<p><strong>盲派克父母六大组合</strong><span class="src">专题·六亲；高级·六亲班·父母死亡</span>：</p>
+<div class="tw"><table><thead><tr><th>#</th><th>组合</th><th>细则与举例</th></tr></thead><tbody><tr><td class="nw">1</td><td><strong>父母星多现且杂现</strong></td><td>如丁卯为父、又有丙午另一父，午卯相破 ⇒ 克父</td></tr><tr><td class="nw">2</td><td><strong>父母星在年月宫位不能立足</strong></td><td>如父星寅木引到年月，巳穿寅、申冲寅无气；母星巳火引到年月被两亥冲克临绝</td></tr><tr><td class="nw">3</td><td><strong>父母星在主位日时不能立足</strong></td><td>如父星癸亥引到日时无气死绝，表与我无缘</td></tr><tr><td class="nw">4</td><td><strong>财临墓地，父当早死</strong></td><td>如财星入库、原局墓空亡（墓已备好）待大运冲开；或原局开墓、大运合闭墓门</td></tr><tr><td class="nw">5</td><td><strong>父母星临三刑、夹刑</strong></td><td>如丑未戌三刑，火木俱坏，主父母突然病逝</td></tr><tr><td class="nw">6</td><td><strong>父母星无帮扶，受冲克穿坏</strong></td><td>或父母星与主位唯一关联被大运流年穿断（如癸卯母连主位巳，寅年穿巳母逝）</td></tr></tbody></table></div>
+<p>⚠️ <strong>说话规矩</strong>：断父母寿数须格外慎重，必须<strong>体（宫）与用（星）同时受损</strong>才敢断，且一律用提示式说法，不直说死期。</p>
+<h3 id="2-4-父母离异-改嫁与继父母-对照常识-1-1">2.4 父母离异、改嫁与继父母（对照常识 1.1）</h3>
+<blockquote><p>⭐ <strong>总则</strong>：<q class="yw">找到命中的父母之星，可以看到<strong>父母相克的信息，但看不出父母一方的死亡信息，那一定是离异</strong>。<strong>父星双合、伏吟，父另娶；母星双合、伏吟，母改嫁</strong>。</q><span class="src">高级·六亲班·父母离异</span></p></blockquote>
+<div class="tw"><table class="has-src"><thead><tr><th>现实</th><th>盘上</th><th>出处</th></tr></thead><tbody><tr><td class="nw"><strong>父母离异</strong></td><td>父母星相克、相冲、相穿、相刑或相隔不能在一起，但无死亡信息</td><td>高级·六亲班·父母离异</td></tr><tr><td class="nw"><strong>随母改嫁</strong></td><td>母星双合或伏吟；日主坐在母星上（或日主合母星）多随母</td><td class="nw">同上</td></tr><tr><td><strong>父亲另娶 / 继母</strong></td><td>父星伏吟、双合；或比劫夺父（如壬压戌）、父星暗合他支</td><td class="nw">同上</td></tr><tr><td class="nw"><strong>继父</strong></td><td>母星伏吟/双合所落之字、暗合母星之字、或冲破母星之字</td><td class="nw">同上</td></tr><tr><td class="nw"><strong>从未见过生父</strong></td><td>如刘晓庆造 <code>乙未 丙戌 甲子 乙亥</code>：父母相刑早离，子未穿生父，戌为继父</td><td class="nw">同上</td></tr></tbody></table></div>
+<h3 id="2-5-父母弃养-过继与隔代抚养-对照常识-1-1">2.5 父母弃养、过继与隔代抚养（对照常识 1.1）</h3>
+<blockquote><p><strong>父母弃养（给出去）的三大机制</strong><span class="src">专题·六亲；高级·六亲班·父母弃养</span>：</p></blockquote>
+<div class="tw"><table><thead><tr><th>机制</th><th>原理</th></tr></thead><tbody><tr><td><strong>① 年月食神被坏或入墓</strong></td><td>食神代表奶水、养命之物；被穿、被合绊、入墓＝没饭吃、父母不养</td></tr><tr><td><strong>② 年月财星被坏 / 财库闭 / 合劫财</strong></td><td>财为养命之源；家境太差、财合劫财或闭库＝无法养活自己</td></tr><tr><td><strong>③ 年月印星被坏</strong></td><td>印为庇护；印坏则失去庇护，容易给出去</td></tr></tbody></table></div>
+<p><strong>给谁养（新家生机）</strong>：一般在年月被坏的情况下，<strong>日时提供命主新的生机</strong>（见合、见财、见食神、见印，或月柱为生父母、时柱为养父母，时柱伏吟主送出去）——如过继给叔叔、姨妈，或由姥姥、奶奶养大<span class="src">高级·六亲班·父母弃养</span>。</p>
+<h3 id="2-6-出身与家境-对照常识-1-2-1-3">2.6 出身与家境（对照常识 1.2、1.3）</h3>
+<div class="tw"><table class="has-src"><thead><tr><th>现实</th><th>盘上</th><th>出处</th></tr></thead><tbody><tr><td class="nw"><strong>祖产、家业</strong></td><td>月柱代表祖产、家业、祖籍；月令财有制家有余钱</td><td>中级·四柱宫位类象；专题·体用</td></tr><tr><td class="nw"><strong>祖产分给兄弟</strong></td><td>午禄紧贴劫财生劫 ⇒ 祖产分给兄弟，与己无缘</td><td>中级·财命专辑</td></tr><tr><td><strong>父母家贫（农民）</strong></td><td class="nw">年月见劫财</td><td>高级·六亲班·结婚应期</td></tr><tr><td><strong>父亲做生意跑江湖</strong></td><td>申父盖甲木象扁担、临驿马到处跑</td><td class="nw">专题·体用</td></tr></tbody></table></div>
+<p>⚠️ <strong>盲派资料未专讲</strong>：父母具体现代职业分类表、父母偏瘫等单病种的独立口诀（须结合干支身体象与父母星具体读象，如卯为血管、午为心脏，卯午破主心脑血管病）。</p>
+<h3 id="2-7-什么时候-父母出事的应期">2.7 什么时候（父母出事的应期）</h3>
+<div class="tw"><table class="has-src"><thead><tr><th>应期机制</th><th>真实案例</th><th>出处</th></tr></thead><tbody><tr><td><strong>父母星到位 / 引动墓库</strong></td><td>戌墓空亡，行庚辰运冲开戌墓、癸酉年引动辰，父胃癌亡；原局开墓，行子运子丑合闭墓门，丁巳年父亡</td><td>高级·六亲班·父母死亡</td></tr><tr><td><strong>穿断父母星与主位唯一关联</strong></td><td>母癸卯连主位巳，乙卯运丙寅年寅穿巳，唯一联系断而母逝</td><td class="nw">同上</td></tr><tr><td><strong>父母星虚透或临死绝墓地</strong></td><td>丙午母行戌运庚戌年入火墓母逝；寅母行辛丑运甲戌年甲代表寅虚透母逝</td><td class="nw">同上</td></tr><tr><td><strong>引动年月父母相穿</strong></td><td>年月寅巳穿必早，4 岁丙申年申合父冲寅引动穿，随娘改嫁</td><td>高级·六亲班·父母离异</td></tr></tbody></table></div></div></details><details class="sec-card k-liuren" id="三-六壬怎么看-出自-大六壬通解" data-kind="liuren" open><summary><span class="sec-tag">六壬</span><span class="sec-ttl">六壬怎么看</span><span class="sec-cnt">3 条</span><span class="sec-ar">›</span></summary><div class="sec-body"><blockquote><p><strong>人类神歌</strong>：<q class="yw"><strong>父母生气与日本，父兼德神母天后</strong>……</q><span class="src">通解中 p482｜PDF p118</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>要占的人</th><th>看哪几个</th></tr></thead><tbody><tr><td class="nw"><strong>父母</strong></td><td><strong>生气</strong>、<strong>日本</strong>（日干之所生，即父母爻）</td></tr><tr><td class="nw">父</td><td class="nw">再兼<strong>德神</strong></td></tr><tr><td class="nw">母</td><td class="nw">再兼<strong>天后</strong></td></tr></tbody></table></div>
+<p>占父母的病，用<q class="yw">疾病</q>篇第三部分的虎鬼、子孙、人身类神；太极点放在父母的类神上看。</p>
+<p>⚠️ <strong>资料未讲</strong>：六壬里父母缘分、父母离婚这类事的专门断法。</p></div></details><details class="sec-card k-case" id="四-案例" data-kind="case"><summary><span class="sec-tag">案例</span><span class="sec-ttl">案例</span><span class="sec-cnt">3 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><blockquote><p>以下八字命例全部出自盲派八字课程资料。</p></blockquote>
+<h3 id="父母死亡-克父母">父母死亡（克父母）</h3>
+<ul><li>乾造 <code>丙子 乙未 甲寅 丁卯</code>：不以印为母，以寅木禄带食神为母，母活八十多岁；辛丑运甲戌年甲虚透母逝<span class="src">高级·六亲班·父母死亡</span></li><li>乾造 <code>己未 丁卯 壬寅 丙午</code>：丁卯与丙午双父星相破，丙寅运戊寅年正月父心脑血管病亡<span class="src">高级·六亲班·父母死亡</span></li><li>乾造 <code>庚戌 戊寅 甲子 丙寅</code>：庚财临戌库空亡，庚辰运冲开戌墓、癸酉年父胃癌亡<span class="src">高级·六亲班·父母死亡</span></li><li>坤造 <code>辛丑 戊戌 丁酉 甲辰</code>：辛丑父星坐墓，原局戌刑丑开墓，行庚子运子丑合闭墓、丁巳年死父<span class="src">高级·六亲班·父母死亡</span></li><li>乾造 <code>壬子 庚戌 辛丑 乙未</code>：丑未戌三刑，丑运庚辰年父心脑血管病突逝<span class="src">高级·六亲班·父母死亡</span></li><li>乾造 <code>癸卯 戊午 癸巳 壬子</code>：癸卯为母、卯午破主心脑血管病，乙卯运丙寅年寅穿巳断母与主位联系而母逝<span class="src">高级·六亲班·父母死亡</span></li><li>同父母兄妹两造：<code>癸卯 癸亥 丁巳 丙午</code>（兄）与 <code>乙未 乙酉 丙戌 庚寅</code>（妹），均应庚戌年死母、甲寅年死父<span class="src">专题·六亲</span></li></ul>
+<h3 id="父母离异-改嫁-继父母">父母离异、改嫁、继父母</h3>
+<ul><li>坤造 <code>癸巳 甲寅 甲辰 丁卯</code>（夏仲奇断例）：甲禄伏吟母改嫁，巳父被寅穿，4 岁丙申年随娘改嫁，坐下辰为继父对自己好<span class="src">高级·六亲班·父母离异</span></li><li>坤造 <code>乙未 丙戌 甲子 乙亥</code>（刘晓庆）：丙戌母与未父相刑早离，子未穿从未见过生父，随母改嫁<span class="src">高级·六亲班·父母离异</span></li><li>坤造 <code>壬寅 癸丑 辛亥 己亥</code>：亥母伏吟、寅父合两亥，日主坐亥随母改嫁，寅丑暗合癸丑为继母<span class="src">高级·六亲班·父母离异</span></li><li>坤造 <code>壬戌 丙午 癸酉 甲寅</code>：酉戌穿父无缘、壬劫压戌夺父，父母离异跟母，寅中丙为继父<span class="src">高级·六亲班·父母离异</span></li><li>乾造 <code>壬寅 癸丑 癸丑 乙卯</code>：丑父伏吟娶两次，从先后顺次看，父先离婚再娶亲妈乙卯<span class="src">高级·六亲班·父母离异</span></li></ul>
+<h3 id="父母弃养-过继-隔代抚养">父母弃养、过继、隔代抚养</h3>
+<ul><li>乾造 <code>癸巳 癸亥 庚辰 壬午</code>：月令食神入墓父母不养，时上又见壬食神为养母，过继命<span class="src">高级·六亲班·父母弃养</span></li><li>乾造 <code>壬午 辛亥 庚辰 丁亥</code>：月令食神入墓，丁壬合把远方食神合到主位，从小过继给叔叔<span class="src">高级·六亲班·父母弃养</span></li><li>乾造 <code>乙巳 庚辰 壬寅 癸卯</code>：寅巳穿倒食神父母不养，时上卯通年干乙为姥姥，由姥姥养大<span class="src">高级·六亲班·父母弃养</span></li><li>坤造 <code>己巳 辛未 丙申 癸巳</code>：母带伤官不养、父星他合不管，丙辛合到月令未为祖母，在奶奶家生活<span class="src">高级·六亲班·父母弃养</span></li><li>坤造 <code>丙寅 癸巳 辛酉 癸巳</code>（梦露）：癸母自合巳不要、寅父被穿无缘，私生子生于孤儿院，从小送人<span class="src">高级·六亲班·父母弃养</span></li></ul></div></details><details class="sec-card k-check" id="五-开盘确认与先断后验" data-kind="check"><summary><span class="sec-tag">问诊</span><span class="sec-ttl">开盘确认与先断后验</span><span class="sec-cnt">5 条</span><span class="sec-ar">›</span></summary><div class="sec-body"><p><strong>开口前只确认下面几件</strong>（盘上看不出来，或是问法不同方法就不同）：</p>
+<div class="tw"><table><thead><tr><th>先确认</th><th>为什么</th><th>不确认会错在哪</th></tr></thead><tbody><tr><td><strong>问的是什么</strong>：缘分？父母身体？父母婚姻？自己出身？</td><td class="nw">太极点要放对</td><td>问父母身体，却在看命主自己的病</td></tr><tr><td><strong>父母的生辰有没有</strong>？</td><td>父母自己的事，最好看父母自己的盘</td><td>只凭子女盘断父母寿数太重（没有就明说）</td></tr></tbody></table></div>
+<p><strong>其余的不要先问，先看盘、先开口，再用对方的反应验证</strong>：</p>
+<div class="tw"><table><thead><tr><th>盘上先看</th><th>先怎么说（一句话，让对方点头或摇头）</th><th>为什么</th></tr></thead><tbody><tr><td>父母宫星（已发生的先校准）</td><td>“父亲（母亲）这边早年有一段不顺。”</td><td>已发生的先拿来校准，别在父亲已过世时还断后面有坎</td></tr><tr><td>父母相克或弃养（从小跟谁长大）</td><td>“你小时候跟父母之一，或者跟姥姥奶奶待得多些。”</td><td>2.4–2.5：离异改嫁与弃养过继在盘上各有落法，别一律断丧父丧母</td></tr><tr><td>母星伏吟/父星双合</td><td>“家里长辈婚姻上是不是有过变动？”</td><td>2.4：父另娶、母改嫁的线索</td></tr></tbody></table></div>
+<p>⚠️ <strong>说话的分寸</strong>：断父母寿数必须<strong>体用同伤</strong>才敢说，且重话一律换成提示式说法。</p></div></details><details class="sec-card k-summary" id="六-读完这一篇-你能断什么" data-kind="summary"><summary><span class="sec-tag">小结</span><span class="sec-ttl">读完这一篇，你能断什么</span><span class="sec-ar">›</span></summary><div class="sec-body"><ol><li><strong>盲派取父母星</strong>：财官看父；禄、食伤（无则比劫）看母；印为庇护状态。</li><li><strong>宫为主与体用同伤</strong>：年月为父母宫；生身父母不可换，须宫（体）与星（用）同伤才断过世。</li><li><strong>父母死亡</strong>：父母星多现杂现、年月或日时不能立足、财临墓地、三刑夹刑、穿断唯一关联。</li><li><strong>父母离异改嫁</strong>：父母相克但无死亡信息必离异；父星双合伏吟父另娶，母星双合伏吟母改嫁。</li><li><strong>父母弃养与过继</strong>：年月食神/财/印被坏，日时提供新家生机（叔叔、姨妈、姥姥、奶奶）。</li><li><strong>应期</strong>：冲开墓库、合闭墓门、穿断与主位唯一关联、虚透或临死绝墓地。</li><li>六壬：父母看生气、日本，父兼德神、母兼天后。</li></ol>
+<p><strong>还断不了的</strong>（盲派资料未专讲）：父母现代职业分类明细；六壬里父母缘分与父母离异的专门断法。</p></div></details><details class="preface-fold"><summary>📖 编排与读法说明（可选）</summary><div class="preface-body"><blockquote><p><strong>为什么从常识讲起</strong>：<strong>算不了认知以外的命</strong>。<q class="yw">与父无缘</q>在现实里可能是父亲早逝、父母离婚跟了母亲、被送人过继、父亲长年在外、父母弃养由姥姥奶奶带大——盲派专门把父母篇拆成<strong>父母死亡</strong>、<strong>父母离异</strong>、<strong>父母弃养（给出去）</strong>三大块。不知道现实里有这几种家庭，盘上看出来也说不准是哪一种。</p>
+<p><strong>这一篇分五部分</strong>：<br><strong>一、常识</strong>：家庭的几种样子、父母和孩子的几种关系（这部分是常识，不是命理规则）<br><strong>二、八字怎么对上（盲派八字）</strong>：谁是父谁是母 → 宫为主与体用同伤 → 父母死亡（克父母） → 父母离异改嫁 → 父母弃养与过继 → 出身家境 → 应期（全部出自盲派资料，逐条带出处）<br><strong>三、六壬怎么看</strong><br><strong>四、案例</strong><br><strong>五、开盘确认与先断后验</strong></p>
+<p>⚠️ <strong>读法</strong>：第一部分按公开常识写；第二部分只用盲派八字资料，第三部分只用《大六壬通解》，<strong>资料没讲到的写明<q class="yw">盲派资料未专讲</q></strong>。并排放的<q class="yw">对应</q>是把常识和原话摆到一起——<strong>原话为准</strong>。</p></blockquote></div></details><section class="foot-card"><div class="foot-acts"><button id="rdBtn" type="button" class="foot-btn" data-k="父母">☐ 标记为已读</button><a class="foot-btn pri" href="lian.html?ch=fm">马上练这一篇（14 题）›</a></div><div class="pager"><a href="cx.html">‹ 上一篇：出行</a><a href="xd.html">下一篇：兄弟朋友 ›</a></div></section><div class="ext-links"><span>延伸：</span><a href="https://nevergiveup0618.github.io/mangpai-course/">盲派八字（课程·题库）</a><a href="https://nevergiveup0618.github.io/liuren-course/">六壬神课（课程·案例）</a></div></main><script>(function(){var b=document.getElementById("themeBtn");if(!b)return;var r=document.documentElement;function e(){var t=r.getAttribute("data-theme");if(t)return t;return(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}function p(){b.textContent=e()==="dark"?"☀ 白":"☾ 黑"}b.addEventListener("click",function(){var n=e()==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("xy_theme",n)}catch(x){}p()});p()})();</script><script>
+(function(){
+  var KEY_MODE='ds_study_mode';
+  var cards=[].slice.call(document.querySelectorAll('.sec-card'));
+  var btns=[].slice.call(document.querySelectorAll('.sbtn[data-mode]'));
+  function applyMode(m){
+    btns.forEach(function(b){b.classList.toggle('on',b.dataset.mode===m)});
+    cards.forEach(function(c){
+      var k=c.dataset.kind||'other';
+      var show=true;
+      if(m==='bazi') show=(k==='bazi'||k==='summary');
+      else if(m==='liuren') show=(k==='liuren'||k==='summary');
+      c.dataset.hidden=show?'0':'1';
+      if(show){
+        if(m==='full') c.open=true;
+        else if(m==='bazi') c.open=(k==='bazi');
+        else if(m==='liuren') c.open=(k==='liuren');
+        else c.open=(k==='bazi'||k==='liuren'||k==='core');
+      }
+    });
+    try{localStorage.setItem(KEY_MODE,m)}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){applyMode(b.dataset.mode)})});
+  var tog=document.getElementById('togAll');
+  if(tog){
+    tog.addEventListener('click',function(){
+      var vis=cards.filter(function(c){return c.dataset.hidden!=='1'});
+      var anyClosed=vis.some(function(c){return !c.open});
+      vis.forEach(function(c){c.open=anyClosed});
+      tog.textContent=anyClosed?'全部收起':'全部展开';
+    });
+  }
+  var wzq=document.getElementById('wzq');
+  if(wzq){
+    wzq.addEventListener('input',function(){
+      var kw=wzq.value.trim();
+      cards.forEach(function(c){
+        var hit=!kw||c.textContent.indexOf(kw)>=0;
+        c.dataset.hidden=hit?'0':'1';
+        if(kw&&hit) c.open=true;
+      });
+    });
+  }
+  if(btns.length){
+    var init='quick';
+    try{var sv=localStorage.getItem(KEY_MODE);if(sv&&['quick','full','bazi','liuren'].indexOf(sv)>=0)init=sv}catch(e){}
+    // 如果本篇没有对应术数模块，回退到极简速读
+    if((init==='bazi'&&!cards.some(function(c){return c.dataset.kind==='bazi'}))||
+       (init==='liuren'&&!cards.some(function(c){return c.dataset.kind==='liuren'}))){
+      init='quick';
+    }
+    applyMode(init);
+  }
+  // 标记已读
+  var rb=document.getElementById('rdBtn');
+  if(rb){
+    var k=rb.dataset.k;
+    function g(){try{return JSON.parse(localStorage.getItem('ds-read')||'{}')}catch(e){return{}}}
+    function paint(){
+      var on=!!g()[k];
+      rb.textContent=on?'✓ 已掌握（再点取消）':'☐ 标记为已读';
+      rb.classList.toggle('done',on);
+    }
+    rb.onclick=function(){
+      var r=g(); if(r[k]) delete r[k]; else r[k]=Date.now();
+      try{localStorage.setItem('ds-read',JSON.stringify(r))}catch(e){}
+      paint();
+    };
+    paint();
+  }
+})();
+</script></body></html>

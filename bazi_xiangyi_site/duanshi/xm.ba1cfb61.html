@@ -1,0 +1,300 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>断事图 · 相貌：长什么样、胖瘦高矮、眼睛耳朵、穿着打扮 · 象义随身</title><script>(function(){try{var t=localStorage.getItem("xy_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><style>
+:root{
+  --bg:#f5f2eb; --card:#fffdf9; --ink:#2b2723; --ink2:#59534b; --muted:#8c8478;
+  --line:#e6dfd2; --acc:#a84e36; --acc-soft:#f7ece8; --soft:#efeae0; --th:#f3eee4;
+  --ok:#367550; --ok-soft:#e7f3ec; --bazi:#9c4a32; --liuren:#49598f;
+  --shadow:0 1px 2px rgba(45,35,20,.05), 0 6px 18px rgba(45,35,20,.045);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+    --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+    --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+    --shadow:0 2px 8px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+  --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+  --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+  --shadow:0 2px 8px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;max-width:100%;overflow-x:clip}
+body{
+  margin:0;max-width:100%;overflow-x:clip;background:var(--bg);color:var(--ink);
+  font:15.5px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+main{width:100%;max-width:760px;margin:0 auto;padding:0 16px 88px}
+
+/* 顶栏 */
+.top{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:saturate(1.5) blur(12px);-webkit-backdrop-filter:saturate(1.5) blur(12px);
+  border-bottom:1px solid var(--line);padding:10px 14px;
+  display:flex;gap:8px;align-items:center;
+}
+.top a{color:var(--ink2);text-decoration:none;font-size:13.5px;white-space:nowrap}
+.top b{flex:1;text-align:center;font-size:15px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-act{display:flex;align-items:center;gap:6px;flex:none}
+.top-pill{
+  padding:4px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc)!important;
+  font-size:12px!important;font-weight:600;text-decoration:none;
+}
+.theme-btn{
+  border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);
+  font-size:12px;padding:4px 10px;cursor:pointer;font-family:inherit;white-space:nowrap;
+}
+
+/* 文章抬头 */
+.hero{margin:18px 0 12px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.hero-meta{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.hero small{letter-spacing:.18em;color:var(--acc);font-size:11.5px;font-weight:600}
+.hero-badge{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+.hero h1{margin:4px 0 4px;font-family:"Noto Serif SC",Songti SC,serif;font-size:24px;font-weight:600;letter-spacing:.05em;color:var(--ink);line-height:1.35}
+.hero p{margin:0;color:var(--ink2);font-size:14px;line-height:1.6}
+
+/* 导读折叠条（收起冗长前言） */
+.preface-fold{margin:10px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);overflow:hidden}
+.preface-fold>summary{
+  cursor:pointer;list-style:none;padding:9px 13px;font-size:13px;color:var(--ink2);
+  display:flex;align-items:center;justify-content:space-between;font-weight:500;
+}
+.preface-fold>summary::-webkit-details-marker{display:none}
+.preface-fold>summary::after{content:"展开 ▾";font-size:11.5px;color:var(--muted)}
+.preface-fold[open]>summary::after{content:"收起 ▴"}
+.preface-body{padding:2px 13px 12px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.preface-body blockquote{margin:6px 0 0;padding:0;background:none}
+.preface-body p{margin:6px 0;font-size:13.5px;color:var(--ink2)}
+
+/* 吸顶学习模式条：极简速读 / 完整深读 / 只看八字 / 只看六壬 */
+.study-bar{
+  position:sticky;top:46px;z-index:15;
+  margin:0 -16px 14px;padding:8px 16px;
+  background:color-mix(in srgb,var(--bg) 94%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;
+}
+.study-bar::-webkit-scrollbar{display:none}
+.sbtn{
+  flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:500;cursor:pointer;
+  font-family:inherit;white-space:nowrap;transition:all .15s;
+}
+.sbtn.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.sbtn-sp{margin-left:auto}
+.sbtn-ghost{background:transparent;border-style:dashed;color:var(--muted);font-size:12px}
+
+/* 核心速记卡（置顶高亮） */
+.brief-card{
+  margin:0 0 14px;padding:15px 16px 13px;border-radius:var(--radius);
+  background:var(--card);border:1px solid color-mix(in srgb,var(--acc) 32%,var(--line));
+  border-top:3px solid var(--acc);box-shadow:var(--shadow);
+}
+.brief-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.brief-hd b{font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;color:var(--acc);letter-spacing:.04em}
+.brief-hd span{font-size:11.5px;color:var(--muted)}
+.brief-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.brief-list li{
+  display:flex;align-items:flex-start;gap:9px;font-size:14.5px;line-height:1.68;
+  padding:7px 10px;border-radius:9px;background:var(--soft);color:var(--ink);
+}
+.brief-list li i{
+  flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;
+  display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;
+  background:var(--acc);color:#fff;
+}
+
+/* 可折叠模块卡片 */
+.sec-card{
+  margin:10px 0;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--card);box-shadow:var(--shadow);overflow:hidden;
+}
+.sec-card[data-hidden="1"]{display:none}
+.sec-card>summary{
+  cursor:pointer;list-style:none;padding:13px 15px;
+  display:flex;align-items:center;gap:9px;user-select:none;
+  transition:background .15s;
+}
+.sec-card>summary::-webkit-details-marker{display:none}
+.sec-card>summary:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.sec-card[open]>summary{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 50%,var(--card))}
+.sec-tag{
+  flex:none;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;
+  background:var(--soft);color:var(--ink2);
+}
+.sec-card.k-bazi .sec-tag{background:color-mix(in srgb,var(--bazi) 14%,transparent);color:var(--bazi)}
+.sec-card.k-liuren .sec-tag{background:color-mix(in srgb,var(--liuren) 14%,transparent);color:var(--liuren)}
+.sec-card.k-case .sec-tag{background:var(--ok-soft);color:var(--ok)}
+.sec-ttl{flex:1;min-width:0;font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;font-weight:600;color:var(--ink);line-height:1.4}
+.sec-cnt{flex:none;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sec-ar{flex:none;font-size:16px;color:var(--muted);transition:transform .18s}
+.sec-card[open]>summary .sec-ar{transform:rotate(90deg);color:var(--acc)}
+.sec-body{padding:12px 15px 16px}
+.sec-body>:first-child{margin-top:0}
+.sec-body>:last-child{margin-bottom:0}
+
+/* 正文与表格（紧凑清晰、出处弱化） */
+h2{font-family:"Noto Serif SC",Songti SC,serif;font-size:18px;font-weight:600;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--ink)}
+h3{font-size:15.5px;font-weight:600;margin:20px 0 8px;color:var(--ink);line-height:1.45}
+h3::before{content:"";display:inline-block;width:3.5px;height:13px;border-radius:2px;background:var(--acc);margin-right:7px;vertical-align:-1px;opacity:.8}
+p,li{font-size:15px;line-height:1.78;color:var(--ink);overflow-wrap:anywhere;word-break:break-word;margin:8px 0}
+ul,ol{padding-left:1.3em;margin:8px 0}
+li{margin:4px 0}
+strong{color:var(--ink);font-weight:600}
+blockquote{margin:10px 0;padding:10px 13px;background:var(--soft);border-left:3px solid var(--line);border-radius:0 8px 8px 0;color:var(--ink2)}
+blockquote p,blockquote li{margin:4px 0;font-size:14px;color:var(--ink2);line-height:1.7}
+pre{
+  max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  margin:10px 0;padding:10px 12px;background:var(--soft);border:1px solid var(--line);
+  border-radius:8px;font-family:inherit;font-size:13.5px;line-height:1.7;color:var(--ink);
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre code{font-family:inherit;font-size:inherit;white-space:inherit;background:none;padding:0}
+.src-tag{display:inline-block;font-size:11.5px;color:var(--muted);background:var(--soft);padding:0 6px;border-radius:4px;margin:0 2px;vertical-align:1px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+th{background:var(--th);color:var(--ink2);text-align:left;font-weight:600;font-size:12.5px;white-space:normal}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);min-width:4em;overflow-wrap:anywhere;word-break:break-word}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{min-width:4.5em;font-weight:500}
+table.has-src th:last-child,table.has-src td:last-child{font-size:12px;color:var(--muted);min-width:5.5em;max-width:10em}
+
+/* 问诊单搜索框 */
+.wz-sch{margin:0 0 12px}
+.wz-sch input{
+  width:100%;height:42px;border:1px solid var(--line);border-radius:12px;
+  background:var(--card);color:var(--ink);padding:0 14px;font-size:14.5px;outline:0;
+  box-shadow:var(--shadow);
+}
+.wz-sch input:focus{border-color:var(--acc)}
+
+/* 底部行动卡（已读 + 马上刷题 + 上下篇） */
+.foot-card{
+  margin:22px 0 0;padding:16px;border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.foot-acts{display:flex;gap:10px;flex-wrap:wrap}
+.foot-btn{
+  flex:1;min-width:130px;padding:11px 14px;border-radius:11px;font-size:14.5px;font-weight:600;
+  text-align:center;text-decoration:none;cursor:pointer;font-family:inherit;
+  border:1px solid var(--line);background:var(--soft);color:var(--ink);transition:all .15s;
+}
+.foot-btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.foot-btn.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.pager a{font-size:13px;color:var(--ink2);text-decoration:none;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pager a:hover{color:var(--acc)}
+.ext-links{margin:16px 2px 0;font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.ext-links a{color:var(--acc);text-decoration:none}
+</style></head><body><div class="top"><a href="index.html">‹ 断事图</a><b>相貌</b><div class="top-act"><a class="top-pill" href="lian.html?ch=xm">练 15 题</a><button type="button" class="theme-btn" id="themeBtn">☾ 黑</button></div></div><main><div class="hero"><div class="hero-meta"><small>断事图</small><span class="hero-badge">15 道自测题</span></div><h1>相貌</h1><p>长什么样、胖瘦高矮、眼睛耳朵、穿着打扮</p></div><div class="study-bar" role="toolbar" aria-label="阅读模式"><button type="button" class="sbtn on" data-mode="quick">⚡ 极简速读</button><button type="button" class="sbtn" data-mode="full">完整深读</button><button type="button" class="sbtn" data-mode="bazi">只看八字</button><button type="button" class="sbtn" data-mode="liuren">只看六壬</button><button type="button" class="sbtn sbtn-ghost sbtn-sp" id="togAll">全部展开</button></div><section class="brief-card"><div class="brief-hd"><b>⚡ 核心速记（先抓这 7 条）</b><span>30 秒掌握</span></div><ol class="brief-list"><li><i>1</i><span>**只挑一两个最突出的说**：「眼睛」「身材」「打扮」说中一处，比面面俱到更准、更能当场验证。</span></li><li><i>2</i><span>**干支外形与漂亮**：己土女性身材丰满性感；乙木见丙漂亮；辛金配癸水（金水伤官）漂亮；伤官合杀主漂亮；甲遇丁火头发稀。</span></li><li><i>3</i><span>**眼睛**：丙配癸为眼睛（丙为眼眶、癸为瞳仁），癸水烤干或年时对称两火受金水克伤主眼盲。</span></li><li><i>4</i><span>**五官与左右**：时柱主头面五官与打扮；阳为左、阴为右。</span></li><li><i>5</i><span>**穿着打扮**：财星虚透在时上爱打扮、时尚、穿金戴银；印星虚透在时上追求潮流。</span></li><li><i>6</i><span>**毁容外伤**：时干丁火表脸面，逢旺癸冲克（干头反复）主毁容。</span></li><li><i>7</i><span>**六壬颜色**：十干甲青乙碧丙赤丁紫戊黄己绛庚白辛栗壬黑癸绿；子午卯酉是纯，寅巳申亥是杂；类象只能参考，不可照搬。</span></li></ol></section><details class="sec-card k-common" id="一-常识-怎么描述一个人的长相" data-kind="common"><summary><span class="sec-tag">常识</span><span class="sec-ttl">常识：怎么描述一个人的长相</span><span class="sec-cnt">8 条</span><span class="sec-ar">›</span></summary><div class="sec-body"><div class="tw"><table><thead><tr><th>维度</th><th>常用的说法</th></tr></thead><tbody><tr><td class="nw"><strong>身高</strong></td><td class="nw">高、中等、矮</td></tr><tr><td class="nw"><strong>体型</strong></td><td>胖、匀称、瘦；壮、单薄</td></tr><tr><td class="nw"><strong>肤色</strong></td><td>白、黄、黑、红润</td></tr><tr><td class="nw"><strong>脸型</strong></td><td>圆脸、方脸、长脸、瓜子脸</td></tr><tr><td class="nw"><strong>五官</strong></td><td>眼睛大小、双眼皮、近视；耳朵；鼻子；嘴</td></tr><tr><td class="nw"><strong>气质</strong></td><td>秀气、硬朗、文静、精神、憔悴</td></tr><tr><td class="nw"><strong>特征</strong></td><td>疤、痣、残疾、毁容、秃顶</td></tr><tr><td class="nw"><strong>打扮</strong></td><td>时髦、朴素、爱打扮、不修边幅</td></tr></tbody></table></div>
+<p>⭐ <strong>跟断命有关的一点</strong>：说相貌<strong>只挑一两个最突出的说</strong>（<q class="yw">眼睛特别小</q><q class="yw">一只耳朵大一只小</q>），比面面俱到更准、更能当场验证。资料里的例子全是这样。</p></div></details><details class="sec-card k-bazi" id="二-八字怎么看-出自盲派资料" data-kind="bazi" open><summary><span class="sec-tag">八字</span><span class="sec-ttl">八字怎么看</span><span class="sec-cnt">6 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><h3 id="2-1-干支外形与漂亮组合">2.1 干支外形与漂亮组合</h3>
+<div class="tw"><table class="has-src"><thead><tr><th>干支 / 组合</th><th>外形与相貌</th><th>出处</th></tr></thead><tbody><tr><td class="nw"><strong>己土</strong></td><td>己为身体、肉，形弯曲，<strong>己日生之女性身材丰满性感</strong>、表现力强（如舞蹈演员、模特）</td><td>中级·干支类象；中级·干支奥义·十天干</td></tr><tr><td class="nw"><strong>乙木</strong></td><td>乙日见丙，活木开花泄秀、死木亦主漂亮美丽；乙木日主妖娆，<strong>年时禄神并见十分妩媚</strong></td><td>中级·干支奥义·十天干；专题·象法</td></tr><tr><td class="nw"><strong>辛金配癸水</strong></td><td><strong>金水伤官主漂亮</strong></td><td>中级·干支类象</td></tr><tr><td class="nw"><strong>丙火</strong></td><td>丙为光亮、靓丽、秀气，主漂亮；甲木活木见丙火开花主漂亮；<strong>女命丙火主眼大漂亮，男命多主才华</strong>（未必眼大漂亮）</td><td>中级·干支类象</td></tr><tr><td class="nw"><strong>伤官合杀</strong></td><td><strong>伤官合杀主漂亮</strong></td><td>高级·婚姻·配偶情况判断</td></tr><tr><td class="nw"><strong>甲遇丁火</strong></td><td>口诀：<q class="yw"><strong>甲遇丁火头发稀</strong></q></td><td>中级·干支类象</td></tr></tbody></table></div>
+<h3 id="2-2-眼睛与五官-左右">2.2 ⭐ 眼睛与五官、左右</h3>
+<blockquote><p><q class="yw"><strong>丙配癸才算是眼睛</strong>：丙为眼眶、光亮，癸为黑、为眼珠（瞳仁）。</q><span class="src">中级·干支类象</span><span class="src">中级·干支奥义·十天干</span><br><q class="yw"><strong>时柱代表与外部相通的人体器官</strong>，如头、面、手、眼、嘴、耳、鼻等外露部位。</q><span class="src">初级·四柱宫位取象</span><span class="src">中级·四柱宫位类象</span></p></blockquote>
+<div class="tw"><table class="has-src"><thead><tr><th>盘上</th><th>断</th><th>出处</th></tr></thead><tbody><tr><td><strong>丙配癸，癸水被烤干</strong></td><td><strong>眼盲</strong>（郝金阳先生命造：庚午 癸未 己卯 丙寅）</td><td>中级·干支类象</td></tr><tr><td><strong>年时对称两巳火</strong>临金水旺地受克伤</td><td><strong>双眼失明</strong>（癸巳 甲子 乙卯 辛巳，年癸合巳、时辛合巳，三岁双眼失明）</td><td>初级·入手方法与命局层次</td></tr><tr><td><strong>阳为左，阴为右</strong></td><td>判断肢体或五官左右侧：如比劫破年上卯（阴），主<strong>右腿残疾</strong>；申金（阳）伏吟，主<strong>左腿跛脚</strong></td><td>中级·十神类象；中级·四柱宫位类象</td></tr></tbody></table></div>
+<p>⭐ <strong>读法</strong>：盲派看眼睛，一是看<strong>丙丁火与癸水</strong>（丙为眼眶、癸为瞳仁，火水受损则伤目），二是看<strong>对称位置的火</strong>（如年时双巳）是否受金水克伤。</p>
+<h3 id="2-3-脸面与肤色">2.3 脸面与肤色</h3>
+<div class="tw"><table class="has-src"><thead><tr><th>盘上</th><th>断</th><th>出处</th></tr></thead><tbody><tr><td class="nw"><strong>时柱为脸面</strong></td><td>坤造 <code>辛亥 庚子 庚寅 己卯</code>，行甲辰运甲透合时干己土，肝气太旺上脸，<strong>脸上长疙瘩</strong></td><td>初级·八字基础问题</td></tr></tbody></table></div>
+<p>⚠️ <strong>盲派资料未专讲</strong>：十天干对应<q class="yw">白、红、黄、黑</q>肤色的固定对照表（只有个别命例取象，如丙火、金水秀气等）。</p>
+<h3 id="2-4-穿着打扮与气质">2.4 穿着打扮与气质</h3>
+<div class="tw"><table class="has-src"><thead><tr><th>盘上</th><th>断</th><th>出处</th></tr></thead><tbody><tr><td>⭐ <strong>财星虚透在时上</strong></td><td><strong>爱打扮、时尚、穿金戴银</strong></td><td>中级·十神类象</td></tr><tr><td><strong>印星虚透在时上</strong></td><td class="nw"><strong>追求潮流</strong></td><td>中级·十神类象</td></tr><tr><td class="nw"><strong>时柱物件类象</strong></td><td>衣服、帽子、眼镜、化妆</td><td>中级·四柱宫位类象</td></tr></tbody></table></div>
+<h3 id="2-5-毁容与外伤">2.5 毁容与外伤</h3>
+<div class="tw"><table class="has-src"><thead><tr><th>盘上</th><th>断</th><th>出处</th></tr></thead><tbody><tr><td><strong>甲主头、丁透时主脸面，两癸冲克丁火</strong>（干头反复）</td><td><strong>毁容</strong>（坤造 <code>癸丑 癸亥 甲寅 丁卯</code>，乙丑运癸酉年与时柱天克地冲，被劫毁容；丁丑年整容）</td><td>中级·干支类象；专题·象法</td></tr></tbody></table></div>
+<p>更多见<q class="yw">疾病</q><q class="yw">意外</q>篇。</p>
+<h3 id="2-6-配偶的长相">2.6 配偶的长相</h3>
+<p>盲派看配偶长相，主要看<strong>配偶星（及其所带干支、十神象）</strong>：例如男命二婚妻以戌中辛金看，辛金精致秀气，断为长得漂亮<span class="src">中级·财命专辑</span>。</p>
+<p>⚠️ <strong>盲派资料未专讲</strong>：身高、胖瘦、脸型、肤色的通用公式（只有个别命例取象，不可生搬硬套）。</p></div></details><details class="sec-card k-liuren" id="三-六壬怎么看-出自-大六壬通解" data-kind="liuren" open><summary><span class="sec-tag">六壬</span><span class="sec-ttl">六壬怎么看</span><span class="sec-cnt">2 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><blockquote><p>六壬断的是<strong>来人、对方、贼、走失的人</strong>长什么样、穿什么。</p></blockquote>
+<h3 id="3-1-颜色">3.1 颜色</h3>
+<blockquote><p><q class="yw">断人断物，最容易当场被验证的就是颜色……原书给的是<strong>十干一套、十二支一套</strong></q><span class="src">第8课四·B</span></p></blockquote>
+<p>十干：<strong>阳干正色、阴干间色</strong>——甲青、乙碧、丙赤、丁紫、戊黄、己绛、庚白、辛栗、壬黑、癸绿<span class="src">第8课</span>。<br>⭐ <q class="yw"><strong>子午卯酉（四仲）是纯，寅巳申亥（四孟）是杂</strong></q>——四孟颜色不纯<span class="src">第8课</span>。</p>
+<h3 id="3-2-课例">3.2 课例</h3>
+<div class="tw"><table><thead><tr><th>课例</th><th>断</th></tr></thead><tbody><tr><td class="nw">例125</td><td>丢的是人参，<strong>还说得出两个来客穿什么颜色</strong></td></tr><tr><td class="nw">⭐ 例176</td><td>八年没消息的儿子，<strong>几时回、穿什么、骑什么马</strong></td></tr><tr><td class="nw">例180</td><td>侄子跟谁走的？盘上答：<strong>一个姓杨的</strong></td></tr><tr><td class="nw">例92</td><td>生男生女、<strong>伤在哪只眼</strong></td></tr></tbody></table></div>
+<p>⚠️ <q class="yw">这些类象<strong>只能参考取用，绝对不可照搬照用</strong></q><span class="src">通解上 · 第8课</span>。</p></div></details><details class="sec-card k-case" id="四-案例" data-kind="case"><summary><span class="sec-tag">案例</span><span class="sec-ttl">案例</span><span class="sec-cnt">2 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><h3 id="八字-出自盲派资料">八字（出自盲派资料）</h3>
+<ul><li><strong>乾造：庚午 癸未 己卯 丙寅</strong>（郝金阳先生）——丙配癸为眼睛，丙为眼眶、癸为瞳仁，癸水被烤干，故眼盲<span class="src">中级·干支类象</span>。</li><li><strong>乾造：癸巳 甲子 乙卯 辛巳</strong>——年时两巳火对称象眼睛，临金水旺地被年癸、时辛所伤，三岁双眼失明<span class="src">初级·入手方法与命局层次</span>。</li><li><strong>坤造：癸丑 癸亥 甲寅 丁卯</strong>——甲主头、丁透时主脸面，两癸冲克丁火，乙丑运癸酉年被劫毁容，丁丑年整容<span class="src">中级·干支类象</span><span class="src">专题·象法</span>。</li><li><strong>坤造：丁巳 癸卯 辛卯 壬辰</strong>——时干壬水伤官合年干丁火七杀，<q class="yw">伤官合杀主漂亮</q>，长相极美<span class="src">高级·婚姻·配偶情况判断</span>。</li><li><strong>乾造：戊申 甲子 甲寅 丙寅</strong>——男命丙火主才华豪放、口才好，但长相一般、小眼睛（女命则主眼大漂亮）<span class="src">中级·干支类象</span>。</li><li><strong>坤造：乙未 丁亥 乙丑 己卯</strong>（慈禧）——并不漂亮，但乙木日主妖娆，年时禄神并见十分妩媚<span class="src">专题·象法</span>。</li><li><strong>坤造：辛亥 庚子 庚寅 己卯</strong>——甲辰运甲透合时干己土，时主脸面，肝气太旺上脸、脸上长疙瘩<span class="src">初级·八字基础问题</span>。</li></ul>
+<h3 id="六壬-题号对应六壬神课-课例">六壬（题号对应六壬神课<q class="yw">课例</q>）</h3>
+<ul><li>例92、125、176、180</li></ul></div></details><details class="sec-card k-check" id="五-开盘确认与先断后验" data-kind="check"><summary><span class="sec-tag">问诊</span><span class="sec-ttl">开盘确认与先断后验</span><span class="sec-cnt">3 条</span><span class="sec-ar">›</span></summary><div class="sec-body"><p><strong>开口前只确认下面几件</strong>（盘上看不出来，或是问法不同方法就不同）：</p>
+<div class="tw"><table><thead><tr><th>先确认</th><th>为什么</th><th>不确认会错在哪</th></tr></thead><tbody><tr><td class="nw"><strong>时辰准不准</strong></td><td>时柱主脸面、五官与门户打扮，时辰错则时柱全错</td><td>把五官、打扮断偏</td></tr><tr><td><strong>说的是本人还是对象</strong></td><td>对象看配偶星所带之象</td><td>把本人和配偶混为一谈</td></tr></tbody></table></div>
+<p><strong>其余的不要先问，先看盘、先开口，再用对方的反应验证</strong>：</p>
+<div class="tw"><table><thead><tr><th>盘上先看</th><th>先怎么说（一句话，让对方点头或摇头）</th><th>为什么</th></tr></thead><tbody><tr><td class="nw">最突出的一处</td><td>挑一处最突出的先说：“你的……（眉眼、身材、打扮）比较……”</td><td>说中一处，比面面俱到更有用</td></tr></tbody></table></div>
+<p>⚠️ <strong>分寸</strong>：盘上断得出的先说，别把<q class="yw">断</q>变成<q class="yw">审</q>；对方接不上的，回头检查盘，不要追着解释。</p></div></details><details class="sec-card k-summary" id="六-读完这一篇-你能断什么" data-kind="summary"><summary><span class="sec-tag">小结</span><span class="sec-ttl">读完这一篇，你能断什么</span><span class="sec-ar">›</span></summary><div class="sec-body"><ol><li><strong>干支外形与漂亮组合</strong>：己土女性身材丰满性感；辛金配癸水（金水伤官）漂亮；乙木见丙火漂亮；伤官合杀主漂亮；甲遇丁火头发稀。</li><li><strong>眼睛与左右</strong>：丙配癸为眼睛（丙眼眶、癸瞳仁），对称两火受金水克伤亦主伤目；阳为左、阴为右。</li><li><strong>脸面与打扮</strong>：时柱主头面五官与穿戴；财虚透时上爱打扮、穿金戴银，印虚透时上追潮流。</li><li><strong>毁容外伤</strong>：时柱丁火（脸面）逢旺水冲克（干头反复）主毁容。</li><li>六壬：<strong>阳干正色、阴干间色</strong>；四仲纯、四孟杂；能断来人穿什么颜色。</li></ol>
+<p><strong>还断不了的</strong>（盲派资料未专讲）：身高、胖瘦、脸型、肤色黑白黄红的通用判法。</p></div></details><details class="preface-fold"><summary>📖 编排与读法说明（可选）</summary><div class="preface-body"><blockquote><p><strong>为什么要这一篇</strong>：算不了认知以外的命。相貌是断命里<strong>最容易当场验证</strong>的一样——一句说中，后面的话对方就都听得进去。盲派断相貌重取象：如<q class="yw"><strong>丙配癸为眼睛</strong></q><q class="yw"><strong>己土女性身材丰满性感</strong></q><q class="yw"><strong>伤官合杀主漂亮</strong></q><q class="yw"><strong>甲遇丁火头发稀</strong></q>。六壬书里也说：<q class="yw">断人断物，最容易当场被验证的就是颜色</q><span class="src">第8课</span>。</p>
+<p><strong>这一篇分五部分</strong>：<br><strong>一、常识</strong>：描述一个人外貌的几个维度（这部分是常识，不是命理规则）<br><strong>二、八字怎么看</strong>：干支外形与漂亮组合、眼睛与五官、肤色脸面、打扮气质、毁容外伤、配偶长相（出自盲派资料，逐条带出处）<br><strong>三、六壬怎么看</strong>：来人、对方穿什么、什么颜色（出自《大六壬通解》）<br><strong>四、案例</strong><br><strong>五、开盘确认与先断后验</strong></p>
+<p>⚠️ <strong>读法</strong>：第一部分是常识；第二、三部分只用资料原话，逐条带出处。<strong>相貌的盲派资料不多，而且多是象法</strong>——一个盘一个讲法，<strong>别当公式套</strong>。</p></blockquote></div></details><section class="foot-card"><div class="foot-acts"><button id="rdBtn" type="button" class="foot-btn" data-k="相貌">☐ 标记为已读</button><a class="foot-btn pri" href="lian.html?ch=xm">马上练这一篇（15 题）›</a></div><div class="pager"><a href="xg.html">‹ 上一篇：性格</a><a href="gz.html">下一篇：官职 ›</a></div></section><div class="ext-links"><span>延伸：</span><a href="https://nevergiveup0618.github.io/mangpai-course/">盲派八字（课程·题库）</a><a href="https://nevergiveup0618.github.io/liuren-course/">六壬神课（课程·案例）</a></div></main><script>(function(){var b=document.getElementById("themeBtn");if(!b)return;var r=document.documentElement;function e(){var t=r.getAttribute("data-theme");if(t)return t;return(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}function p(){b.textContent=e()==="dark"?"☀ 白":"☾ 黑"}b.addEventListener("click",function(){var n=e()==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("xy_theme",n)}catch(x){}p()});p()})();</script><script>
+(function(){
+  var KEY_MODE='ds_study_mode';
+  var cards=[].slice.call(document.querySelectorAll('.sec-card'));
+  var btns=[].slice.call(document.querySelectorAll('.sbtn[data-mode]'));
+  function applyMode(m){
+    btns.forEach(function(b){b.classList.toggle('on',b.dataset.mode===m)});
+    cards.forEach(function(c){
+      var k=c.dataset.kind||'other';
+      var show=true;
+      if(m==='bazi') show=(k==='bazi'||k==='summary');
+      else if(m==='liuren') show=(k==='liuren'||k==='summary');
+      c.dataset.hidden=show?'0':'1';
+      if(show){
+        if(m==='full') c.open=true;
+        else if(m==='bazi') c.open=(k==='bazi');
+        else if(m==='liuren') c.open=(k==='liuren');
+        else c.open=(k==='bazi'||k==='liuren'||k==='core');
+      }
+    });
+    try{localStorage.setItem(KEY_MODE,m)}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){applyMode(b.dataset.mode)})});
+  var tog=document.getElementById('togAll');
+  if(tog){
+    tog.addEventListener('click',function(){
+      var vis=cards.filter(function(c){return c.dataset.hidden!=='1'});
+      var anyClosed=vis.some(function(c){return !c.open});
+      vis.forEach(function(c){c.open=anyClosed});
+      tog.textContent=anyClosed?'全部收起':'全部展开';
+    });
+  }
+  var wzq=document.getElementById('wzq');
+  if(wzq){
+    wzq.addEventListener('input',function(){
+      var kw=wzq.value.trim();
+      cards.forEach(function(c){
+        var hit=!kw||c.textContent.indexOf(kw)>=0;
+        c.dataset.hidden=hit?'0':'1';
+        if(kw&&hit) c.open=true;
+      });
+    });
+  }
+  if(btns.length){
+    var init='quick';
+    try{var sv=localStorage.getItem(KEY_MODE);if(sv&&['quick','full','bazi','liuren'].indexOf(sv)>=0)init=sv}catch(e){}
+    // 如果本篇没有对应术数模块，回退到极简速读
+    if((init==='bazi'&&!cards.some(function(c){return c.dataset.kind==='bazi'}))||
+       (init==='liuren'&&!cards.some(function(c){return c.dataset.kind==='liuren'}))){
+      init='quick';
+    }
+    applyMode(init);
+  }
+  // 标记已读
+  var rb=document.getElementById('rdBtn');
+  if(rb){
+    var k=rb.dataset.k;
+    function g(){try{return JSON.parse(localStorage.getItem('ds-read')||'{}')}catch(e){return{}}}
+    function paint(){
+      var on=!!g()[k];
+      rb.textContent=on?'✓ 已掌握（再点取消）':'☐ 标记为已读';
+      rb.classList.toggle('done',on);
+    }
+    rb.onclick=function(){
+      var r=g(); if(r[k]) delete r[k]; else r[k]=Date.now();
+      try{localStorage.setItem('ds-read',JSON.stringify(r))}catch(e){}
+      paint();
+    };
+    paint();
+  }
+})();
+</script></body></html>

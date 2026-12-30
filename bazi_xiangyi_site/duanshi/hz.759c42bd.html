@@ -1,0 +1,303 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>断事图 · 合作：找人合伙、谈生意、签合同、托人办事——成不成、对方靠不靠得住 · 象义随身</title><script>(function(){try{var t=localStorage.getItem("xy_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><style>
+:root{
+  --bg:#f5f2eb; --card:#fffdf9; --ink:#2b2723; --ink2:#59534b; --muted:#8c8478;
+  --line:#e6dfd2; --acc:#a84e36; --acc-soft:#f7ece8; --soft:#efeae0; --th:#f3eee4;
+  --ok:#367550; --ok-soft:#e7f3ec; --bazi:#9c4a32; --liuren:#49598f;
+  --shadow:0 1px 2px rgba(45,35,20,.05), 0 6px 18px rgba(45,35,20,.045);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+    --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+    --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+    --shadow:0 2px 8px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+  --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+  --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+  --shadow:0 2px 8px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;max-width:100%;overflow-x:clip}
+body{
+  margin:0;max-width:100%;overflow-x:clip;background:var(--bg);color:var(--ink);
+  font:15.5px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+main{width:100%;max-width:760px;margin:0 auto;padding:0 16px 88px}
+
+/* 顶栏 */
+.top{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:saturate(1.5) blur(12px);-webkit-backdrop-filter:saturate(1.5) blur(12px);
+  border-bottom:1px solid var(--line);padding:10px 14px;
+  display:flex;gap:8px;align-items:center;
+}
+.top a{color:var(--ink2);text-decoration:none;font-size:13.5px;white-space:nowrap}
+.top b{flex:1;text-align:center;font-size:15px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-act{display:flex;align-items:center;gap:6px;flex:none}
+.top-pill{
+  padding:4px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc)!important;
+  font-size:12px!important;font-weight:600;text-decoration:none;
+}
+.theme-btn{
+  border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);
+  font-size:12px;padding:4px 10px;cursor:pointer;font-family:inherit;white-space:nowrap;
+}
+
+/* 文章抬头 */
+.hero{margin:18px 0 12px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.hero-meta{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.hero small{letter-spacing:.18em;color:var(--acc);font-size:11.5px;font-weight:600}
+.hero-badge{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+.hero h1{margin:4px 0 4px;font-family:"Noto Serif SC",Songti SC,serif;font-size:24px;font-weight:600;letter-spacing:.05em;color:var(--ink);line-height:1.35}
+.hero p{margin:0;color:var(--ink2);font-size:14px;line-height:1.6}
+
+/* 导读折叠条（收起冗长前言） */
+.preface-fold{margin:10px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);overflow:hidden}
+.preface-fold>summary{
+  cursor:pointer;list-style:none;padding:9px 13px;font-size:13px;color:var(--ink2);
+  display:flex;align-items:center;justify-content:space-between;font-weight:500;
+}
+.preface-fold>summary::-webkit-details-marker{display:none}
+.preface-fold>summary::after{content:"展开 ▾";font-size:11.5px;color:var(--muted)}
+.preface-fold[open]>summary::after{content:"收起 ▴"}
+.preface-body{padding:2px 13px 12px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.preface-body blockquote{margin:6px 0 0;padding:0;background:none}
+.preface-body p{margin:6px 0;font-size:13.5px;color:var(--ink2)}
+
+/* 吸顶学习模式条：极简速读 / 完整深读 / 只看八字 / 只看六壬 */
+.study-bar{
+  position:sticky;top:46px;z-index:15;
+  margin:0 -16px 14px;padding:8px 16px;
+  background:color-mix(in srgb,var(--bg) 94%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;
+}
+.study-bar::-webkit-scrollbar{display:none}
+.sbtn{
+  flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:500;cursor:pointer;
+  font-family:inherit;white-space:nowrap;transition:all .15s;
+}
+.sbtn.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.sbtn-sp{margin-left:auto}
+.sbtn-ghost{background:transparent;border-style:dashed;color:var(--muted);font-size:12px}
+
+/* 核心速记卡（置顶高亮） */
+.brief-card{
+  margin:0 0 14px;padding:15px 16px 13px;border-radius:var(--radius);
+  background:var(--card);border:1px solid color-mix(in srgb,var(--acc) 32%,var(--line));
+  border-top:3px solid var(--acc);box-shadow:var(--shadow);
+}
+.brief-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.brief-hd b{font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;color:var(--acc);letter-spacing:.04em}
+.brief-hd span{font-size:11.5px;color:var(--muted)}
+.brief-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.brief-list li{
+  display:flex;align-items:flex-start;gap:9px;font-size:14.5px;line-height:1.68;
+  padding:7px 10px;border-radius:9px;background:var(--soft);color:var(--ink);
+}
+.brief-list li i{
+  flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;
+  display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;
+  background:var(--acc);color:#fff;
+}
+
+/* 可折叠模块卡片 */
+.sec-card{
+  margin:10px 0;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--card);box-shadow:var(--shadow);overflow:hidden;
+}
+.sec-card[data-hidden="1"]{display:none}
+.sec-card>summary{
+  cursor:pointer;list-style:none;padding:13px 15px;
+  display:flex;align-items:center;gap:9px;user-select:none;
+  transition:background .15s;
+}
+.sec-card>summary::-webkit-details-marker{display:none}
+.sec-card>summary:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.sec-card[open]>summary{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 50%,var(--card))}
+.sec-tag{
+  flex:none;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;
+  background:var(--soft);color:var(--ink2);
+}
+.sec-card.k-bazi .sec-tag{background:color-mix(in srgb,var(--bazi) 14%,transparent);color:var(--bazi)}
+.sec-card.k-liuren .sec-tag{background:color-mix(in srgb,var(--liuren) 14%,transparent);color:var(--liuren)}
+.sec-card.k-case .sec-tag{background:var(--ok-soft);color:var(--ok)}
+.sec-ttl{flex:1;min-width:0;font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;font-weight:600;color:var(--ink);line-height:1.4}
+.sec-cnt{flex:none;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sec-ar{flex:none;font-size:16px;color:var(--muted);transition:transform .18s}
+.sec-card[open]>summary .sec-ar{transform:rotate(90deg);color:var(--acc)}
+.sec-body{padding:12px 15px 16px}
+.sec-body>:first-child{margin-top:0}
+.sec-body>:last-child{margin-bottom:0}
+
+/* 正文与表格（紧凑清晰、出处弱化） */
+h2{font-family:"Noto Serif SC",Songti SC,serif;font-size:18px;font-weight:600;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--ink)}
+h3{font-size:15.5px;font-weight:600;margin:20px 0 8px;color:var(--ink);line-height:1.45}
+h3::before{content:"";display:inline-block;width:3.5px;height:13px;border-radius:2px;background:var(--acc);margin-right:7px;vertical-align:-1px;opacity:.8}
+p,li{font-size:15px;line-height:1.78;color:var(--ink);overflow-wrap:anywhere;word-break:break-word;margin:8px 0}
+ul,ol{padding-left:1.3em;margin:8px 0}
+li{margin:4px 0}
+strong{color:var(--ink);font-weight:600}
+blockquote{margin:10px 0;padding:10px 13px;background:var(--soft);border-left:3px solid var(--line);border-radius:0 8px 8px 0;color:var(--ink2)}
+blockquote p,blockquote li{margin:4px 0;font-size:14px;color:var(--ink2);line-height:1.7}
+pre{
+  max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  margin:10px 0;padding:10px 12px;background:var(--soft);border:1px solid var(--line);
+  border-radius:8px;font-family:inherit;font-size:13.5px;line-height:1.7;color:var(--ink);
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre code{font-family:inherit;font-size:inherit;white-space:inherit;background:none;padding:0}
+.src-tag{display:inline-block;font-size:11.5px;color:var(--muted);background:var(--soft);padding:0 6px;border-radius:4px;margin:0 2px;vertical-align:1px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+th{background:var(--th);color:var(--ink2);text-align:left;font-weight:600;font-size:12.5px;white-space:normal}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);min-width:4em;overflow-wrap:anywhere;word-break:break-word}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{min-width:4.5em;font-weight:500}
+table.has-src th:last-child,table.has-src td:last-child{font-size:12px;color:var(--muted);min-width:5.5em;max-width:10em}
+
+/* 问诊单搜索框 */
+.wz-sch{margin:0 0 12px}
+.wz-sch input{
+  width:100%;height:42px;border:1px solid var(--line);border-radius:12px;
+  background:var(--card);color:var(--ink);padding:0 14px;font-size:14.5px;outline:0;
+  box-shadow:var(--shadow);
+}
+.wz-sch input:focus{border-color:var(--acc)}
+
+/* 底部行动卡（已读 + 马上刷题 + 上下篇） */
+.foot-card{
+  margin:22px 0 0;padding:16px;border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.foot-acts{display:flex;gap:10px;flex-wrap:wrap}
+.foot-btn{
+  flex:1;min-width:130px;padding:11px 14px;border-radius:11px;font-size:14.5px;font-weight:600;
+  text-align:center;text-decoration:none;cursor:pointer;font-family:inherit;
+  border:1px solid var(--line);background:var(--soft);color:var(--ink);transition:all .15s;
+}
+.foot-btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.foot-btn.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.pager a{font-size:13px;color:var(--ink2);text-decoration:none;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pager a:hover{color:var(--acc)}
+.ext-links{margin:16px 2px 0;font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.ext-links a{color:var(--acc);text-decoration:none}
+</style></head><body><div class="top"><a href="index.html">‹ 断事图</a><b>合作</b><div class="top-act"><a class="top-pill" href="lian.html?ch=hz">练 19 题</a><button type="button" class="theme-btn" id="themeBtn">☾ 黑</button></div></div><main><div class="hero"><div class="hero-meta"><small>断事图</small><span class="hero-badge">19 道自测题</span></div><h1>合作</h1><p>找人合伙、谈生意、签合同、托人办事——成不成、对方靠不靠得住</p></div><div class="study-bar" role="toolbar" aria-label="阅读模式"><button type="button" class="sbtn on" data-mode="quick">⚡ 极简速读</button><button type="button" class="sbtn" data-mode="full">完整深读</button><button type="button" class="sbtn" data-mode="bazi">只看八字</button><button type="button" class="sbtn" data-mode="liuren">只看六壬</button><button type="button" class="sbtn sbtn-ghost sbtn-sp" id="togAll">全部展开</button></div><section class="brief-card"><div class="brief-hd"><b>⚡ 核心速记（先抓这 7 条）</b><span>30 秒掌握</span></div><ol class="brief-list"><li><i>1</i><span>**六壬看合作先分谁是谁**：日辰生克看两家关系；谈合作看六合，中间人也看六合。</span></li><li><i>2</i><span>**交车一组六种结局**：交车合财以财成交；交车三合处处相合；交车脱各怀异心；交车害表面合作暗里互害；交车克笑里藏刀必起争讼；交车冲顶牛反复；三交暗藏私弊；交车刑明争暗斗。一句话：干支交互合＝成，交互害克冲刑脱＝各有坏法。</span></li><li><i>3</i><span>**合同文书**：朱雀主文书口舌；雀破则文书口舌不行，合破则婚姻交易不成。</span></li><li><i>4</i><span>**交易的忌**：财旺生鬼因财致祸；兄弟爻过旺分夺；支墓作财商贩防折本；血厌克宅交易忌之。</span></li><li><i>5</i><span>**盲派八字看合伙**：比肩主合作、劫财助我但易分夺；财合比肩可合伙发财，坐支入主位官库须与人合伙受管，劫财破主位财官则出资多却别人主事赔钱。</span></li><li><i>6</i><span>**看心性与防坑**：伤官太旺起坏作用主诡计多端不守规矩；正印被穿破主说大话不算数；日支来穿主犯至亲小人。</span></li><li><i>7</i><span>**手续合同**：印星主证件契约手续；财合印有功拿招标合同，印被合或被破主手续不顺、花钱办不成事。</span></li></ol></section><details class="sec-card k-common" id="一-常识-合作是怎么回事" data-kind="common"><summary><span class="sec-tag">常识</span><span class="sec-ttl">常识：合作是怎么回事</span><span class="sec-cnt">3 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><h3 id="1-1-合作的几种">1.1 合作的几种</h3>
+<div class="tw"><table><thead><tr><th>种类</th><th>样子</th></tr></thead><tbody><tr><td class="nw"><strong>合伙</strong></td><td>一起出钱出力、一起分利</td></tr><tr><td class="nw"><strong>买卖、交易</strong></td><td>一次性的买和卖</td></tr><tr><td><strong>供货、代理、加盟</strong></td><td class="nw">长期供应关系</td></tr><tr><td class="nw"><strong>投资入股</strong></td><td class="nw">出钱不出力</td></tr><tr><td class="nw"><strong>托人办事</strong></td><td>求人帮忙、找关系</td></tr><tr><td class="nw"><strong>雇佣、外包</strong></td><td class="nw">请人干活</td></tr></tbody></table></div>
+<h3 id="1-2-一般怎么走">1.2 一般怎么走</h3>
+<ol><li><strong>接触</strong>：认识、介绍</li><li><strong>谈判</strong>：谈价格、分成、责任</li><li><strong>签合同</strong>：白纸黑字</li><li><strong>履行</strong>：交货、付款、干活</li><li><strong>结束</strong>：结清，或续约，或散伙</li></ol>
+<h3 id="1-3-常在哪一步出事">1.3 常在哪一步出事</h3>
+<div class="tw"><table><thead><tr><th>哪一步</th><th>常见问题</th></tr></thead><tbody><tr><td class="nw">接触</td><td>对方身份是假的、夸大实力</td></tr><tr><td class="nw">谈判</td><td><strong>谈崩</strong>、反复变卦、互相压价</td></tr><tr><td class="nw">签合同</td><td>合同有坑、<strong>口头约定没写进去</strong>、手续办不下来</td></tr><tr><td class="nw">履行</td><td>不付款、不交货、偷工减料、<strong>私吞</strong>、账目不清</td></tr><tr><td class="nw">散伙</td><td>分钱分不清、<strong>闹上法庭</strong></td></tr></tbody></table></div>
+<p>⭐ <strong>跟断命有关的一点</strong>：六壬的<q class="yw">交车</q>一组格，正好把这几种结局分开了——<strong>以财成交、各怀异心、笑里藏刀、顶牛反复、暗藏私弊、明争暗斗</strong>（见 2.3）。</p></div></details><details class="sec-card k-liuren" id="二-六壬怎么看-出自-大六壬通解" data-kind="liuren" open><summary><span class="sec-tag">六壬</span><span class="sec-ttl">六壬怎么看</span><span class="sec-cnt">7 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><h3 id="2-1-先分清谁是谁">2.1 先分清谁是谁</h3>
+<blockquote><p><q class="yw"><strong>占谋事求财，干为我，支为我所求之人</strong>……故每一课演成，<strong>先省察干支上神，心中便有把握，然后详观三传，则事之始终定矣</strong>。</q><span class="src">通解上 p131｜PDF p146</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>位置</th><th>代表</th></tr></thead><tbody><tr><td class="nw"><strong>日干</strong></td><td class="nw">我</td></tr><tr><td class="nw"><strong>日支</strong></td><td>对方（我所求之人）</td></tr><tr><td class="nw">三传</td><td>事情的始、中、终</td></tr></tbody></table></div>
+<h3 id="2-2-两家关系-日辰生克">2.2 两家关系：日辰生克</h3>
+<p><span class="src">通解上 p131｜PDF p146</span></p>
+<div class="tw"><table><thead><tr><th>情形</th><th>断</th></tr></thead><tbody><tr><td><strong>日辰各受上神生</strong></td><td><strong>两家顺利有生意</strong></td></tr><tr><td><strong>日辰各受上神克</strong></td><td><strong>两家俱伤都不利</strong></td></tr><tr><td>日上脱辰／辰上脱日</td><td>我脱他／他脱我；各受上神脱则<strong>彼此防脱俱蹉跎</strong></td></tr><tr><td class="nw"><strong>日辰互见刑害</strong></td><td><strong>宾主不投怀猜忌</strong></td></tr><tr><td>辰临日上来生日</td><td><strong>彼自上门来周济</strong></td></tr><tr><td>日临辰上去克辰</td><td class="nw">事虽费力<strong>得财</strong></td></tr><tr><td class="nw">日辰乘墓坐墓</td><td>俱主昏迷云雾中</td></tr><tr><td><q class="yw">干支如果互相加临而相生，则<strong>彼此皆利</strong>；如果<strong>初传是支发用、末传归于干上，乃彼求我</strong>，求谋大利</q></td><td>通解上 p239-240</td></tr></tbody></table></div>
+<h3 id="2-3-交车一组-合作的六种结局-对照常识-1-3">2.3 ⭐ 交车一组：合作的六种结局（对照常识 1.3）</h3>
+<div class="tw"><table><thead><tr><th>课例</th><th>格</th><th>断</th></tr></thead><tbody><tr><td class="nw">⭐ 例111</td><td class="nw">交车合财</td><td><strong>以财成交</strong>，买卖得利</td></tr><tr><td class="nw">例6</td><td class="nw">交车合财</td><td>双方各带一份财，宜合作求财；<strong>中途手续与分账须落实</strong></td></tr><tr><td class="nw">⭐ 例113</td><td class="nw">交车三合</td><td><strong>处处相合</strong>，买卖成交得助</td></tr><tr><td class="nw">⭐ 例112</td><td class="nw">交车脱</td><td><strong>各怀异心</strong>，貌合神离、各自算计，防吃暗亏</td></tr><tr><td class="nw">例105</td><td class="nw">交车害</td><td><strong>表面合作、暗里互害</strong>，不宜合作</td></tr><tr><td class="nw">例106</td><td class="nw">交车克</td><td><strong>笑里藏刀</strong>，合作必起争讼</td></tr><tr><td class="nw">例107</td><td class="nw">交车冲</td><td><strong>你顶我、我顶你</strong>，交易反复难安</td></tr><tr><td class="nw">例108</td><td class="nw">三交</td><td><strong>暗藏私弊</strong>，合作有奸私</td></tr><tr><td class="nw">例109</td><td class="nw">交车刑</td><td>和气里忽然较劲，明争暗斗</td></tr></tbody></table></div>
+<p>⭐ <strong>一句话</strong>：干支交互<strong>合</strong>＝成；交互<strong>害、克、冲、刑、脱</strong>＝各有各的坏法。</p>
+<h3 id="2-4-成不成-谁主动">2.4 成不成、谁主动</h3>
+<div class="tw"><table><thead><tr><th>课例</th><th>断</th></tr></thead><tbody><tr><td>例76 交互六合</td><td>你合我、我合你，<strong>主客相顺</strong></td></tr><tr><td>例77 干支相会</td><td><strong>一方主动凑上来</strong>，主动则合</td></tr><tr><td class="nw">例78</td><td>就靠上头两个神相合</td></tr><tr><td class="nw">例79</td><td>隔着也能谈成，<strong>需撮合、终成</strong></td></tr><tr><td>例84 六合内战</td><td>事情将成、<strong>却被人搅扰</strong></td></tr><tr><td>例159 周而复始</td><td class="nw"><strong>占事必成</strong></td></tr><tr><td>例157 神藏煞没</td><td class="nw">诸谋亨利</td></tr><tr><td>例153 有始无终</td><td><strong>开头满堂彩、到头一场空</strong></td></tr><tr><td>例171 空上天空</td><td class="nw"><strong>空话一场莫追</strong></td></tr></tbody></table></div>
+<p><strong>六合</strong>主<q class="yw">婚姻、喜庆、信息、求望、<strong>交易</strong>、胎产、<strong>媒妁</strong></q><span class="src">通解上 p103</span>——谈合作看六合，<strong>中间人</strong>也看六合。</p>
+<h3 id="2-5-合同-文书">2.5 合同、文书</h3>
+<div class="tw"><table class="has-src"><thead><tr><th>盘上</th><th>断</th><th>出处</th></tr></thead><tbody><tr><td class="nw"><strong>朱雀</strong></td><td>文书、口舌、信息</td><td class="nw">第9课</td></tr><tr><td>例138 朱雀内战</td><td><strong>为文书口舌缠讼、求谋不利</strong></td><td class="nw">毕法赋</td></tr><tr><td><q class="yw">朱雀见破则文书口舌，按捺不行</q></td><td class="nw">合同签不下来</td><td class="nw">第12课</td></tr><tr><td><q class="yw">雀破则文书口舌不行，<strong>合破则婚姻交易不成</strong></q></td><td class="nw">—</td><td class="nw">象法速查</td></tr></tbody></table></div>
+<h3 id="2-6-托人办事">2.6 托人办事</h3>
+<div class="tw"><table><thead><tr><th>课例</th><th>断</th></tr></thead><tbody><tr><td class="nw">⭐ 例165</td><td>事情已经坏了，托人挽回——<strong>挽不回来了；坏事的正是亲近之人，所托的人还可能骗你</strong></td></tr><tr><td class="nw">例168</td><td>谒贵求财、<strong>反招祸出</strong></td></tr><tr><td>例155 两面刀</td><td>抬举我的、正是害我的</td></tr><tr><td><q class="yw">三传递生、末传生日干</q></td><td>请托举荐吉（第15课自测题，要配合其他条件看）</td></tr></tbody></table></div>
+<h3 id="2-7-交易的几条忌">2.7 交易的几条忌</h3>
+<div class="tw"><table class="has-src"><thead><tr><th>盘上</th><th>断</th><th>出处</th></tr></thead><tbody><tr><td>财旺生起日干之鬼</td><td class="nw"><strong>因财致祸</strong></td><td>通解上 p239-240</td></tr><tr><td class="nw">兄弟爻过旺</td><td class="nw">分夺</td><td class="nw">同上</td></tr><tr><td>例14 支墓作财</td><td>商贩防折本、货财闭塞，<strong>谋事多阻</strong></td><td class="nw">毕法赋</td></tr><tr><td>例97 血厌克宅</td><td><strong>交易忌之</strong>、忌买卖</td><td class="nw">毕法赋</td></tr></tbody></table></div></div></details><details class="sec-card k-bazi" id="三-八字怎么对上-盲派八字体系" data-kind="bazi" open><summary><span class="sec-tag">八字</span><span class="sec-ttl">八字怎么对上</span><span class="sec-cnt">9 条</span><span class="sec-ar">›</span></summary><div class="sec-body"><blockquote><p>八字不占<q class="yw">这一次</q>，看的是<strong>这个人适不适合合伙</strong>、<strong>对方心性人品</strong>，以及大运流年里<strong>项目谈不谈得成、手续顺不顺</strong>。</p></blockquote>
+<div class="tw"><table class="has-src"><thead><tr><th>现实</th><th>盲派盘上看什么</th><th>出处</th></tr></thead><tbody><tr><td><strong>合伙对象看什么</strong></td><td><strong>比肩</strong>本义为合作者、协同；<strong>劫财</strong>助我但有代价，易分夺我财，有功用助我得财、无功用反致破财</td><td>中级·十神类象</td></tr><tr><td class="nw"><strong>合伙能发财</strong></td><td>财合比肩帮身合财、制杀之星落劫财下（<code>丁壬壬癸／酉子戌卯</code> 丁未运合伙发数千万）；时透劫财助身放大财富（<code>丁癸癸壬／未丑卯戌</code>）</td><td>高级·地产商与建筑商</td></tr><tr><td><strong>须与人合伙、受人管</strong></td><td>日支入主位官库且宾位同入（<code>庚申 丁亥 癸丑 丙辰</code> 丑入辰官库合身，须与亲属合伙受管）；日主合时官被管（<code>丁丙癸戊／巳午丑午</code> 合作开公司）</td><td>高级·济南面授笔记；专题·口才与求财</td></tr><tr><td>⭐ <strong>出资多却别人主事、赔钱</strong></td><td>时上劫财破主位财官（<code>壬寅 丙午 壬午 癸卯</code> 流年午财被合到外地劫财卯坐下，自己出资多却占小股、别人主事，必赔）</td><td>实战集（命例拆解）</td></tr><tr><td><strong>朋友/合伙坑害</strong></td><td>大运入墓破坏原局做功（<code>辛辛乙庚／亥卯卯辰</code> 乙未运双卯入未墓坏卯辰穿，被朋友骗破大财）；日支来穿主犯至亲小人</td><td>高级·生意人；高级·济南面授笔记</td></tr><tr><td><strong>看对方人品、心性</strong></td><td>伤官太旺起坏作用主<strong>诡计多端、投机取巧、不守规矩</strong>；正印被穿破（如 <code>癸戊戊辛／丑午子酉</code> 酉破午印、丑穿午印）主说大话不算数、自私难相处</td><td>中级·十神类象；高级·生意人</td></tr><tr><td>⭐ <strong>合同、招标、手续</strong></td><td><strong>印星</strong>主证件、契约、印章、手续；<strong>财合印</strong>有功可拿合同（<code>丙癸甲己／辰巳子巳</code> 戊子年拿政府招标合同）；<strong>印被合或被破</strong>主手续不顺、花钱办不成事（<code>甲丁丁辛／寅卯卯丑</code> 己丑年己合甲印；<code>丙癸甲己／辰巳子巳</code> 乙酉年酉破子印）</td><td>中级·十神类象；高级·地产商与建筑商</td></tr><tr><td><strong>合作谈不成 / 拿不到钱</strong></td><td>寅亥合两财主合作得财，但丁官透出导致合作虽好钱拿不到（<code>戊甲庚戊／申寅戌寅</code> 丁亥年）；丁亥自合冲破原局巳申合，花钱送礼项目谈不成（<code>丙癸甲己／辰巳子巳</code> 丁亥年）</td><td>高级·生意人；高级·地产商与建筑商</td></tr><tr><td><strong>合股投资受人控制</strong></td><td>丑落比肩下受人控制且入墓，流年坏冲则合股煤矿投资无法收回（<code>辛壬辛戊／丑辰未戌</code> 戊子年）</td><td>高级·地产商与建筑商</td></tr></tbody></table></div>
+<p>⚠️ <strong>盲派资料未专讲</strong>：两人八字合看做生意的专门合盘法（合婚以外）；单次谈判细节的八字断法（单次谈判宜用六壬）。</p></div></details><details class="sec-card k-case" id="四-案例" data-kind="case"><summary><span class="sec-tag">案例</span><span class="sec-ttl">案例</span><span class="sec-cnt">2 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><h3 id="六壬-题号对应六壬神课-课例">六壬（题号对应六壬神课<q class="yw">课例</q>）</h3>
+<ul><li>交车一组：例6、105、106、107、108、109、111、112、113</li><li>成不成：例76、77、78、79、84、153、157、159、171</li><li>文书：例138</li><li>托人：例155、165、168</li><li>交易之忌：例14、97</li></ul>
+<h3 id="八字-盲派真实命例">八字（盲派真实命例）</h3>
+<ul><li><strong>乾造 <code>丁壬壬癸／酉子戌卯</code></strong>：原局丁财合比肩帮身合财、制杀卯落劫财癸下，丁未运合伙发财数千万<span class="src">高级·地产商与建筑商</span></li><li><strong>乾造 <code>庚申 丁亥 癸丑 丙辰</code></strong>：丑入主位辰官库且亥丑同入，须与亲属合伙、受平台管<span class="src">高级·济南面授笔记</span></li><li><strong>坤造 <code>壬寅 丙午 壬午 癸卯</code></strong>：时上癸卯劫财破午财官，流年午财被合到外地劫财坐下，自己出资多却占小股、别人主事而赔钱<span class="src">实战集</span></li><li><strong>坤造 <code>辛辛乙庚／亥卯卯辰</code></strong>：乙未运双卯入未墓破坏原局卯辰穿，被朋友骗破大财<span class="src">高级·生意人</span></li><li><strong>乾造 <code>丙癸甲己／辰巳子巳</code></strong>：乙酉年酉破子印办手续不顺；丁亥年冲破巳申合，花钱送礼谈项目不成；戊子年戊子自合财合印，拿到政府招标合同<span class="src">高级·地产商与建筑商</span></li><li><strong>乾造 <code>戊甲庚戊／申寅戌寅</code></strong>：丁亥年寅亥合两财本主合作得财，但丁官透出，合作虽好却拿不到订单款<span class="src">高级·生意人</span></li><li><strong>坤造 <code>癸戊戊辛／丑午子酉</code></strong>：酉破午印、丑穿午印，时落伤官不做功，说大话不算数、自私难相处<span class="src">高级·生意人</span></li></ul></div></details><details class="sec-card k-check" id="五-开盘确认与先断后验" data-kind="check"><summary><span class="sec-tag">问诊</span><span class="sec-ttl">开盘确认与先断后验</span><span class="sec-cnt">4 条</span><span class="sec-ar">›</span></summary><div class="sec-body"><p><strong>开口前只确认下面几件</strong>（盘上看不出来，或是问法不同方法就不同）：</p>
+<div class="tw"><table><thead><tr><th>先确认</th><th>为什么</th><th>不确认会错在哪</th></tr></thead><tbody><tr><td><strong>什么样的合作</strong>：合伙、买卖、托人？</td><td>1.1：类神不同（财、六合、贵人）</td><td>托人办事当成买卖看</td></tr><tr><td><strong>走到哪一步了</strong>：谈判、签约、履行？</td><td>1.2：问的事不同</td><td>已经签了还断<q class="yw">谈不成</q></td></tr><tr><td><strong>对方是谁、有没有对方生辰</strong></td><td>八字可看对方心性人品与合伙倾向（见三）</td><td>没有就明说只断一方</td></tr></tbody></table></div>
+<p><strong>其余的不要先问，先看盘、先开口，再用对方的反应验证</strong>：</p>
+<div class="tw"><table><thead><tr><th>盘上先看</th><th>先怎么说（一句话，让对方点头或摇头）</th><th>为什么</th></tr></thead><tbody><tr><td>钱怎么分、谁管账（分账、中途手续）</td><td>“这事最容易出问题的是中途手续和分账，你们谈清楚了吗？”</td><td>例6<q class="yw">中途手续与分账须落实</q>，漏掉最容易出事的环节</td></tr></tbody></table></div>
+<p>⚠️ <strong>分寸</strong>：盘上断得出的先说，别把<q class="yw">断</q>变成<q class="yw">审</q>；对方接不上的，回头检查盘，不要追着解释。</p></div></details><details class="sec-card k-summary" id="六-读完这一篇-你能断什么" data-kind="summary"><summary><span class="sec-tag">小结</span><span class="sec-ttl">读完这一篇，你能断什么</span><span class="sec-ar">›</span></summary><div class="sec-body"><ol><li>六壬<strong>干为我、支为对方</strong>；日辰各受生＝两家顺，各受克＝两家伤，互见刑害＝猜忌。</li><li><strong>交车一组</strong>：合＝成交，脱＝异心，害＝暗害，克＝争讼，冲＝反复，三交＝私弊，刑＝明争暗斗。</li><li>成不成看<strong>六合</strong>，谁主动看<strong>干支相会</strong>，文书看<strong>朱雀</strong>。</li><li>托人办事：例165 所托之人可能骗你。</li><li>八字：比肩合作、劫财分夺、官库受管、劫财破财官主出资多反被压制；印主契约手续，财合印拿合同、印被合破主手续不顺。</li></ol>
+<p><strong>还断不了的</strong>（资料未讲）：两人八字合看做生意的专门合盘法；单次谈判细节的八字专门象。</p></div></details><details class="preface-fold"><summary>📖 编排与读法说明（可选）</summary><div class="preface-body"><blockquote><p><strong>为什么从常识讲起</strong>：<strong>算不了认知以外的命</strong>。<q class="yw">这个合作能不能做</q>在现实里要分几层：<strong>人靠不靠得住</strong>、<strong>条件谈不谈得拢</strong>、<strong>合同签不签得下</strong>、<strong>签了以后会不会扯皮</strong>。不先知道合作一般怎么走、在哪一步出事，盘上看出<q class="yw">合</q>，你只能说<q class="yw">能成</q>，说不出会在哪一步翻脸。</p>
+<p><strong>这一篇和别篇的分工</strong>：<q class="yw">兄弟朋友</q>讲合伙人是谁、比劫关系；<q class="yw">公司经营</q>讲合伙开公司；<q class="yw">官司</q>讲闹上法庭以后。这一篇讲<strong>一次合作从谈到签到履行</strong>，以六壬为主（六壬就是占<q class="yw">这一件事</q>的）。</p>
+<p><strong>这一篇分五部分</strong>：<br><strong>一、常识</strong>：合作的几种、一般怎么走、常在哪一步出事（这部分是常识，不是命理规则）<br><strong>二、六壬怎么看</strong>（本篇主角，出自《大六壬通解》与毕法赋课例）<br><strong>三、八字怎么对上</strong>（盲派八字体系）：这个人适不适合合伙、对方心性、手续合同<br><strong>四、案例</strong><br><strong>五、开盘确认与先断后验</strong></p>
+<p>⚠️ <strong>读法</strong>：第一部分是常识；第二、三部分分别依据《大六壬通解》与盲派八字资料，逐条带出处；资料没讲的写明。</p></blockquote></div></details><section class="foot-card"><div class="foot-acts"><button id="rdBtn" type="button" class="foot-btn" data-k="合作">☐ 标记为已读</button><a class="foot-btn pri" href="lian.html?ch=hz">马上练这一篇（19 题）›</a></div><div class="pager"><a href="gs.html">‹ 上一篇：公司经营</a><a href="gq.html">下一篇：感情 ›</a></div></section><div class="ext-links"><span>延伸：</span><a href="https://nevergiveup0618.github.io/mangpai-course/">盲派八字（课程·题库）</a><a href="https://nevergiveup0618.github.io/liuren-course/">六壬神课（课程·案例）</a></div></main><script>(function(){var b=document.getElementById("themeBtn");if(!b)return;var r=document.documentElement;function e(){var t=r.getAttribute("data-theme");if(t)return t;return(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}function p(){b.textContent=e()==="dark"?"☀ 白":"☾ 黑"}b.addEventListener("click",function(){var n=e()==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("xy_theme",n)}catch(x){}p()});p()})();</script><script>
+(function(){
+  var KEY_MODE='ds_study_mode';
+  var cards=[].slice.call(document.querySelectorAll('.sec-card'));
+  var btns=[].slice.call(document.querySelectorAll('.sbtn[data-mode]'));
+  function applyMode(m){
+    btns.forEach(function(b){b.classList.toggle('on',b.dataset.mode===m)});
+    cards.forEach(function(c){
+      var k=c.dataset.kind||'other';
+      var show=true;
+      if(m==='bazi') show=(k==='bazi'||k==='summary');
+      else if(m==='liuren') show=(k==='liuren'||k==='summary');
+      c.dataset.hidden=show?'0':'1';
+      if(show){
+        if(m==='full') c.open=true;
+        else if(m==='bazi') c.open=(k==='bazi');
+        else if(m==='liuren') c.open=(k==='liuren');
+        else c.open=(k==='bazi'||k==='liuren'||k==='core');
+      }
+    });
+    try{localStorage.setItem(KEY_MODE,m)}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){applyMode(b.dataset.mode)})});
+  var tog=document.getElementById('togAll');
+  if(tog){
+    tog.addEventListener('click',function(){
+      var vis=cards.filter(function(c){return c.dataset.hidden!=='1'});
+      var anyClosed=vis.some(function(c){return !c.open});
+      vis.forEach(function(c){c.open=anyClosed});
+      tog.textContent=anyClosed?'全部收起':'全部展开';
+    });
+  }
+  var wzq=document.getElementById('wzq');
+  if(wzq){
+    wzq.addEventListener('input',function(){
+      var kw=wzq.value.trim();
+      cards.forEach(function(c){
+        var hit=!kw||c.textContent.indexOf(kw)>=0;
+        c.dataset.hidden=hit?'0':'1';
+        if(kw&&hit) c.open=true;
+      });
+    });
+  }
+  if(btns.length){
+    var init='quick';
+    try{var sv=localStorage.getItem(KEY_MODE);if(sv&&['quick','full','bazi','liuren'].indexOf(sv)>=0)init=sv}catch(e){}
+    // 如果本篇没有对应术数模块，回退到极简速读
+    if((init==='bazi'&&!cards.some(function(c){return c.dataset.kind==='bazi'}))||
+       (init==='liuren'&&!cards.some(function(c){return c.dataset.kind==='liuren'}))){
+      init='quick';
+    }
+    applyMode(init);
+  }
+  // 标记已读
+  var rb=document.getElementById('rdBtn');
+  if(rb){
+    var k=rb.dataset.k;
+    function g(){try{return JSON.parse(localStorage.getItem('ds-read')||'{}')}catch(e){return{}}}
+    function paint(){
+      var on=!!g()[k];
+      rb.textContent=on?'✓ 已掌握（再点取消）':'☐ 标记为已读';
+      rb.classList.toggle('done',on);
+    }
+    rb.onclick=function(){
+      var r=g(); if(r[k]) delete r[k]; else r[k]=Date.now();
+      try{localStorage.setItem('ds-read',JSON.stringify(r))}catch(e){}
+      paint();
+    };
+    paint();
+  }
+})();
+</script></body></html>

@@ -1,0 +1,303 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>断事图 · 时辰：报来的时间准不准、不准怎么定——排盘之前的那一关 · 象义随身</title><script>(function(){try{var t=localStorage.getItem("xy_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><style>
+:root{
+  --bg:#f5f2eb; --card:#fffdf9; --ink:#2b2723; --ink2:#59534b; --muted:#8c8478;
+  --line:#e6dfd2; --acc:#a84e36; --acc-soft:#f7ece8; --soft:#efeae0; --th:#f3eee4;
+  --ok:#367550; --ok-soft:#e7f3ec; --bazi:#9c4a32; --liuren:#49598f;
+  --shadow:0 1px 2px rgba(45,35,20,.05), 0 6px 18px rgba(45,35,20,.045);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+    --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+    --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+    --shadow:0 2px 8px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+  --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+  --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+  --shadow:0 2px 8px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;max-width:100%;overflow-x:clip}
+body{
+  margin:0;max-width:100%;overflow-x:clip;background:var(--bg);color:var(--ink);
+  font:15.5px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+main{width:100%;max-width:760px;margin:0 auto;padding:0 16px 88px}
+
+/* 顶栏 */
+.top{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:saturate(1.5) blur(12px);-webkit-backdrop-filter:saturate(1.5) blur(12px);
+  border-bottom:1px solid var(--line);padding:10px 14px;
+  display:flex;gap:8px;align-items:center;
+}
+.top a{color:var(--ink2);text-decoration:none;font-size:13.5px;white-space:nowrap}
+.top b{flex:1;text-align:center;font-size:15px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-act{display:flex;align-items:center;gap:6px;flex:none}
+.top-pill{
+  padding:4px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc)!important;
+  font-size:12px!important;font-weight:600;text-decoration:none;
+}
+.theme-btn{
+  border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);
+  font-size:12px;padding:4px 10px;cursor:pointer;font-family:inherit;white-space:nowrap;
+}
+
+/* 文章抬头 */
+.hero{margin:18px 0 12px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.hero-meta{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.hero small{letter-spacing:.18em;color:var(--acc);font-size:11.5px;font-weight:600}
+.hero-badge{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+.hero h1{margin:4px 0 4px;font-family:"Noto Serif SC",Songti SC,serif;font-size:24px;font-weight:600;letter-spacing:.05em;color:var(--ink);line-height:1.35}
+.hero p{margin:0;color:var(--ink2);font-size:14px;line-height:1.6}
+
+/* 导读折叠条（收起冗长前言） */
+.preface-fold{margin:10px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);overflow:hidden}
+.preface-fold>summary{
+  cursor:pointer;list-style:none;padding:9px 13px;font-size:13px;color:var(--ink2);
+  display:flex;align-items:center;justify-content:space-between;font-weight:500;
+}
+.preface-fold>summary::-webkit-details-marker{display:none}
+.preface-fold>summary::after{content:"展开 ▾";font-size:11.5px;color:var(--muted)}
+.preface-fold[open]>summary::after{content:"收起 ▴"}
+.preface-body{padding:2px 13px 12px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.preface-body blockquote{margin:6px 0 0;padding:0;background:none}
+.preface-body p{margin:6px 0;font-size:13.5px;color:var(--ink2)}
+
+/* 吸顶学习模式条：极简速读 / 完整深读 / 只看八字 / 只看六壬 */
+.study-bar{
+  position:sticky;top:46px;z-index:15;
+  margin:0 -16px 14px;padding:8px 16px;
+  background:color-mix(in srgb,var(--bg) 94%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;
+}
+.study-bar::-webkit-scrollbar{display:none}
+.sbtn{
+  flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:500;cursor:pointer;
+  font-family:inherit;white-space:nowrap;transition:all .15s;
+}
+.sbtn.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.sbtn-sp{margin-left:auto}
+.sbtn-ghost{background:transparent;border-style:dashed;color:var(--muted);font-size:12px}
+
+/* 核心速记卡（置顶高亮） */
+.brief-card{
+  margin:0 0 14px;padding:15px 16px 13px;border-radius:var(--radius);
+  background:var(--card);border:1px solid color-mix(in srgb,var(--acc) 32%,var(--line));
+  border-top:3px solid var(--acc);box-shadow:var(--shadow);
+}
+.brief-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.brief-hd b{font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;color:var(--acc);letter-spacing:.04em}
+.brief-hd span{font-size:11.5px;color:var(--muted)}
+.brief-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.brief-list li{
+  display:flex;align-items:flex-start;gap:9px;font-size:14.5px;line-height:1.68;
+  padding:7px 10px;border-radius:9px;background:var(--soft);color:var(--ink);
+}
+.brief-list li i{
+  flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;
+  display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;
+  background:var(--acc);color:#fff;
+}
+
+/* 可折叠模块卡片 */
+.sec-card{
+  margin:10px 0;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--card);box-shadow:var(--shadow);overflow:hidden;
+}
+.sec-card[data-hidden="1"]{display:none}
+.sec-card>summary{
+  cursor:pointer;list-style:none;padding:13px 15px;
+  display:flex;align-items:center;gap:9px;user-select:none;
+  transition:background .15s;
+}
+.sec-card>summary::-webkit-details-marker{display:none}
+.sec-card>summary:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.sec-card[open]>summary{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 50%,var(--card))}
+.sec-tag{
+  flex:none;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;
+  background:var(--soft);color:var(--ink2);
+}
+.sec-card.k-bazi .sec-tag{background:color-mix(in srgb,var(--bazi) 14%,transparent);color:var(--bazi)}
+.sec-card.k-liuren .sec-tag{background:color-mix(in srgb,var(--liuren) 14%,transparent);color:var(--liuren)}
+.sec-card.k-case .sec-tag{background:var(--ok-soft);color:var(--ok)}
+.sec-ttl{flex:1;min-width:0;font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;font-weight:600;color:var(--ink);line-height:1.4}
+.sec-cnt{flex:none;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sec-ar{flex:none;font-size:16px;color:var(--muted);transition:transform .18s}
+.sec-card[open]>summary .sec-ar{transform:rotate(90deg);color:var(--acc)}
+.sec-body{padding:12px 15px 16px}
+.sec-body>:first-child{margin-top:0}
+.sec-body>:last-child{margin-bottom:0}
+
+/* 正文与表格（紧凑清晰、出处弱化） */
+h2{font-family:"Noto Serif SC",Songti SC,serif;font-size:18px;font-weight:600;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--ink)}
+h3{font-size:15.5px;font-weight:600;margin:20px 0 8px;color:var(--ink);line-height:1.45}
+h3::before{content:"";display:inline-block;width:3.5px;height:13px;border-radius:2px;background:var(--acc);margin-right:7px;vertical-align:-1px;opacity:.8}
+p,li{font-size:15px;line-height:1.78;color:var(--ink);overflow-wrap:anywhere;word-break:break-word;margin:8px 0}
+ul,ol{padding-left:1.3em;margin:8px 0}
+li{margin:4px 0}
+strong{color:var(--ink);font-weight:600}
+blockquote{margin:10px 0;padding:10px 13px;background:var(--soft);border-left:3px solid var(--line);border-radius:0 8px 8px 0;color:var(--ink2)}
+blockquote p,blockquote li{margin:4px 0;font-size:14px;color:var(--ink2);line-height:1.7}
+pre{
+  max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  margin:10px 0;padding:10px 12px;background:var(--soft);border:1px solid var(--line);
+  border-radius:8px;font-family:inherit;font-size:13.5px;line-height:1.7;color:var(--ink);
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre code{font-family:inherit;font-size:inherit;white-space:inherit;background:none;padding:0}
+.src-tag{display:inline-block;font-size:11.5px;color:var(--muted);background:var(--soft);padding:0 6px;border-radius:4px;margin:0 2px;vertical-align:1px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+th{background:var(--th);color:var(--ink2);text-align:left;font-weight:600;font-size:12.5px;white-space:normal}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);min-width:4em;overflow-wrap:anywhere;word-break:break-word}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{min-width:4.5em;font-weight:500}
+table.has-src th:last-child,table.has-src td:last-child{font-size:12px;color:var(--muted);min-width:5.5em;max-width:10em}
+
+/* 问诊单搜索框 */
+.wz-sch{margin:0 0 12px}
+.wz-sch input{
+  width:100%;height:42px;border:1px solid var(--line);border-radius:12px;
+  background:var(--card);color:var(--ink);padding:0 14px;font-size:14.5px;outline:0;
+  box-shadow:var(--shadow);
+}
+.wz-sch input:focus{border-color:var(--acc)}
+
+/* 底部行动卡（已读 + 马上刷题 + 上下篇） */
+.foot-card{
+  margin:22px 0 0;padding:16px;border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.foot-acts{display:flex;gap:10px;flex-wrap:wrap}
+.foot-btn{
+  flex:1;min-width:130px;padding:11px 14px;border-radius:11px;font-size:14.5px;font-weight:600;
+  text-align:center;text-decoration:none;cursor:pointer;font-family:inherit;
+  border:1px solid var(--line);background:var(--soft);color:var(--ink);transition:all .15s;
+}
+.foot-btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.foot-btn.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.pager a{font-size:13px;color:var(--ink2);text-decoration:none;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pager a:hover{color:var(--acc)}
+.ext-links{margin:16px 2px 0;font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.ext-links a{color:var(--acc);text-decoration:none}
+</style></head><body><div class="top"><a href="index.html">‹ 断事图</a><b>时辰</b><div class="top-act"><a class="top-pill" href="lian.html?ch=sc">练 14 题</a><button type="button" class="theme-btn" id="themeBtn">☾ 黑</button></div></div><main><div class="hero"><div class="hero-meta"><small>断事图</small><span class="hero-badge">14 道自测题</span></div><h1>时辰</h1><p>报来的时间准不准、不准怎么定——排盘之前的那一关</p></div><div class="study-bar" role="toolbar" aria-label="阅读模式"><button type="button" class="sbtn on" data-mode="quick">⚡ 极简速读</button><button type="button" class="sbtn" data-mode="full">完整深读</button><button type="button" class="sbtn" data-mode="bazi">只看八字</button><button type="button" class="sbtn sbtn-ghost sbtn-sp" id="togAll">全部展开</button></div><section class="brief-card"><div class="brief-hd"><b>⚡ 核心速记（先抓这 6 条）</b><span>30 秒掌握</span></div><ol class="brief-list"><li><i>1</i><span>**时辰错，整盘错**：先问出生时间怎么来的，再核对农历公历、夏令时、子时与交节。</span></li><li><i>2</i><span>**盲派排盘时间口径**：济南面授笔记记「以北京时间定时辰，不看地方时；外国人以当地时间排」；真太阳时换算盲派资料未专讲，遇边界可双盘核对。</span></li><li><i>3</i><span>**早晚子时**：24点分天数；早子时为当日0到1点，夜子时为当日23到24点，日柱仍算当日，时干从早子时数一圈后纳（如乙日夜子时为戊子）。</span></li><li><i>4</i><span>**粗略起运法**：生日与节令之差除以三，余二进一、余一舍去，最小1岁、最大10岁，用虚岁计；未排大运前不排小运，以流年断。</span></li><li><i>5</i><span>**交运时间**：按年柱纳音定，五年一交运；交运当日避开外出，三日内忌参加红白喜事。</span></li><li><i>6</i><span>**时辰不准怎么定**：结合性格（如食神宽厚、伤官精明心气大）、兄弟个数、职业层次与关键流年吉凶，挑两盘差别最大处反推。</span></li></ol></section><details class="sec-card k-common" id="一-常识-出生时间是怎么来的" data-kind="common"><summary><span class="sec-tag">常识</span><span class="sec-ttl">常识：出生时间是怎么来的</span><span class="sec-cnt">3 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><h3 id="1-1-时间的来源">1.1 时间的来源</h3>
+<div class="tw"><table><thead><tr><th>来源</th><th>可靠程度</th></tr></thead><tbody><tr><td class="nw"><strong>出生医学证明</strong></td><td>一般精确到分钟，较可靠</td></tr><tr><td class="nw"><strong>医院病历</strong></td><td class="nw">可靠</td></tr><tr><td class="nw"><strong>父母记忆</strong></td><td>常只记得<q class="yw">早上</q><q class="yw">半夜</q><q class="yw">天快亮</q></td></tr><tr><td class="nw"><strong>老人口述</strong></td><td>多是农历、按<q class="yw">鸡叫</q><q class="yw">吃早饭</q>这类说法</td></tr><tr><td class="nw"><strong>身份证</strong></td><td>只有日期，没有时辰，且常有登记错的</td></tr></tbody></table></div>
+<h3 id="1-2-常见的错法">1.2 常见的错法</h3>
+<div class="tw"><table><thead><tr><th>错在哪</th><th>样子</th></tr></thead><tbody><tr><td class="nw"><strong>农历公历混</strong></td><td>报了农历当公历排</td></tr><tr><td><strong>北京时间与地方太阳时差异</strong></td><td>西部出生的人若按地方太阳时常差一个时辰</td></tr><tr><td class="nw"><strong>夏令时</strong></td><td>中国 1986–1991 年夏季实行过夏令时（钟表拨快 1 小时）——<strong>这几年夏天出生的要减 1 小时</strong></td></tr><tr><td><strong><q class="yw">晚上</q><q class="yw">凌晨</q>说不清</strong></td><td><q class="yw">18 号晚上</q>可能指 18 号凌晨</td></tr><tr><td class="nw"><strong>记错日子</strong></td><td>身份证生日、上户口的生日与实际不一</td></tr><tr><td class="nw"><strong>出生地记错</strong></td><td>出生在外地医院</td></tr></tbody></table></div>
+<p>⚠️ <strong>夏令时这一条是常识，盲派资料未专讲</strong>。</p>
+<h3 id="1-3-古人怎么说时辰">1.3 古人怎么说时辰</h3>
+<blockquote><p><q class="yw"><strong>半夜子时 → 鸡鸣丑时 → 天蒙蒙亮寅时 → 日出卯时 → 早餐辰时 → 日高巳时 → 正晌午时 → 日斜未时 → 后晌申时 → 日落酉时 → 掌灯戌时 → 入睡亥时</strong></q></p></blockquote>
+<p>⭐ 老人说<q class="yw">鸡叫的时候生的</q>，就按这个对。这口诀本身就是<strong>当地太阳</strong>说了算——跟北京时间无关。</p></div></details><details class="sec-card k-bazi" id="二-排盘的规矩-出自盲派资料" data-kind="bazi" open><summary><span class="sec-tag">八字</span><span class="sec-ttl">排盘的规矩</span><span class="sec-cnt">4 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><h3 id="2-1-北京时间与当地时间">2.1 北京时间与当地时间</h3>
+<blockquote><p><q class="yw"><strong>以北京时间定时辰，不看地方时；外国人八字以当地时间排八字。</strong></q><span class="src">高级·济南面授笔记</span></p></blockquote>
+<p>⚠️ <strong>盲派资料未专讲<q class="yw">真太阳时按经度每度 4 分钟换算</q></strong>。上述为盲派原稿口径；实战中若西部出生者正好落在时辰交界附近，建议两个相邻时辰都排出来，用已发生事实反推核对。</p>
+<h3 id="2-2-早子时与夜子时">2.2 ⭐ 早子时与夜子时</h3>
+<blockquote><p><q class="yw"><strong>子时要分清早子时还是夜子时，两者天干纳的不同。</strong>子时以<strong>晚 12 点（24 点）交界，12 点分天数</strong>；<strong>早子时</strong>是当日凌晨 0 点—1 点，<strong>夜子时</strong>是当日深夜 11 点—12 点，夜子时的纳干与早子时不一样，<strong>从早子时数一圈后纳</strong>。</q><span class="src">初级·八字基础问题</span><span class="src">教材·初级·基础问题</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>时段</th><th>日柱</th><th>时干排法</th></tr></thead><tbody><tr><td><strong>00:00–01:00（早子时）</strong></td><td class="nw">当日</td><td>按当日日干五鼠遁正常起</td></tr><tr><td><strong>23:00–24:00（夜子时）</strong></td><td class="nw"><strong>仍算当日</strong></td><td>从当日早子时把十二时辰数满一圈后再纳（即顺推两位天干）</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>日干</th><th>早子时（0–1 点）</th><th>夜子时（23–24 点）</th></tr></thead><tbody><tr><td class="nw">甲・己</td><td class="nw">甲子</td><td class="nw">丙子</td></tr><tr><td class="nw">乙・庚</td><td class="nw">丙子</td><td class="nw">戊子</td></tr><tr><td class="nw">丙・辛</td><td class="nw">戊子</td><td class="nw">庚子</td></tr><tr><td class="nw">丁・壬</td><td class="nw">庚子</td><td class="nw">壬子</td></tr><tr><td class="nw">戊・癸</td><td class="nw">壬子</td><td class="nw">甲子</td></tr></tbody></table></div>
+<p><span class="src">教材·初级·基础问题</span></p>
+<p><strong>例</strong>：乾造 <code>乙巳 辛巳 乙酉 戊子</code>，乙日夜子时排作<strong>戊子</strong>（而非丙子），坐下酉杀、巳火拱酉、时支子为工作单位，断为省政府调研员、乙酉年升处长<span class="src">初级·八字基础问题</span>。</p>
+<p>⭐ <strong>实战提醒</strong>：23 点到 1 点之间报时极易记混，实战中应把早子时、夜子时（乃至前一日亥时）并列排盘，拿事实反推。</p>
+<h3 id="2-3-粗略起运法与交运时辰">2.3 ⭐ 粗略起运法与交运时辰</h3>
+<blockquote><p><q class="yw">起运有多种说法，港台是精确起运法，<strong>盲派用粗略起运法</strong>。</q><span class="src">初级·八字基础问题</span></p></blockquote>
+<div class="tw"><table class="has-src"><thead><tr><th>规则</th><th>原话与要点</th><th>出处</th></tr></thead><tbody><tr><td class="nw"><strong>起运岁数</strong></td><td>生日与节令之差除以三，<strong>余二进一，余一舍去</strong>；最小 1 岁、最大 10 岁，4 天以内都是 1 岁运，<strong>用虚岁计</strong></td><td>初级·八字基础问题</td></tr><tr><td class="nw"><strong>起运之前</strong></td><td><strong>未排大运前，不排小运，以流年断</strong></td><td>高级·济南面授笔记</td></tr><tr><td class="nw"><strong>交运频率</strong></td><td><strong>五年一交运，十年交两次运</strong>（天干五年、地支五年）</td><td>高级·济南面授笔记</td></tr><tr><td class="nw"><strong>交运时间</strong></td><td>依<strong>年柱纳音五行</strong>定（含节气当日）：<strong>火命</strong>清明前三天午时、<strong>土命</strong>芒种后九天辰时、<strong>金命</strong>处暑当日申时、<strong>木命</strong>大寒当日寅时、<strong>水命</strong>冬至前三天亥时（注：济南面授笔记另将水木互换记为<q class="yw">水命大寒当日寅时、木命冬至前三天亥时</q>，两处并存照录）</td><td>初级·八字基础问题；高级·济南面授笔记</td></tr><tr><td class="nw"><strong>交运避忌</strong></td><td>交运当日避免外出（怕与属相不和之人相冲），三日之内忌参加红白喜事；化解用交运时辰最好</td><td>初级·八字基础问题；高级·济南面授笔记</td></tr></tbody></table></div>
+<h3 id="2-4-交节卡点与腊月正月">2.4 交节卡点与腊月正月</h3>
+<ul><li>命理的年一律按<strong>立春</strong>、月按<strong>节气</strong>；客人报的结婚、出事、升职若落在腊月或正月，必查当年立春时刻（详见<q class="yw">流年</q>篇 1.2）。</li><li>⚠️ <strong>交节卡点按南北纬度修正</strong>：盲派资料未专讲；遇到交节当日出生者，可排前后两月八字，拿已发生大事反推。</li></ul></div></details><details class="sec-card k-bazi" id="三-时辰不准怎么定-出自盲派资料" data-kind="bazi" open><summary><span class="sec-tag">八字</span><span class="sec-ttl">时辰不准怎么定</span><span class="sec-cnt">2 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><h3 id="3-1-看性格与兄弟个数">3.1 看性格与兄弟个数</h3>
+<blockquote><p>问：如何判断时辰是否正确？<br><strong>答</strong>：<q class="yw">以我所知，可根据时辰来确定兄弟个数来判断时辰是否正确（详法未展开）。<strong>我一般看性格</strong>：食神心性宽厚，卯时与巳时有伤官，心性必精明而心气必大。</q><span class="src">专题·辅导站答疑汇编</span></p></blockquote>
+<h3 id="3-2-同日不同时的对照-用大事与层次反推">3.2 同日不同时的对照：用大事与层次反推</h3>
+<p>盲派案例中，同日不同时往往格局与人生事实差距极大，正是校正时辰的最佳抓手：</p>
+<div class="tw"><table class="has-src"><thead><tr><th>对照案例</th><th>差别在哪</th><th>出处</th></tr></thead><tbody><tr><td>乾造 <code>辛丑 丁酉 癸酉 戊午</code> vs <code>辛丑 丁酉 癸酉 己未</code></td><td>只差一个时辰：午时<strong>开出租车</strong>，未时<strong>公安分局局长</strong>（差别在火制不制得住）</td><td>教材·初级·补充答疑与零散断法</td></tr><tr><td>乾造 <code>丙午 辛卯 丁卯 丙午</code> vs <code>丙午 辛卯 丁卯 壬子</code></td><td>前造贼捕结构，甲午运反不吉、庚辰辛巳年发财；后造非贼捕，甲午运发财——<strong>吉凶应期恰好相反</strong></td><td>初级·命局的应期</td></tr><tr><td>部队正师级军官造</td><td>通过校正时辰确定为<strong>夜子时</strong></td><td>高级·职业象法新解·部队军官</td></tr></tbody></table></div>
+<p>⭐ <strong>实操原则</strong>：列出疑似时辰 → 对比各盘在<strong>性格、职业层次、婚姻、关键流年吉凶</strong>上的最大差异 → 挑差别最大的一两处向命主核对，符合历史事实者为真时辰。</p></div></details><details class="sec-card k-bazi" id="四-剖腹产-选时辰" data-kind="bazi" open><summary><span class="sec-tag">八字</span><span class="sec-ttl">剖腹产、选时辰</span><span class="sec-ar">›</span></summary><div class="sec-body"><p>⚠️ <strong>盲派资料未专讲</strong><q class="yw">剖腹产选时辰</q>的专门细则，也未专讲<q class="yw">剖腹产时辰算不算数</q>。</p>
+<p>从盲派断命原则推演，若现实中遇到择时问题，应以<strong>原局做功清纯、日主坐根连体不坏、寿元与六亲安稳</strong>为底线，切忌只顾追求富贵格而忽略健康、寿元与六亲。</p></div></details><details class="sec-card k-check" id="五-问诊清单" data-kind="check"><summary><span class="sec-tag">问诊</span><span class="sec-ttl">问诊清单</span><span class="sec-ar">›</span></summary><div class="sec-body"><pre><code>① 公历还是农历？精确到几点几分？来源（出生医学证明、医院病历、父母记忆）？
+② 1986–1991 年夏天出生的 → 问有没有按夏令时记（常识，需减 1 小时）
+③ 落在 23 点到 1 点 → 问清是「前一天深夜」还是「次日凌晨」，分清早子时与夜子时
+④ 落在时辰交界或西部出生 → 必要时排相邻两个时辰，拿事实反推
+⑤ 生日靠近交节 → 查精确交节时刻，必要时列前后两月双八字
+⑥ 报的往事落在腊月或正月 → 查当年立春时刻
+⑦ 时辰记不清 → 列候选时辰，从性格、兄弟、职业层次、关键流年挑差别最大处核对</code></pre></div></details><details class="sec-card k-summary" id="六-读完这一篇-你能做什么" data-kind="summary"><summary><span class="sec-tag">小结</span><span class="sec-ttl">读完这一篇，你能做什么</span><span class="sec-ar">›</span></summary><div class="sec-body"><ol><li>知道盲派排盘口径：<strong>国内按北京时间、外国人按当地时间</strong>；遇边界则双盘核对。</li><li>会排<strong>早子时与夜子时</strong>：24 点分日，夜子时日柱不变、时干从早子时数一圈后纳。</li><li>会用盲派<strong>粗略起运法</strong>（差除以三，余二进一、余一舍去，虚岁计）与<strong>按年柱纳音定交运时辰</strong>，知道未排大运前以流年断。</li><li>时辰不准时，会用<strong>性格、兄弟、职业层次、关键流年吉凶</strong>挑两盘差别最大处反推。</li></ol>
+<p><strong>盲派资料未专讲</strong>：真太阳时经度换算细则；夏令时；交节南北纬度修正；剖腹产选时辰细则。</p></div></details><details class="preface-fold"><summary>📖 编排与读法说明（可选）</summary><div class="preface-body"><blockquote><p><strong>为什么要这一篇</strong>：断事图前面所有篇，都建立在<strong>盘排对了</strong>这个前提上。可现实里，客人报来的时间常常不准：<strong>父母记的是农历、记的是<q class="yw">大概晚上</q></strong>；<strong>正好卡在子时或交节</strong>；<strong>或者记错日期</strong>。盲派实战中，同日不同时往往格局与层次天差地别——时柱一错，门户、五官、子女、晚年乃至全局做功都会偏；日柱一错，<q class="yw">我</q>就错了。</p>
+<p><strong>这一篇分六部分</strong>：<br><strong>一、常识</strong>：出生时间是怎么来的、常见的错法（这部分是常识，不是命理规则）<br><strong>二、排盘的规矩</strong>：北京时间与当地时间 → 早晚子时 → 粗略起运法与交运时辰 → 交节与年份（出自盲派资料，逐条带出处）<br><strong>三、时辰不准怎么定</strong>：看性格与兄弟、同日不同时对照反推（出自盲派资料）<br><strong>四、剖腹产、选时辰</strong><br><strong>五、问诊清单</strong><br><strong>六、读完这一篇，你能做什么</strong></p>
+<p>⚠️ <strong>读法</strong>：第一部分是常识；第二到四部分只用盲派资料，逐条带出处；<strong>盲派资料未专讲的地方如实写明，不替原书硬补</strong>。</p></blockquote></div></details><section class="foot-card"><div class="foot-acts"><button id="rdBtn" type="button" class="foot-btn" data-k="时辰">☐ 标记为已读</button><a class="foot-btn pri" href="lian.html?ch=sc">马上练这一篇（14 题）›</a></div><div class="pager"><a href="ly.html">‹ 上一篇：来意</a><a href="wz.html">下一篇：问诊单 ›</a></div></section><div class="ext-links"><span>延伸：</span><a href="https://nevergiveup0618.github.io/mangpai-course/">盲派八字（课程·题库）</a><a href="https://nevergiveup0618.github.io/liuren-course/">六壬神课（课程·案例）</a></div></main><script>(function(){var b=document.getElementById("themeBtn");if(!b)return;var r=document.documentElement;function e(){var t=r.getAttribute("data-theme");if(t)return t;return(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}function p(){b.textContent=e()==="dark"?"☀ 白":"☾ 黑"}b.addEventListener("click",function(){var n=e()==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("xy_theme",n)}catch(x){}p()});p()})();</script><script>
+(function(){
+  var KEY_MODE='ds_study_mode';
+  var cards=[].slice.call(document.querySelectorAll('.sec-card'));
+  var btns=[].slice.call(document.querySelectorAll('.sbtn[data-mode]'));
+  function applyMode(m){
+    btns.forEach(function(b){b.classList.toggle('on',b.dataset.mode===m)});
+    cards.forEach(function(c){
+      var k=c.dataset.kind||'other';
+      var show=true;
+      if(m==='bazi') show=(k==='bazi'||k==='summary');
+      else if(m==='liuren') show=(k==='liuren'||k==='summary');
+      c.dataset.hidden=show?'0':'1';
+      if(show){
+        if(m==='full') c.open=true;
+        else if(m==='bazi') c.open=(k==='bazi');
+        else if(m==='liuren') c.open=(k==='liuren');
+        else c.open=(k==='bazi'||k==='liuren'||k==='core');
+      }
+    });
+    try{localStorage.setItem(KEY_MODE,m)}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){applyMode(b.dataset.mode)})});
+  var tog=document.getElementById('togAll');
+  if(tog){
+    tog.addEventListener('click',function(){
+      var vis=cards.filter(function(c){return c.dataset.hidden!=='1'});
+      var anyClosed=vis.some(function(c){return !c.open});
+      vis.forEach(function(c){c.open=anyClosed});
+      tog.textContent=anyClosed?'全部收起':'全部展开';
+    });
+  }
+  var wzq=document.getElementById('wzq');
+  if(wzq){
+    wzq.addEventListener('input',function(){
+      var kw=wzq.value.trim();
+      cards.forEach(function(c){
+        var hit=!kw||c.textContent.indexOf(kw)>=0;
+        c.dataset.hidden=hit?'0':'1';
+        if(kw&&hit) c.open=true;
+      });
+    });
+  }
+  if(btns.length){
+    var init='quick';
+    try{var sv=localStorage.getItem(KEY_MODE);if(sv&&['quick','full','bazi','liuren'].indexOf(sv)>=0)init=sv}catch(e){}
+    // 如果本篇没有对应术数模块，回退到极简速读
+    if((init==='bazi'&&!cards.some(function(c){return c.dataset.kind==='bazi'}))||
+       (init==='liuren'&&!cards.some(function(c){return c.dataset.kind==='liuren'}))){
+      init='quick';
+    }
+    applyMode(init);
+  }
+  // 标记已读
+  var rb=document.getElementById('rdBtn');
+  if(rb){
+    var k=rb.dataset.k;
+    function g(){try{return JSON.parse(localStorage.getItem('ds-read')||'{}')}catch(e){return{}}}
+    function paint(){
+      var on=!!g()[k];
+      rb.textContent=on?'✓ 已掌握（再点取消）':'☐ 标记为已读';
+      rb.classList.toggle('done',on);
+    }
+    rb.onclick=function(){
+      var r=g(); if(r[k]) delete r[k]; else r[k]=Date.now();
+      try{localStorage.setItem('ds-read',JSON.stringify(r))}catch(e){}
+      paint();
+    };
+    paint();
+  }
+})();
+</script></body></html>

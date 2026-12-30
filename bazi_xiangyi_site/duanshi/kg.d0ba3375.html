@@ -1,0 +1,312 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>断事图 · 考公考编：考不考得上、进的是什么单位、上岸以后 · 象义随身</title><script>(function(){try{var t=localStorage.getItem("xy_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><style>
+:root{
+  --bg:#f5f2eb; --card:#fffdf9; --ink:#2b2723; --ink2:#59534b; --muted:#8c8478;
+  --line:#e6dfd2; --acc:#a84e36; --acc-soft:#f7ece8; --soft:#efeae0; --th:#f3eee4;
+  --ok:#367550; --ok-soft:#e7f3ec; --bazi:#9c4a32; --liuren:#49598f;
+  --shadow:0 1px 2px rgba(45,35,20,.05), 0 6px 18px rgba(45,35,20,.045);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+    --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+    --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+    --shadow:0 2px 8px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+  --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+  --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+  --shadow:0 2px 8px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;max-width:100%;overflow-x:clip}
+body{
+  margin:0;max-width:100%;overflow-x:clip;background:var(--bg);color:var(--ink);
+  font:15.5px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+main{width:100%;max-width:760px;margin:0 auto;padding:0 16px 88px}
+
+/* 顶栏 */
+.top{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:saturate(1.5) blur(12px);-webkit-backdrop-filter:saturate(1.5) blur(12px);
+  border-bottom:1px solid var(--line);padding:10px 14px;
+  display:flex;gap:8px;align-items:center;
+}
+.top a{color:var(--ink2);text-decoration:none;font-size:13.5px;white-space:nowrap}
+.top b{flex:1;text-align:center;font-size:15px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-act{display:flex;align-items:center;gap:6px;flex:none}
+.top-pill{
+  padding:4px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc)!important;
+  font-size:12px!important;font-weight:600;text-decoration:none;
+}
+.theme-btn{
+  border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);
+  font-size:12px;padding:4px 10px;cursor:pointer;font-family:inherit;white-space:nowrap;
+}
+
+/* 文章抬头 */
+.hero{margin:18px 0 12px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.hero-meta{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.hero small{letter-spacing:.18em;color:var(--acc);font-size:11.5px;font-weight:600}
+.hero-badge{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+.hero h1{margin:4px 0 4px;font-family:"Noto Serif SC",Songti SC,serif;font-size:24px;font-weight:600;letter-spacing:.05em;color:var(--ink);line-height:1.35}
+.hero p{margin:0;color:var(--ink2);font-size:14px;line-height:1.6}
+
+/* 导读折叠条（收起冗长前言） */
+.preface-fold{margin:10px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);overflow:hidden}
+.preface-fold>summary{
+  cursor:pointer;list-style:none;padding:9px 13px;font-size:13px;color:var(--ink2);
+  display:flex;align-items:center;justify-content:space-between;font-weight:500;
+}
+.preface-fold>summary::-webkit-details-marker{display:none}
+.preface-fold>summary::after{content:"展开 ▾";font-size:11.5px;color:var(--muted)}
+.preface-fold[open]>summary::after{content:"收起 ▴"}
+.preface-body{padding:2px 13px 12px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.preface-body blockquote{margin:6px 0 0;padding:0;background:none}
+.preface-body p{margin:6px 0;font-size:13.5px;color:var(--ink2)}
+
+/* 吸顶学习模式条：极简速读 / 完整深读 / 只看八字 / 只看六壬 */
+.study-bar{
+  position:sticky;top:46px;z-index:15;
+  margin:0 -16px 14px;padding:8px 16px;
+  background:color-mix(in srgb,var(--bg) 94%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;
+}
+.study-bar::-webkit-scrollbar{display:none}
+.sbtn{
+  flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:500;cursor:pointer;
+  font-family:inherit;white-space:nowrap;transition:all .15s;
+}
+.sbtn.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.sbtn-sp{margin-left:auto}
+.sbtn-ghost{background:transparent;border-style:dashed;color:var(--muted);font-size:12px}
+
+/* 核心速记卡（置顶高亮） */
+.brief-card{
+  margin:0 0 14px;padding:15px 16px 13px;border-radius:var(--radius);
+  background:var(--card);border:1px solid color-mix(in srgb,var(--acc) 32%,var(--line));
+  border-top:3px solid var(--acc);box-shadow:var(--shadow);
+}
+.brief-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.brief-hd b{font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;color:var(--acc);letter-spacing:.04em}
+.brief-hd span{font-size:11.5px;color:var(--muted)}
+.brief-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.brief-list li{
+  display:flex;align-items:flex-start;gap:9px;font-size:14.5px;line-height:1.68;
+  padding:7px 10px;border-radius:9px;background:var(--soft);color:var(--ink);
+}
+.brief-list li i{
+  flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;
+  display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;
+  background:var(--acc);color:#fff;
+}
+
+/* 可折叠模块卡片 */
+.sec-card{
+  margin:10px 0;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--card);box-shadow:var(--shadow);overflow:hidden;
+}
+.sec-card[data-hidden="1"]{display:none}
+.sec-card>summary{
+  cursor:pointer;list-style:none;padding:13px 15px;
+  display:flex;align-items:center;gap:9px;user-select:none;
+  transition:background .15s;
+}
+.sec-card>summary::-webkit-details-marker{display:none}
+.sec-card>summary:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.sec-card[open]>summary{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 50%,var(--card))}
+.sec-tag{
+  flex:none;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;
+  background:var(--soft);color:var(--ink2);
+}
+.sec-card.k-bazi .sec-tag{background:color-mix(in srgb,var(--bazi) 14%,transparent);color:var(--bazi)}
+.sec-card.k-liuren .sec-tag{background:color-mix(in srgb,var(--liuren) 14%,transparent);color:var(--liuren)}
+.sec-card.k-case .sec-tag{background:var(--ok-soft);color:var(--ok)}
+.sec-ttl{flex:1;min-width:0;font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;font-weight:600;color:var(--ink);line-height:1.4}
+.sec-cnt{flex:none;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sec-ar{flex:none;font-size:16px;color:var(--muted);transition:transform .18s}
+.sec-card[open]>summary .sec-ar{transform:rotate(90deg);color:var(--acc)}
+.sec-body{padding:12px 15px 16px}
+.sec-body>:first-child{margin-top:0}
+.sec-body>:last-child{margin-bottom:0}
+
+/* 正文与表格（紧凑清晰、出处弱化） */
+h2{font-family:"Noto Serif SC",Songti SC,serif;font-size:18px;font-weight:600;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--ink)}
+h3{font-size:15.5px;font-weight:600;margin:20px 0 8px;color:var(--ink);line-height:1.45}
+h3::before{content:"";display:inline-block;width:3.5px;height:13px;border-radius:2px;background:var(--acc);margin-right:7px;vertical-align:-1px;opacity:.8}
+p,li{font-size:15px;line-height:1.78;color:var(--ink);overflow-wrap:anywhere;word-break:break-word;margin:8px 0}
+ul,ol{padding-left:1.3em;margin:8px 0}
+li{margin:4px 0}
+strong{color:var(--ink);font-weight:600}
+blockquote{margin:10px 0;padding:10px 13px;background:var(--soft);border-left:3px solid var(--line);border-radius:0 8px 8px 0;color:var(--ink2)}
+blockquote p,blockquote li{margin:4px 0;font-size:14px;color:var(--ink2);line-height:1.7}
+pre{
+  max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  margin:10px 0;padding:10px 12px;background:var(--soft);border:1px solid var(--line);
+  border-radius:8px;font-family:inherit;font-size:13.5px;line-height:1.7;color:var(--ink);
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre code{font-family:inherit;font-size:inherit;white-space:inherit;background:none;padding:0}
+.src-tag{display:inline-block;font-size:11.5px;color:var(--muted);background:var(--soft);padding:0 6px;border-radius:4px;margin:0 2px;vertical-align:1px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+th{background:var(--th);color:var(--ink2);text-align:left;font-weight:600;font-size:12.5px;white-space:normal}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);min-width:4em;overflow-wrap:anywhere;word-break:break-word}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{min-width:4.5em;font-weight:500}
+table.has-src th:last-child,table.has-src td:last-child{font-size:12px;color:var(--muted);min-width:5.5em;max-width:10em}
+
+/* 问诊单搜索框 */
+.wz-sch{margin:0 0 12px}
+.wz-sch input{
+  width:100%;height:42px;border:1px solid var(--line);border-radius:12px;
+  background:var(--card);color:var(--ink);padding:0 14px;font-size:14.5px;outline:0;
+  box-shadow:var(--shadow);
+}
+.wz-sch input:focus{border-color:var(--acc)}
+
+/* 底部行动卡（已读 + 马上刷题 + 上下篇） */
+.foot-card{
+  margin:22px 0 0;padding:16px;border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.foot-acts{display:flex;gap:10px;flex-wrap:wrap}
+.foot-btn{
+  flex:1;min-width:130px;padding:11px 14px;border-radius:11px;font-size:14.5px;font-weight:600;
+  text-align:center;text-decoration:none;cursor:pointer;font-family:inherit;
+  border:1px solid var(--line);background:var(--soft);color:var(--ink);transition:all .15s;
+}
+.foot-btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.foot-btn.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.pager a{font-size:13px;color:var(--ink2);text-decoration:none;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pager a:hover{color:var(--acc)}
+.ext-links{margin:16px 2px 0;font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.ext-links a{color:var(--acc);text-decoration:none}
+</style></head><body><div class="top"><a href="index.html">‹ 断事图</a><b>考公考编</b><div class="top-act"><a class="top-pill" href="lian.html?ch=kg">练 21 题</a><button type="button" class="theme-btn" id="themeBtn">☾ 黑</button></div></div><main><div class="hero"><div class="hero-meta"><small>断事图</small><span class="hero-badge">21 道自测题</span></div><h1>考公考编</h1><p>考不考得上、进的是什么单位、上岸以后</p></div><div class="study-bar" role="toolbar" aria-label="阅读模式"><button type="button" class="sbtn on" data-mode="quick">⚡ 极简速读</button><button type="button" class="sbtn" data-mode="full">完整深读</button><button type="button" class="sbtn" data-mode="bazi">只看八字</button><button type="button" class="sbtn" data-mode="liuren">只看六壬</button><button type="button" class="sbtn sbtn-ghost sbtn-sp" id="togAll">全部展开</button></div><section class="brief-card"><div class="brief-hd"><b>⚡ 核心速记（先抓这 6 条）</b><span>30 秒掌握</span></div><ol class="brief-list"><li><i>1</i><span>**考上公务员≠掌实权**：普通科员只在公家单位领工资；是否有实权要看官杀印星有没有根、做功大小与主位关联。</span></li><li><i>2</i><span>**体制内的命**：年月的印星/印库、官杀/杀库，官带财、印带财、印带官与主位关联代表公家单位，财为工资；**寅、甲**代表公门；伤官配印入格。</span></li><li><i>3</i><span>**普通上班 vs 创业**：原局功神互坏仅日合官、或印在年远隔不得力，多为普通职员或无权公务员；单位印被破、内食神生财多自己创业。</span></li><li><i>4</i><span>**进什么单位**：申酉做功＝法律法院；申酉丑寅＝公安；羊刃七杀、戌火库＝军队执法；伤官官杀、阳制阴＝纪检；财印组合＝财税；申与收放组合＝银行。</span></li><li><i>5</i><span>**竞聘被挤掉**：流年官杀合比劫，表示自己的位置被别人占了。</span></li><li><i>6</i><span>**六壬**：干为考生，支为考场；禄马临干支考得上，三刑六害临干支考不上；递生格有人举荐；日辰虚实定荣枯，落空乘空最忌；分段的事分段占。</span></li></ol></section><details class="sec-card k-common" id="一-常识-考进体制是怎么回事" data-kind="common"><summary><span class="sec-tag">常识</span><span class="sec-ttl">常识：考进体制是怎么回事</span><span class="sec-cnt">4 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><h3 id="1-1-体制内的几种身份">1.1 体制内的几种身份</h3>
+<div class="tw"><table><thead><tr><th>身份</th><th>是什么</th><th>怎么进</th></tr></thead><tbody><tr><td class="nw"><strong>公务员</strong></td><td>机关在编人员（政府、法院、检察院、党委等）</td><td><strong>国考</strong>（中央机关及直属机构）、<strong>省考</strong>（地方）</td></tr><tr><td class="nw"><strong>参公</strong></td><td>参照公务员管理的事业单位</td><td>一般随公务员考试</td></tr><tr><td class="nw"><strong>事业编</strong></td><td>学校、医院、科研院所等</td><td>事业单位招考（各地分批）；<strong>教师编</strong>、<strong>医疗编</strong>单独招</td></tr><tr><td class="nw"><strong>选调生</strong></td><td>定向培养的年轻干部</td><td>面向应届优秀毕业生</td></tr><tr><td class="nw"><strong>军队文职</strong></td><td>部队里的非军人</td><td class="nw">单独考试</td></tr><tr><td class="nw"><strong>国企</strong></td><td>不是编制，但稳定</td><td class="nw">校招、社招</td></tr><tr><td><strong>编外、合同工、临聘</strong></td><td>在机关事业单位干活但<strong>没有编制</strong></td><td class="nw">招聘</td></tr></tbody></table></div>
+<p>⭐ <strong>跟断命有关的一点</strong>：考上公务员不等于当上实权大官——普通科员只是在公家单位领工资，盲派看公职人员先看年月印星/官杀与主位是否关联、有没有寅甲公门，再看做功大小定有没有实权<span class="src">高级·职业象法新解·公务员</span><span class="src">中级·官命看法</span>。</p>
+<h3 id="1-2-考试一般怎么走">1.2 考试一般怎么走</h3>
+<ol><li><strong>报名</strong>（看岗位要求：学历、专业、年龄、户籍、工作经历）</li><li><strong>资格审查</strong></li><li><strong>笔试</strong>：公务员考<strong>行测＋申论</strong>；事业编考<strong>公基</strong>或职业能力测试；教师、医疗考专业</li><li><strong>面试</strong>：结构化面试、无领导小组讨论等</li><li><strong>体检</strong></li><li><strong>考察、政审</strong></li><li><strong>公示、录用</strong></li><li><strong>试用期</strong>（一般一年）</li></ol>
+<h3 id="1-3-常卡在哪一步">1.3 常卡在哪一步</h3>
+<div class="tw"><table><thead><tr><th>卡点</th><th>样子</th></tr></thead><tbody><tr><td class="nw"><strong>报不上名</strong></td><td>专业、学历、年龄不符；年龄一般 35 岁以下（具体看公告）</td></tr><tr><td class="nw"><strong>笔试没过</strong></td><td>分数不够，进不了面试</td></tr><tr><td class="nw"><strong>进了面试被刷</strong></td><td><q class="yw"><strong>差一点</strong></q>——排名第二第三</td></tr><tr><td><strong>体检、政审没过</strong></td><td class="nw">少见，但有</td></tr><tr><td class="nw"><strong>考了好几年</strong></td><td><q class="yw">多年考公</q>很常见</td></tr><tr><td class="nw"><strong>上岸了不满意</strong></td><td>岗位偏远、工资低、想辞职</td></tr></tbody></table></div>
+<h3 id="1-4-内部竞聘-遴选">1.4 内部竞聘、遴选</h3>
+<div class="tw"><table><thead><tr><th>类别</th><th>样子</th></tr></thead><tbody><tr><td class="nw"><strong>竞聘上岗</strong></td><td>单位内部竞争中层岗位</td></tr><tr><td class="nw"><strong>遴选</strong></td><td>从下级机关考到上级机关</td></tr><tr><td class="nw"><strong>公开选拔</strong></td><td>面向社会选领导干部</td></tr><tr><td class="nw"><strong>提拔</strong></td><td>组织考察任命，不考试</td></tr></tbody></table></div></div></details><details class="sec-card k-bazi" id="二-八字怎么对上-出自盲派八字资料-逐条带出处" data-kind="bazi" open><summary><span class="sec-tag">八字</span><span class="sec-ttl">八字怎么对上</span><span class="sec-cnt">5 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><h3 id="2-1-有没有体制内的命">2.1 有没有体制内的命</h3>
+<div class="tw"><table class="has-src"><thead><tr><th>现实</th><th>盲派盘上看什么</th><th>出处</th></tr></thead><tbody><tr><td>⭐ <strong>公家单位、公务员组合</strong></td><td><q class="yw">八字里<strong>年月的印星、印库、官杀、杀库，官带财、印带财、印带官</strong>等都代表公家单位，<strong>财则表示工资</strong>，并且和主位发生了关系，为我日主所用。这里的官印俱为日主所喜，忌则与公门无缘。</q></td><td><span class="src">高级·职业象法新解·公务员</span></td></tr><tr><td class="nw">⭐ <strong>公门之象</strong></td><td><q class="yw">十二地支<strong>寅、甲</strong>代表公门，寅与甲在命局中占有重要的地位。</q></td><td><span class="src">高级·职业象法新解·公务员</span></td></tr><tr><td class="nw"><strong>伤官配印入格</strong></td><td>伤官配印成格（如丁火见甲木、壬辰伤官配印），多为公务人员</td><td><span class="src">高级·职业象法新解·公务员</span></td></tr><tr><td><strong>只是普通上班、不当官</strong></td><td>日主合月上官但原局功神互坏（如 <code>辛庚乙癸／亥子巳未</code>，仅电力公司普通职工）；或大运<strong>禄合官</strong>（卯申合）表示有工作单位；或印在年上远隔不得力，为普通公务员无实权</td><td><span class="src">初级·入手方法与命局层次</span><span class="src">高级·职业象法新解·公务员/银行</span></td></tr><tr><td><strong>不进体制、自己创业</strong></td><td>月令印星单位被破（如 <code>丁癸丁丙／酉卯亥午</code>，卯午破无单位，自己独资开公司）；内食神成格、门户财生到主位多为开企业、开门面做生意</td><td><span class="src">高级·职业象法新解·生意人</span><span class="src">初级·做功方式分类</span></td></tr></tbody></table></div>
+<h3 id="2-2-考上了是不是-官-有没有实权-对照常识-1-1">2.2 考上了是不是<q class="yw">官</q>、有没有实权（对照常识 1.1）</h3>
+<div class="tw"><table class="has-src"><thead><tr><th>盲派规则</th><th>出处</th></tr></thead><tbody><tr><td>⭐ <q class="yw">官命的核心必须有官、杀及印星。<strong>官杀主职务，印主权柄</strong>。</q></td><td><span class="src">中级·官命看法</span></td></tr><tr><td>⭐ <q class="yw">官命的官杀及印星不管如何做功，<strong>都必须有根。官杀虚当名气看</strong>。</q></td><td><span class="src">中级·官命看法</span></td></tr><tr><td>印星、官杀在年上远隔不得力 ⇒ 普通公务员，没什么权力（例：<code>甲戊丁己／辰辰未酉</code>）</td><td><span class="src">高级·职业象法新解·公务员</span></td></tr><tr><td>原局无官杀或伤官透天无制为病 ⇒ 官职不大，止步科级（例：<code>癸甲辛壬／丑子丑辰</code>、<code>甲丙乙癸／寅子酉未</code>）</td><td><span class="src">高级·职业象法新解·公务员</span></td></tr></tbody></table></div>
+<p>⭐ <strong>对照常识</strong>：同样是考进机关，有的是普通科员（印远无功），有的是实权领导（做功效率高、官印有根且与主位紧密关联）——<strong>层次在原局做功上就分开了</strong>。</p>
+<h3 id="2-3-进什么单位-对照常识-1-1">2.3 进什么单位（对照常识 1.1）</h3>
+<div class="tw"><table class="has-src"><thead><tr><th>现实</th><th>盲派盘上看什么</th><th>出处</th></tr></thead><tbody><tr><td>法院、检察、司法</td><td><q class="yw">如出现<strong>申、酉两字做功</strong>，一般是检察、法院、法律有关的官职</q></td><td><span class="src">中级·官命看法</span></td></tr><tr><td class="nw">公安</td><td><q class="yw">如出现<strong>申、酉、丑、寅</strong>字的组合做功，一般与公安部门的官</q>；七杀合羊刃为公安系统</td><td><span class="src">中级·官命看法</span></td></tr><tr><td class="nw">军队、执法</td><td><q class="yw"><strong>羊刃与七杀组合</strong>，一般执法部门，实权派或军队部门的官</q>；带<strong>戌土火库</strong>、火金组合多为军官</td><td><span class="src">中级·官命看法</span><span class="src">专题·如何看军官</span></td></tr><tr><td class="nw">纪检</td><td><q class="yw"><strong>伤官与官杀组合</strong>，一般为实权部门或纪检部门</q>；<strong>阳制阴局</strong>（甲丁制辰丑）多为公检法、纪检</td><td><span class="src">中级·官命看法</span><span class="src">高级·职业象法新解·公务员</span></td></tr><tr><td class="nw">财政、税务</td><td><strong>财印组合</strong>（如年上甲辰公家财印组合）一般主财政或税务部门；财戴官帽多为管财行政官</td><td><span class="src">高级·职业象法新解·公务员</span><span class="src">中级·官命看法</span></td></tr><tr><td class="nw">银行</td><td><strong>申</strong>为金融、食神为财之原神；东方木放、西方金收（卯酉、卯申、寅申、丑未）易为银行</td><td><span class="src">高级·职业象法新解·银行工作人员</span></td></tr><tr><td class="nw">学校、医院</td><td><strong>寅、戌</strong>可代表学校，食伤包局主老师；<strong>申入丑库</strong>有医院工作之象，食伤制官杀（官杀当病人看）主医生</td><td><span class="src">高级·职业象法新解·老师</span><span class="src">中级·学历专辑</span><span class="src">专题·会计、医生、老师</span></td></tr></tbody></table></div>
+<p>更多部门取象见<q class="yw">官职</q>2.5、<q class="yw">职业</q>2.4。</p>
+<h3 id="2-4-学历够不够-对照常识-1-2-报名门槛">2.4 学历够不够（对照常识 1.2 报名门槛）</h3>
+<div class="tw"><table class="has-src"><thead><tr><th>盲派规则</th><th>出处</th></tr></thead><tbody><tr><td>一般以<strong>官杀、印星、食神</strong>当学历之神；以<strong>财星、伤官、比劫</strong>当破坏学历之神（伤官配印/官杀、印太旺逢财克印时例外）</td><td><span class="src">中级·学历专辑</span></td></tr><tr><td>有学历不等于一定进体制或有工作（例：<code>庚壬壬甲／戌午午辰</code>，甲木食神有用大学毕业，但原局无功、无职业）</td><td><span class="src">初级·入手方法与命局层次</span></td></tr></tbody></table></div>
+<p>详见<q class="yw">学业</q>篇。</p>
+<h3 id="2-5-什么时候考上-竞聘为何被挤掉">2.5 什么时候考上、竞聘为何被挤掉</h3>
+<div class="tw"><table class="has-src"><thead><tr><th>盲派规则与应期</th><th>出处</th></tr></thead><tbody><tr><td><strong>入职/参加工作的常见应期</strong>：大运流年引动印星、官星、禄合印（如寅亥合）、食伤合杀（如巳申合）、或冲动原局官杀库/印库</td><td><span class="src">高级·职业象法新解·公务员/银行/建筑商</span></td></tr><tr><td><strong>原局阴重安静</strong>：原局无官星、阴重无阳且合多安静，往往需要<strong>阳的年份冲之</strong>，才主调动提升（例：<code>癸甲辛壬／丑子丑辰</code>）</td><td><span class="src">高级·职业象法新解·公务员</span></td></tr><tr><td>⭐ <strong>公开招聘/竞聘被挤掉的象</strong>：流年官杀合了比劫（例：<code>戊甲甲丙／申子寅寅</code> 甲申年公开招聘干部，初考通过本已内定，二次考试却被挤下——<strong>申合了比劫，表自己的位被别人占了</strong>）</td><td><span class="src">中级·官命看法</span></td></tr></tbody></table></div>
+<p>⚠️ <strong>盲派资料未专讲</strong>：八字里笔试与面试分开看的专门判法；<q class="yw">考了好几年才上岸</q>的专门象；<q class="yw">人已上班但编制手续未办下来</q>的专门断法。</p></div></details><details class="sec-card k-liuren" id="三-六壬怎么看-出自-大六壬通解" data-kind="liuren" open><summary><span class="sec-tag">六壬</span><span class="sec-ttl">六壬怎么看</span><span class="sec-cnt">5 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><blockquote><p>六壬是<strong>一事一课</strong>：问的是<strong>这一场考试</strong>、<strong>这一次竞聘</strong>。</p></blockquote>
+<h3 id="3-1-干为考生-支为考场">3.1 干为考生，支为考场</h3>
+<blockquote><p><q class="yw"><strong>占考试，干为举子，支为场屋</strong>；<strong>占求官，干为求官之人，支为所历之任</strong>。</q><span class="src">通解上 p131</span></p></blockquote>
+<div class="tw"><table><thead><tr><th></th><th>考试</th><th>竞聘、求职</th></tr></thead><tbody><tr><td class="nw">日干</td><td class="nw">考生本人</td><td class="nw">求职的人</td></tr><tr><td class="nw">日支</td><td>考场、考试本身</td><td class="nw">那个岗位</td></tr></tbody></table></div>
+<h3 id="3-2-考得上考不上">3.2 考得上考不上</h3>
+<blockquote><p><q class="yw"><strong>登科者禄马扶会</strong></q>——禄神驿马临于干支之上，主前程远大。<br><q class="yw"><strong>不第者刑害俱骈</strong></q>——三刑六害并临干支之上，<strong>刑主有缺，害主阻隔难成</strong>。<span class="src">通解上 p176｜PDF p191</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>见到</th><th>断</th><th>对照常识 1.3</th></tr></thead><tbody><tr><td>禄、驿马临干支</td><td class="nw"><strong>考得上</strong></td><td class="nw">上岸</td></tr><tr><td>三刑六害并临干支</td><td class="nw"><strong>考不上</strong></td><td>刑＝有缺（差几分），害＝阻隔（被卡）</td></tr><tr><td><q class="yw"><strong>欲问前程有与无，日辰虚实定荣枯</strong></q>；日干支临日禄、帝旺</td><td class="nw">前景良好</td><td>通解上 p237</td></tr><tr><td>日干支<strong>落空乘空</strong></td><td class="nw">最忌</td><td class="nw">同上</td></tr></tbody></table></div>
+<h3 id="3-3-一件事分几段-就分几套字看-对照常识-1-2">3.3 ⭐ 一件事分几段，就分几套字看（对照常识 1.2）</h3>
+<blockquote><p>例46：<q class="yw"><strong>省试能中，殿试却不第——两场要分开看</strong></q>；<q class="yw">⭐ <strong>一件事分几段，就分几套字来看</strong></q><span class="src">通解下 p97</span></p></blockquote>
+<p>⭐ <strong>对照现实</strong>：<strong>笔试、面试、政审</strong>是几段，可以分开占、分开看——笔试能过不等于面试能过。</p>
+<h3 id="3-4-有人举荐-升迁">3.4 有人举荐、升迁</h3>
+<div class="tw"><table><thead><tr><th>课例</th><th>断</th></tr></thead><tbody><tr><td>⭐ 例36 递生格</td><td><strong>三传递生日干＝有人层层举荐</strong>；中间一环空亡＝举荐落空</td></tr><tr><td class="nw">⭐ 例41</td><td>三传递生像是有人举荐，<strong>为什么升不了</strong>——<q class="yw"><strong>三传是大概之象，年命方切于己</strong></q></td></tr><tr><td class="nw">引从格</td><td><q class="yw"><strong>前后引从升迁吉</strong></q>——初传居干前为引，末传居干后为从，<strong>必升迁</strong></td></tr><tr><td class="nw">两贵引从</td><td>必得<strong>上司提拔或两处贵人引荐</strong></td></tr><tr><td>文职看<strong>青龙</strong>，武职看<strong>太常</strong></td><td><q class="yw">旺相相生必吉，上下克战则凶</q></td></tr><tr><td class="nw">求名看<strong>朱雀</strong></td><td><q class="yw">求名文书朱雀中</q></td></tr></tbody></table></div>
+<h3 id="3-5-分到哪里-要不要花钱">3.5 分到哪里、要不要花钱</h3>
+<div class="tw"><table><thead><tr><th>课例</th><th>断</th></tr></thead><tbody><tr><td class="nw">⭐ 例45</td><td><strong>会被派到哪个县</strong>：盘上拱出一个地名（蓬莱）</td></tr><tr><td class="nw">例44</td><td>求这个官要<q class="yw"><strong>先费自己的钱</strong></q>，走的不是正途</td></tr><tr><td class="nw">例174</td><td class="nw">以财买官</td></tr><tr><td class="nw">⭐ 例185</td><td><q class="yw"><strong>你是问寿数，还是问功名</strong>——两个答案是反的</q>：先问清所占何事</td></tr></tbody></table></div></div></details><details class="sec-card k-case" id="四-案例" data-kind="case"><summary><span class="sec-tag">案例</span><span class="sec-ttl">案例</span><span class="sec-cnt">2 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><h3 id="八字-出自盲派课程资料">八字（出自盲派课程资料）</h3>
+<ul><li><strong>乾造</strong>：<code>甲戊丁己／辰辰未酉</code> — 丁火见甲木伤官配印成格、甲为公门，但甲印在年远隔不得力 ⇒ <strong>国家单位普通公务员，没什么权力</strong><span class="src">高级·职业象法新解·公务员</span></li><li><strong>乾造</strong>：<code>癸甲辛壬／丑子丑辰</code> — 坐下丑印入辰伤官库，月上正财为工资，无官杀且伤食混杂故官不大 ⇒ <strong>县税务局科级公务员</strong><span class="src">高级·职业象法新解·公务员</span></li><li><strong>乾造</strong>：<code>甲丙乙癸／寅子酉未</code> — 寅未包局、子未穿财制印得权，寅主公门，伤官透天无制 ⇒ <strong>组织部副科、市委办公务员</strong><span class="src">高级·职业象法新解·公务员</span></li><li><strong>乾造</strong>：<code>甲丁壬辛／辰丑午丑</code> — 食伤制杀＋阳制阴局（甲丁制辰丑），甲主公门 ⇒ 先建行，后调计生委、纪检委，升至<strong>正处级局长</strong><span class="src">高级·职业象法新解·公务员</span></li><li><strong>乾造</strong>：<code>戊甲甲丙／申子寅寅</code> — 化杀得权正处级；⭐ 甲申年公开招聘干部，初考通过本已内定，二次考试却被挤下（<strong>申合比劫，自己的位被别人占了</strong>）<span class="src">中级·官命看法</span></li><li><strong>乾造</strong>：<code>辛庚乙癸／亥子巳未</code> — 活木之根亥未皆被坏，虽乙庚合月上官 ⇒ <strong>仅电力公司一般职工，无官职</strong><span class="src">初级·入手方法与命局层次</span></li><li><strong>乾造</strong>：<code>丁戊甲乙／未申戌亥</code> — 申亥包戌伤官配印，丙寅年寅亥禄合印参加工作，升至处级后下海搞建筑<span class="src">高级·职业象法新解·地产商与建筑商</span></li></ul>
+<h3 id="六壬-题号对应六壬神课-课例">六壬（题号对应六壬神课<q class="yw">课例</q>）</h3>
+<ul><li>例46 ⭐ 省试能中、殿试不第：分段看</li><li>例36 层层举荐</li><li>例41 递生却升不了</li><li>例40 好格反断功名不成</li><li>例44 先费自己的钱</li><li>例45 派到哪个县</li><li>例185 问寿数还是功名</li><li>例187 断他中在哪一科</li></ul></div></details><details class="sec-card k-check" id="五-开盘确认与先断后验" data-kind="check"><summary><span class="sec-tag">问诊</span><span class="sec-ttl">开盘确认与先断后验</span><span class="sec-cnt">5 条</span><span class="sec-ar">›</span></summary><div class="sec-body"><p><strong>开口前只确认下面几件</strong>（盘上看不出来，或是问法不同方法就不同）：</p>
+<div class="tw"><table><thead><tr><th>先确认</th><th>为什么</th><th>不确认会错在哪</th></tr></thead><tbody><tr><td><strong>考什么</strong>：公务员、事业编、教师、国企？</td><td>1.1：身份不同</td><td>把事业编断成<q class="yw">当官</q></td></tr><tr><td><strong>考哪个单位、哪个地方</strong></td><td>2.3、3.5</td><td class="nw">—</td></tr></tbody></table></div>
+<p><strong>其余的不要先问，先看盘、先开口，再用对方的反应验证</strong>：</p>
+<div class="tw"><table><thead><tr><th>盘上先看</th><th>先怎么说（一句话，让对方点头或摇头）</th><th>为什么</th></tr></thead><tbody><tr><td>到哪一步（报名、笔试、面试、政审）</td><td>“这一场走到……这一关，对吗？”</td><td>3.3：分段看，别笔试过了就断<q class="yw">上岸</q></td></tr><tr><td>考了几年、多大年纪</td><td>“你已经考过几次了。”</td><td>1.3：年龄门槛，给超龄的人别断<q class="yw">明年能考上</q></td></tr><tr><td class="nw">学历、专业</td><td>“你的专业跟报考岗位对得上（对不上）。”</td><td>2.4：报名门槛</td></tr></tbody></table></div>
+<p>⚠️ <strong>分寸</strong>：盘上断得出的先说，别把<q class="yw">断</q>变成<q class="yw">审</q>；对方接不上的，回头检查盘，不要追着解释。</p></div></details><details class="sec-card k-summary" id="六-读完这一篇-你能断什么" data-kind="summary"><summary><span class="sec-tag">小结</span><span class="sec-ttl">读完这一篇，你能断什么</span><span class="sec-ar">›</span></summary><div class="sec-body"><ol><li><strong>有没有体制内的命</strong>：年月印星/印库、官杀/杀库、官带财/印带官与主位关联；寅甲代表公门；伤官配印入格。</li><li><strong>进去后有没有实权</strong>：官杀印星须有根且与主位紧密做功；印在年远隔或伤官无制，多为普通公务员或科级。</li><li><strong>进什么单位</strong>：申酉法律、申酉丑寅公安、羊刃七杀与戌火库军队、伤官官杀与阳制阴纪检、财印组合财税、申与收放组合银行。</li><li><strong>竞聘被挤掉的象</strong>：流年官杀合比劫，主自己的位置被别人占了。</li><li>六壬：<strong>干为考生、支为考场</strong>；禄马扶会考得上，刑害俱骈考不上；<strong>笔试面试分开看</strong>；递生＝举荐。</li></ol>
+<p><strong>还断不了的</strong>（资料未讲）：八字里笔试与面试怎么分；多年才上岸的专门象；手续未办下来的专门断法。</p></div></details><details class="preface-fold"><summary>📖 编排与读法说明（可选）</summary><div class="preface-body"><blockquote><p><strong>为什么从常识讲起</strong>：<strong>算不了认知以外的命</strong>。<q class="yw">考公</q><q class="yw">考编</q><q class="yw">考上岸</q>现在是来问最多的事之一，但现实里这几样差别很大：<strong>公务员</strong>和<strong>事业编</strong>不是一回事，<strong>国考</strong>和<strong>省考</strong>不是一回事，<strong>笔试过了</strong>和<strong>录用了</strong>也不是一回事。不先知道考试怎么走、卡在哪一步，盘上看出<q class="yw">年月印星、寅甲公门</q>，你只能说<q class="yw">有公家单位</q>，说不出是普通科员还是掌权领导、还是进去了没实权。</p>
+<p><strong>这一篇和别篇的分工</strong>：<q class="yw">学业</q>讲读书、学历；<q class="yw">官职</q>讲当上官以后几级；<q class="yw">职业</q>讲体制内还是外面。这一篇讲<strong>中间那一步：考进体制、内部竞聘</strong>。</p>
+<p><strong>这一篇分五部分</strong>：<br><strong>一、常识</strong>：体制内有哪几种身份、考试怎么走、卡在哪一步、内部竞聘（这部分是常识，不是命理规则）<br><strong>二、八字怎么对上</strong>：有没有体制内的命 → 进去后有没有实权 → 进什么单位 → 什么时候（出自盲派八字资料，逐条带出处）<br><strong>三、六壬怎么看</strong>：这一场考不考得上（出自《大六壬通解》）<br><strong>四、案例</strong><br><strong>五、开盘确认与先断后验</strong></p>
+<p>⚠️ <strong>读法</strong>：第一部分是常识，具体政策每年、每地都会调，<strong>以当年公告为准</strong>；第二、三部分只用盲派八字与《大六壬通解》资料，逐条带出处，资料没讲的写明<q class="yw">盲派资料未专讲</q>或<q class="yw">资料未讲</q>。</p></blockquote></div></details><section class="foot-card"><div class="foot-acts"><button id="rdBtn" type="button" class="foot-btn" data-k="考公">☐ 标记为已读</button><a class="foot-btn pri" href="lian.html?ch=kg">马上练这一篇（21 题）›</a></div><div class="pager"><a href="gz.html">‹ 上一篇：官职</a><a href="zy.html">下一篇：职业 ›</a></div></section><div class="ext-links"><span>延伸：</span><a href="https://nevergiveup0618.github.io/mangpai-course/">盲派八字（课程·题库）</a><a href="https://nevergiveup0618.github.io/liuren-course/">六壬神课（课程·案例）</a></div></main><script>(function(){var b=document.getElementById("themeBtn");if(!b)return;var r=document.documentElement;function e(){var t=r.getAttribute("data-theme");if(t)return t;return(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}function p(){b.textContent=e()==="dark"?"☀ 白":"☾ 黑"}b.addEventListener("click",function(){var n=e()==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("xy_theme",n)}catch(x){}p()});p()})();</script><script>
+(function(){
+  var KEY_MODE='ds_study_mode';
+  var cards=[].slice.call(document.querySelectorAll('.sec-card'));
+  var btns=[].slice.call(document.querySelectorAll('.sbtn[data-mode]'));
+  function applyMode(m){
+    btns.forEach(function(b){b.classList.toggle('on',b.dataset.mode===m)});
+    cards.forEach(function(c){
+      var k=c.dataset.kind||'other';
+      var show=true;
+      if(m==='bazi') show=(k==='bazi'||k==='summary');
+      else if(m==='liuren') show=(k==='liuren'||k==='summary');
+      c.dataset.hidden=show?'0':'1';
+      if(show){
+        if(m==='full') c.open=true;
+        else if(m==='bazi') c.open=(k==='bazi');
+        else if(m==='liuren') c.open=(k==='liuren');
+        else c.open=(k==='bazi'||k==='liuren'||k==='core');
+      }
+    });
+    try{localStorage.setItem(KEY_MODE,m)}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){applyMode(b.dataset.mode)})});
+  var tog=document.getElementById('togAll');
+  if(tog){
+    tog.addEventListener('click',function(){
+      var vis=cards.filter(function(c){return c.dataset.hidden!=='1'});
+      var anyClosed=vis.some(function(c){return !c.open});
+      vis.forEach(function(c){c.open=anyClosed});
+      tog.textContent=anyClosed?'全部收起':'全部展开';
+    });
+  }
+  var wzq=document.getElementById('wzq');
+  if(wzq){
+    wzq.addEventListener('input',function(){
+      var kw=wzq.value.trim();
+      cards.forEach(function(c){
+        var hit=!kw||c.textContent.indexOf(kw)>=0;
+        c.dataset.hidden=hit?'0':'1';
+        if(kw&&hit) c.open=true;
+      });
+    });
+  }
+  if(btns.length){
+    var init='quick';
+    try{var sv=localStorage.getItem(KEY_MODE);if(sv&&['quick','full','bazi','liuren'].indexOf(sv)>=0)init=sv}catch(e){}
+    // 如果本篇没有对应术数模块，回退到极简速读
+    if((init==='bazi'&&!cards.some(function(c){return c.dataset.kind==='bazi'}))||
+       (init==='liuren'&&!cards.some(function(c){return c.dataset.kind==='liuren'}))){
+      init='quick';
+    }
+    applyMode(init);
+  }
+  // 标记已读
+  var rb=document.getElementById('rdBtn');
+  if(rb){
+    var k=rb.dataset.k;
+    function g(){try{return JSON.parse(localStorage.getItem('ds-read')||'{}')}catch(e){return{}}}
+    function paint(){
+      var on=!!g()[k];
+      rb.textContent=on?'✓ 已掌握（再点取消）':'☐ 标记为已读';
+      rb.classList.toggle('done',on);
+    }
+    rb.onclick=function(){
+      var r=g(); if(r[k]) delete r[k]; else r[k]=Date.now();
+      try{localStorage.setItem('ds-read',JSON.stringify(r))}catch(e){}
+      paint();
+    };
+    paint();
+  }
+})();
+</script></body></html>

@@ -1,0 +1,302 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>断事图 · 合婚：两个人合不合——拿两个八字一起看 · 象义随身</title><script>(function(){try{var t=localStorage.getItem("xy_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><style>
+:root{
+  --bg:#f5f2eb; --card:#fffdf9; --ink:#2b2723; --ink2:#59534b; --muted:#8c8478;
+  --line:#e6dfd2; --acc:#a84e36; --acc-soft:#f7ece8; --soft:#efeae0; --th:#f3eee4;
+  --ok:#367550; --ok-soft:#e7f3ec; --bazi:#9c4a32; --liuren:#49598f;
+  --shadow:0 1px 2px rgba(45,35,20,.05), 0 6px 18px rgba(45,35,20,.045);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+    --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+    --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+    --shadow:0 2px 8px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#181614; --card:#221f1c; --ink:#e4ded4; --ink2:#b6afa4; --muted:#8c857a;
+  --line:#34302a; --acc:#d27d63; --acc-soft:#34231e; --soft:#2a2622; --th:#292521;
+  --ok:#74b88e; --ok-soft:#203128; --bazi:#d98468; --liuren:#8da0d8;
+  --shadow:0 2px 8px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;max-width:100%;overflow-x:clip}
+body{
+  margin:0;max-width:100%;overflow-x:clip;background:var(--bg);color:var(--ink);
+  font:15.5px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+main{width:100%;max-width:760px;margin:0 auto;padding:0 16px 88px}
+
+/* 顶栏 */
+.top{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:saturate(1.5) blur(12px);-webkit-backdrop-filter:saturate(1.5) blur(12px);
+  border-bottom:1px solid var(--line);padding:10px 14px;
+  display:flex;gap:8px;align-items:center;
+}
+.top a{color:var(--ink2);text-decoration:none;font-size:13.5px;white-space:nowrap}
+.top b{flex:1;text-align:center;font-size:15px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-act{display:flex;align-items:center;gap:6px;flex:none}
+.top-pill{
+  padding:4px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc)!important;
+  font-size:12px!important;font-weight:600;text-decoration:none;
+}
+.theme-btn{
+  border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);
+  font-size:12px;padding:4px 10px;cursor:pointer;font-family:inherit;white-space:nowrap;
+}
+
+/* 文章抬头 */
+.hero{margin:18px 0 12px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.hero-meta{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.hero small{letter-spacing:.18em;color:var(--acc);font-size:11.5px;font-weight:600}
+.hero-badge{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+.hero h1{margin:4px 0 4px;font-family:"Noto Serif SC",Songti SC,serif;font-size:24px;font-weight:600;letter-spacing:.05em;color:var(--ink);line-height:1.35}
+.hero p{margin:0;color:var(--ink2);font-size:14px;line-height:1.6}
+
+/* 导读折叠条（收起冗长前言） */
+.preface-fold{margin:10px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);overflow:hidden}
+.preface-fold>summary{
+  cursor:pointer;list-style:none;padding:9px 13px;font-size:13px;color:var(--ink2);
+  display:flex;align-items:center;justify-content:space-between;font-weight:500;
+}
+.preface-fold>summary::-webkit-details-marker{display:none}
+.preface-fold>summary::after{content:"展开 ▾";font-size:11.5px;color:var(--muted)}
+.preface-fold[open]>summary::after{content:"收起 ▴"}
+.preface-body{padding:2px 13px 12px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.preface-body blockquote{margin:6px 0 0;padding:0;background:none}
+.preface-body p{margin:6px 0;font-size:13.5px;color:var(--ink2)}
+
+/* 吸顶学习模式条：极简速读 / 完整深读 / 只看八字 / 只看六壬 */
+.study-bar{
+  position:sticky;top:46px;z-index:15;
+  margin:0 -16px 14px;padding:8px 16px;
+  background:color-mix(in srgb,var(--bg) 94%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;
+}
+.study-bar::-webkit-scrollbar{display:none}
+.sbtn{
+  flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:500;cursor:pointer;
+  font-family:inherit;white-space:nowrap;transition:all .15s;
+}
+.sbtn.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.sbtn-sp{margin-left:auto}
+.sbtn-ghost{background:transparent;border-style:dashed;color:var(--muted);font-size:12px}
+
+/* 核心速记卡（置顶高亮） */
+.brief-card{
+  margin:0 0 14px;padding:15px 16px 13px;border-radius:var(--radius);
+  background:var(--card);border:1px solid color-mix(in srgb,var(--acc) 32%,var(--line));
+  border-top:3px solid var(--acc);box-shadow:var(--shadow);
+}
+.brief-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.brief-hd b{font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;color:var(--acc);letter-spacing:.04em}
+.brief-hd span{font-size:11.5px;color:var(--muted)}
+.brief-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.brief-list li{
+  display:flex;align-items:flex-start;gap:9px;font-size:14.5px;line-height:1.68;
+  padding:7px 10px;border-radius:9px;background:var(--soft);color:var(--ink);
+}
+.brief-list li i{
+  flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;
+  display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;
+  background:var(--acc);color:#fff;
+}
+
+/* 可折叠模块卡片 */
+.sec-card{
+  margin:10px 0;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--card);box-shadow:var(--shadow);overflow:hidden;
+}
+.sec-card[data-hidden="1"]{display:none}
+.sec-card>summary{
+  cursor:pointer;list-style:none;padding:13px 15px;
+  display:flex;align-items:center;gap:9px;user-select:none;
+  transition:background .15s;
+}
+.sec-card>summary::-webkit-details-marker{display:none}
+.sec-card>summary:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.sec-card[open]>summary{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 50%,var(--card))}
+.sec-tag{
+  flex:none;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;
+  background:var(--soft);color:var(--ink2);
+}
+.sec-card.k-bazi .sec-tag{background:color-mix(in srgb,var(--bazi) 14%,transparent);color:var(--bazi)}
+.sec-card.k-liuren .sec-tag{background:color-mix(in srgb,var(--liuren) 14%,transparent);color:var(--liuren)}
+.sec-card.k-case .sec-tag{background:var(--ok-soft);color:var(--ok)}
+.sec-ttl{flex:1;min-width:0;font-family:"Noto Serif SC",Songti SC,serif;font-size:16px;font-weight:600;color:var(--ink);line-height:1.4}
+.sec-cnt{flex:none;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sec-ar{flex:none;font-size:16px;color:var(--muted);transition:transform .18s}
+.sec-card[open]>summary .sec-ar{transform:rotate(90deg);color:var(--acc)}
+.sec-body{padding:12px 15px 16px}
+.sec-body>:first-child{margin-top:0}
+.sec-body>:last-child{margin-bottom:0}
+
+/* 正文与表格（紧凑清晰、出处弱化） */
+h2{font-family:"Noto Serif SC",Songti SC,serif;font-size:18px;font-weight:600;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--ink)}
+h3{font-size:15.5px;font-weight:600;margin:20px 0 8px;color:var(--ink);line-height:1.45}
+h3::before{content:"";display:inline-block;width:3.5px;height:13px;border-radius:2px;background:var(--acc);margin-right:7px;vertical-align:-1px;opacity:.8}
+p,li{font-size:15px;line-height:1.78;color:var(--ink);overflow-wrap:anywhere;word-break:break-word;margin:8px 0}
+ul,ol{padding-left:1.3em;margin:8px 0}
+li{margin:4px 0}
+strong{color:var(--ink);font-weight:600}
+blockquote{margin:10px 0;padding:10px 13px;background:var(--soft);border-left:3px solid var(--line);border-radius:0 8px 8px 0;color:var(--ink2)}
+blockquote p,blockquote li{margin:4px 0;font-size:14px;color:var(--ink2);line-height:1.7}
+pre{
+  max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  margin:10px 0;padding:10px 12px;background:var(--soft);border:1px solid var(--line);
+  border-radius:8px;font-family:inherit;font-size:13.5px;line-height:1.7;color:var(--ink);
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre code{font-family:inherit;font-size:inherit;white-space:inherit;background:none;padding:0}
+.src-tag{display:inline-block;font-size:11.5px;color:var(--muted);background:var(--soft);padding:0 6px;border-radius:4px;margin:0 2px;vertical-align:1px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+th{background:var(--th);color:var(--ink2);text-align:left;font-weight:600;font-size:12.5px;white-space:normal}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);min-width:4em;overflow-wrap:anywhere;word-break:break-word}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{min-width:4.5em;font-weight:500}
+table.has-src th:last-child,table.has-src td:last-child{font-size:12px;color:var(--muted);min-width:5.5em;max-width:10em}
+
+/* 问诊单搜索框 */
+.wz-sch{margin:0 0 12px}
+.wz-sch input{
+  width:100%;height:42px;border:1px solid var(--line);border-radius:12px;
+  background:var(--card);color:var(--ink);padding:0 14px;font-size:14.5px;outline:0;
+  box-shadow:var(--shadow);
+}
+.wz-sch input:focus{border-color:var(--acc)}
+
+/* 底部行动卡（已读 + 马上刷题 + 上下篇） */
+.foot-card{
+  margin:22px 0 0;padding:16px;border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.foot-acts{display:flex;gap:10px;flex-wrap:wrap}
+.foot-btn{
+  flex:1;min-width:130px;padding:11px 14px;border-radius:11px;font-size:14.5px;font-weight:600;
+  text-align:center;text-decoration:none;cursor:pointer;font-family:inherit;
+  border:1px solid var(--line);background:var(--soft);color:var(--ink);transition:all .15s;
+}
+.foot-btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.foot-btn.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.pager a{font-size:13px;color:var(--ink2);text-decoration:none;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pager a:hover{color:var(--acc)}
+.ext-links{margin:16px 2px 0;font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.ext-links a{color:var(--acc);text-decoration:none}
+</style></head><body><div class="top"><a href="index.html">‹ 断事图</a><b>合婚</b><div class="top-act"><a class="top-pill" href="lian.html?ch=hh">练 15 题</a><button type="button" class="theme-btn" id="themeBtn">☾ 黑</button></div></div><main><div class="hero"><div class="hero-meta"><small>断事图</small><span class="hero-badge">15 道自测题</span></div><h1>合婚</h1><p>两个人合不合——拿两个八字一起看</p></div><div class="study-bar" role="toolbar" aria-label="阅读模式"><button type="button" class="sbtn on" data-mode="quick">⚡ 极简速读</button><button type="button" class="sbtn" data-mode="full">完整深读</button><button type="button" class="sbtn" data-mode="bazi">只看八字</button><button type="button" class="sbtn" data-mode="liuren">只看六壬</button><button type="button" class="sbtn sbtn-ghost sbtn-sp" id="togAll">全部展开</button></div><section class="brief-card"><div class="brief-hd"><b>⚡ 核心速记（先抓这 6 条）</b><span>30 秒掌握</span></div><ol class="brief-list"><li><i>1</i><span>**盲派合婚定位**：盲派课程未专门立章讲属相合婚、纳音合婚或两人日柱互合法，实战以「先各看各的婚姻命局」和「夫妻两盘互证」为主。</span></li><li><i>2</i><span>**伤克配偶前提**：凡伤克配偶的命理，一定是配偶本身命中有问题，本人命只是体现出该信息，并非真是克死的。</span></li><li><i>3</i><span>**夫妻两盘互证**：一方盘上看出的结婚流年、二婚史、外遇桃花、入赘等信息，到另一方盘上对照印证。</span></li><li><i>4</i><span>**夫妻相处模式**：夫宫制夫星（制得住）主妻管夫且恩爱；男命官星合身主受妻管束；干支自合易因理想过高生落差；包局婚姻被看得紧、极难离。</span></li><li><i>5</i><span>**六壬两法对**：干支之间一遍，男女年命上神之间一遍，两处都吉才是真吉。</span></li><li><i>6</i><span>**六壬婚恋课例**：交互六合婚顺；牛女相会占婚必成；上下两合两人齐心；干支后合先有私情女方虚意。</span></li></ol></section><details class="sec-card k-common" id="一-常识-两个人合不合" data-kind="common"><summary><span class="sec-tag">常识</span><span class="sec-ttl">常识：两个人合不合</span><span class="sec-cnt">3 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><h3 id="1-1-婚前要了解的几件事">1.1 婚前要了解的几件事</h3>
+<div class="tw"><table><thead><tr><th>方面</th><th>要看什么</th></tr></thead><tbody><tr><td class="nw"><strong>性格</strong></td><td>脾气急缓、会不会吵、谁让谁</td></tr><tr><td class="nw"><strong>家庭</strong></td><td>父母关系、兄弟姐妹、家里负担、婆媳</td></tr><tr><td class="nw"><strong>经济</strong></td><td>收入、负债、谁管钱、彩礼嫁妆</td></tr><tr><td class="nw"><strong>三观</strong></td><td>要不要孩子、在哪定居、怎么花钱</td></tr><tr><td class="nw"><strong>身体</strong></td><td>婚检、遗传病、生育能力</td></tr><tr><td class="nw"><strong>过往</strong></td><td>有没有婚史、孩子</td></tr></tbody></table></div>
+<h3 id="1-2-民间合婚的说法">1.2 民间合婚的说法</h3>
+<div class="tw"><table><thead><tr><th>说法</th><th>例子</th></tr></thead><tbody><tr><td class="nw"><strong>属相相冲</strong></td><td>鼠马、牛羊、虎猴、兔鸡、龙狗、蛇猪</td></tr><tr><td><strong>属相相害（穿）</strong></td><td>鼠羊、牛马、虎蛇、兔龙、猴猪、鸡狗</td></tr><tr><td><strong>属相三合、六合</strong></td><td class="nw">被认为好配</td></tr><tr><td class="nw"><strong>年龄差</strong></td><td><q class="yw">女大三，抱金砖</q>之类</td></tr><tr><td class="nw"><strong>纳音合婚</strong></td><td>看两人出生年的纳音五行生克</td></tr></tbody></table></div>
+<h3 id="1-3-婚姻出问题的常见原因">1.3 婚姻出问题的常见原因</h3>
+<p>见<q class="yw">婚姻</q>篇 1.4：性格不合、经济矛盾、婆媳、出轨、分居、生育问题。</p></div></details><details class="sec-card k-bazi" id="二-八字怎么合-出自盲派八字资料" data-kind="bazi" open><summary><span class="sec-tag">八字</span><span class="sec-ttl">八字怎么合</span><span class="sec-cnt">4 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><blockquote><p>⚠️ <strong>先说清楚</strong>：盲派八字课程资料<strong>未专门立章讲授<q class="yw">合婚法</q></strong>（如传统的属相合婚、纳音合婚、两人日柱干支合婚法等，均属<strong>盲派资料未专讲</strong>）。实战中看两个人，盲派主要用下面三条路子。</p></blockquote>
+<h3 id="2-1-先各看各的婚姻命局">2.1 先各看各的婚姻命局</h3>
+<blockquote><p><q class="yw"><strong>凡伤克配偶的命理，一定是配偶本身命中有问题，本人命体现出伤克配偶的信息，所以并非真是克死的。</strong></q><span class="src">高级·六亲班·伤克配偶判断</span></p></blockquote>
+<p><strong>第一步是各自看婚姻</strong>（见<q class="yw">婚姻</q>篇）：各自的夫妻宫是否安静、配偶星是否被穿冲克破、有无多婚或伤克配偶之象。一方命里婚姻本身有问题，或者一方本身命中有灾，才会在另一方盘上同步体现。</p>
+<h3 id="2-2-夫妻两盘互证">2.2 ⭐ 夫妻两盘互证</h3>
+<p>盲派实战里最实在的<q class="yw">两盘合看</q>办法，是<strong>夫妻两盘互证</strong>：一方盘上看出的结婚流年、婚史（头婚/二婚）、外遇桃花、入赘倒插门等信息，拿另一方的盘一对照，两边往往指向同一件事。</p>
+<div class="tw"><table class="has-src"><thead><tr><th>互证内容</th><th>夫妻两盘对照</th><th>出处</th></tr></thead><tbody><tr><td><strong>婚期与外遇互证</strong></td><td>妻 <code>乙卯 丁亥 辛未 庚寅</code>（壬午年引寅合未婚；寅透庚夫有外遇）↔ 夫 <code>壬子 癸卯 壬戌 丁未</code>（壬午年合未不刑戌婚；卯戌合、丁壬合有外遇）</td><td>高级·六亲班·结婚应期</td></tr><tr><td class="nw"><strong>二婚互证</strong></td><td>夫 <code>乙巳 壬午 戊申 壬戌</code>（申妻原与巳合为他人妻，寅运穿巳解合、丁丑年娶离婚女）↔ 妻 <code>己酉 甲戌 乙丑 戊寅</code>（酉头夫被戌穿离异，丑为二夫、二婚好）</td><td>高级·六亲班·配偶情况判断</td></tr><tr><td class="nw"><strong>双方桃花互证</strong></td><td>夫 <code>甲辰 戊辰 癸卯 己未</code>（卯妻入未墓透己杀，妻桃花多；甲合己自己也有桃花）↔ 妻 <code>戊申 乙卯 丙申 庚寅</code>（寅申冲带比劫，夫外有桃花；庚财坐寅合乙自己也有桃花）</td><td>高级·六亲班·配偶情况判断</td></tr><tr><td class="nw"><strong>入赘互证</strong></td><td>女 <code>辛酉 丁亥 己亥 乙丑</code> ↔ 男 <code>辛酉 癸巳 壬寅 壬寅</code>（双方均显入赘信息）</td><td>高级·六亲班·配偶情况判断</td></tr></tbody></table></div>
+<h3 id="2-3-夫妻相处-谁管谁-合不合得来-对照常识-1-1">2.3 夫妻相处：谁管谁、合不合得来（对照常识 1.1）</h3>
+<div class="tw"><table class="has-src"><thead><tr><th>规则</th><th>现实表现</th><th>出处</th></tr></thead><tbody><tr><td><strong>夫宫制夫星（制得住）</strong></td><td>如女命伤官夫宫冲去夫星忌神 ⇒ <strong>她管丈夫，丈夫也喜欢她管</strong>，感情稳定</td><td>中级·婚姻专辑</td></tr><tr><td class="nw"><strong>男命官星合身</strong></td><td><strong>受妻管束</strong>，且比劫弱无心找桃花，反为好婚姻</td><td>高级·六亲班·好婚姻组合</td></tr><tr><td class="nw"><strong>干支自合</strong></td><td>正星得正位自合者，心中常存完美理想，现实落差反易造成婚姻不幸（遇偏星干扰则<q class="yw">水中捞月</q>）</td><td>中级·干支奥义·虚实与自合；高级·独身组合</td></tr><tr><td class="nw"><strong>包局婚姻</strong></td><td>配偶星包局 ⇒ <strong>被配偶看得紧</strong>，婚姻累但极难离婚</td><td>高级·六亲班·包局婚姻判断</td></tr><tr><td class="nw"><strong>相破与穿</strong></td><td>卯午破、卯辰穿偏主吵架、意见不合但不离；夫妻宫直接穿配偶星则不可调和而离</td><td>高级·六亲班·差婚姻组合；多婚组合</td></tr></tbody></table></div>
+<h3 id="2-4-关于民间属相-纳音合婚-对照常识-1-2">2.4 关于民间属相、纳音合婚（对照常识 1.2）</h3>
+<ul><li><strong>盲派资料未专讲</strong><q class="yw">属相相冲/相害合婚</q><q class="yw">纳音合婚</q><q class="yw">两人日柱互合</q><q class="yw">命硬配命硬</q>等专门合婚细则。</li><li>盲派课程中仅在交运须知里提过交运时怕与属相不和者相冲<span class="src">初级·八字基础问题</span>，并在断桃花时借干支推对方出生年属相<span class="src">中级·赵宇实战集</span>，<strong>不以属相相冲一票否决婚姻</strong>。</li></ul></div></details><details class="sec-card k-liuren" id="三-六壬怎么看-出自-大六壬通解" data-kind="liuren" open><summary><span class="sec-tag">六壬</span><span class="sec-ttl">六壬怎么看</span><span class="sec-cnt">2 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><h3 id="3-1-两法对">3.1 两法对</h3>
+<blockquote><p><q class="yw"><strong>传将生合百年配，干支刑克朝夕背。男女年命孰相加，欲其事遂两法对。</strong></q><br>注：<q class="yw">……<strong>推者观男女年命上神，生合刑克何如，以论其吉凶也</strong>……<strong>且男年旬空亦不能成事也</strong>。</q><span class="src">通解上 p217｜PDF p232</span></p></blockquote>
+<div class="tw"><table><thead><tr><th>第一法</th><th>第二法</th></tr></thead><tbody><tr><td><strong>干支之间</strong>看生合刑克</td><td><strong>男女年命上神之间</strong>再看生合刑克</td></tr></tbody></table></div>
+<p>⭐ <strong>两处都吉才是真吉</strong>。原书吉例：辛丑日，干上亥、支上寅，寅亥六合；男命行年在午、上乘未，女命行年在巳、上乘午，<strong>午未又为六合</strong> ⇒ 吉。</p>
+<div class="tw"><table><thead><tr><th>原书四例</th><th>情形</th><th>断</th></tr></thead><tbody><tr><td class="nw">甲申日</td><td>干上巳为支之长生，支上亥为干之长生</td><td class="nw"><strong>吉</strong></td></tr><tr><td class="nw">癸酉日</td><td>干上辰与支六合，支上子与干六合</td><td class="nw"><strong>吉</strong></td></tr><tr><td class="nw">丙寅伏吟</td><td>干上巳为支所刑，支上寅又刑其干神</td><td class="nw"><strong>凶</strong></td></tr><tr><td class="nw">丁丑日</td><td>干上午与支六害，支上子与干六害</td><td class="nw"><strong>凶</strong></td></tr></tbody></table></div>
+<p><span class="src">通解上 p217</span></p>
+<p>⭐ <strong>对照八字 2.2</strong>：六壬看<strong>男女年命</strong>——这正是把两个人放进同一张盘里。</p>
+<h3 id="3-2-婚恋课例">3.2 婚恋课例</h3>
+<div class="tw"><table><thead><tr><th>课例</th><th>断</th></tr></thead><tbody><tr><td>例76 交互六合</td><td>你合我、我合你，主客相顺、<strong>婚顺</strong></td></tr><tr><td>例81 牛女相会</td><td class="nw"><strong>占婚必成</strong></td></tr><tr><td>例83 上下两合</td><td class="nw"><strong>两人齐心</strong></td></tr><tr><td>例82 干支后合</td><td>先有私情、<strong>女方虚意</strong></td></tr><tr><td>例84 六合内战</td><td class="nw">好事被搅</td></tr><tr><td class="nw">例80</td><td class="nw">男方倒插门</td></tr></tbody></table></div>
+<p>更多见<q class="yw">感情</q>篇三、<q class="yw">婚姻</q>篇三。</p></div></details><details class="sec-card k-case" id="四-案例" data-kind="case"><summary><span class="sec-tag">案例</span><span class="sec-ttl">案例</span><span class="sec-cnt">2 节</span><span class="sec-ar">›</span></summary><div class="sec-body"><h3 id="八字-出自盲派八字课程资料">八字（出自盲派八字课程资料）</h3>
+<ul><li>夫妻婚期与外遇互证：妻 <code>乙卯 丁亥 辛未 庚寅</code> ↔ 夫 <code>壬子 癸卯 壬戌 丁未</code>（双方均应壬午年结婚，且夫盘与妻盘同显外遇）<span class="src">高级·六亲班·结婚应期</span></li><li>夫妻二婚互证：夫 <code>乙巳 壬午 戊申 壬戌</code> ↔ 妻 <code>己酉 甲戌 乙丑 戊寅</code>（夫娶离婚女、妻二婚好）<span class="src">高级·六亲班·配偶情况判断</span></li><li>夫妻双方桃花互证：夫 <code>甲辰 戊辰 癸卯 己未</code> ↔ 妻 <code>戊申 乙卯 丙申 庚寅</code>（双方盘上互证彼此各有桃花）<span class="src">高级·六亲班·配偶情况判断</span></li><li>入赘互证：女 <code>辛酉 丁亥 己亥 乙丑</code> ↔ 男 <code>辛酉 癸巳 壬寅 壬寅</code><span class="src">高级·六亲班·配偶情况判断</span></li></ul>
+<h3 id="六壬-题号对应六壬神课-课例">六壬（题号对应六壬神课<q class="yw">课例</q>）</h3>
+<ul><li>例76、80、81、82、83、84</li></ul></div></details><details class="sec-card k-check" id="五-开盘确认与先断后验" data-kind="check"><summary><span class="sec-tag">问诊</span><span class="sec-ttl">开盘确认与先断后验</span><span class="sec-cnt">4 条</span><span class="sec-ar">›</span></summary><div class="sec-body"><p><strong>开口前只确认下面几件</strong>（盘上看不出来，或是问法不同方法就不同）：</p>
+<div class="tw"><table><thead><tr><th>先确认</th><th>为什么</th><th>不确认会错在哪</th></tr></thead><tbody><tr><td><strong>两人的完整八字</strong></td><td>盲派靠各自看原局再两盘互证，不凭单字属相定吉凶</td><td>只凭属相断亲事</td></tr><tr><td><strong>谁来问、问什么</strong></td><td>父母问<q class="yw">能不能成</q>，本人问<q class="yw">合不合得来</q></td><td class="nw">—</td></tr></tbody></table></div>
+<p><strong>其余的不要先问，先看盘、先开口，再用对方的反应验证</strong>：</p>
+<div class="tw"><table><thead><tr><th>盘上先看</th><th>先怎么说（一句话，让对方点头或摇头）</th><th>为什么</th></tr></thead><tbody><tr><td>各自婚姻宫星与大势</td><td>先说大势，让对方补现状：“你们俩是刚介绍的，还是已经在一起了？”</td><td>已同居、已有孩子、刚介绍，断法不同</td></tr><tr><td>双方的婚史与宫星互证</td><td>“你们当中有一方不是头婚，对吗？”</td><td><q class="yw">婚姻</q>篇：几次婚；两盘互证对上了再往下断</td></tr></tbody></table></div>
+<p>⚠️ <strong>说法</strong>：不要一句<q class="yw">属相相冲，不能成</q>就把亲事拆了——盲派本就不以属相相冲一票否决婚姻。断出问题，说<strong>要注意什么</strong>，让当事人自己决定。</p></div></details><details class="sec-card k-summary" id="六-读完这一篇-你能断什么" data-kind="summary"><summary><span class="sec-tag">小结</span><span class="sec-ttl">读完这一篇，你能断什么</span><span class="sec-ar">›</span></summary><div class="sec-body"><ol><li><strong>先各看各的</strong>：各自看夫妻宫星好坏与伤克；伤克配偶一定是对方本身命中有问题，并非真是克死。</li><li><strong>夫妻两盘互证</strong>：把婚期、二婚史、外遇桃花、入赘等信息放到两盘上互相印证。</li><li><strong>相处模式</strong>：夫宫制夫星（制得住）、男命官星合身、干支自合、包局婚姻、相破与穿。</li><li>六壬：<strong>两法对</strong>——干支之间、男女年命之间，两处都吉才吉。</li></ol>
+<p><strong>还断不了的</strong>（盲派资料未专讲）：属相合婚、纳音合婚、两人日柱干支互合等专门合婚成套方法。</p></div></details><details class="preface-fold"><summary>📖 编排与读法说明（可选）</summary><div class="preface-body"><blockquote><p><strong>为什么从常识讲起</strong>：<strong>算不了认知以外的命</strong>。来合婚的多是<strong>父母</strong>：<q class="yw">属相冲不冲</q><q class="yw">这门亲事能不能成</q>。现实里两个人过不过得下去，靠的是<strong>性格、家庭、经济、三观、身体</strong>这些实在的东西，属相只是民间的一个说法。盲派看夫妻关系，也不是单凭属相定吉凶，而是先看双方各自的婚姻命局，再用<strong>夫妻两盘互证</strong>。</p>
+<p><strong>这一篇和<q class="yw">婚姻</q>的分工</strong>：<q class="yw">婚姻</q>看<strong>一个人</strong>的婚姻命；这一篇讲<strong>两个人的盘放在一起</strong>怎么看。</p>
+<p><strong>这一篇分五部分</strong>：<br><strong>一、常识</strong>：婚前要了解什么、民间合婚的说法（这部分是常识，不是命理规则）<br><strong>二、八字怎么合（盲派八字）</strong>：先各看各的 → 夫妻两盘互证 → 夫妻相处与谁管谁 → 民间属相/纳音合婚在盲派中的定位（全部出自盲派资料，未专讲者如实写明）<br><strong>三、六壬怎么看</strong>：两法对（出自《大六壬通解》）<br><strong>四、案例</strong><br><strong>五、开盘确认与先断后验</strong></p>
+<p>⚠️ <strong>读法</strong>：第一部分是常识；第二部分只用盲派八字资料，第三部分只用《大六壬通解》，逐条带出处；资料没专讲的如实写明。</p></blockquote></div></details><section class="foot-card"><div class="foot-acts"><button id="rdBtn" type="button" class="foot-btn" data-k="合婚">☐ 标记为已读</button><a class="foot-btn pri" href="lian.html?ch=hh">马上练这一篇（15 题）›</a></div><div class="pager"><a href="hy.html">‹ 上一篇：婚姻</a><a href="zn.html">下一篇：子女 ›</a></div></section><div class="ext-links"><span>延伸：</span><a href="https://nevergiveup0618.github.io/mangpai-course/">盲派八字（课程·题库）</a><a href="https://nevergiveup0618.github.io/liuren-course/">六壬神课（课程·案例）</a></div></main><script>(function(){var b=document.getElementById("themeBtn");if(!b)return;var r=document.documentElement;function e(){var t=r.getAttribute("data-theme");if(t)return t;return(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}function p(){b.textContent=e()==="dark"?"☀ 白":"☾ 黑"}b.addEventListener("click",function(){var n=e()==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("xy_theme",n)}catch(x){}p()});p()})();</script><script>
+(function(){
+  var KEY_MODE='ds_study_mode';
+  var cards=[].slice.call(document.querySelectorAll('.sec-card'));
+  var btns=[].slice.call(document.querySelectorAll('.sbtn[data-mode]'));
+  function applyMode(m){
+    btns.forEach(function(b){b.classList.toggle('on',b.dataset.mode===m)});
+    cards.forEach(function(c){
+      var k=c.dataset.kind||'other';
+      var show=true;
+      if(m==='bazi') show=(k==='bazi'||k==='summary');
+      else if(m==='liuren') show=(k==='liuren'||k==='summary');
+      c.dataset.hidden=show?'0':'1';
+      if(show){
+        if(m==='full') c.open=true;
+        else if(m==='bazi') c.open=(k==='bazi');
+        else if(m==='liuren') c.open=(k==='liuren');
+        else c.open=(k==='bazi'||k==='liuren'||k==='core');
+      }
+    });
+    try{localStorage.setItem(KEY_MODE,m)}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){applyMode(b.dataset.mode)})});
+  var tog=document.getElementById('togAll');
+  if(tog){
+    tog.addEventListener('click',function(){
+      var vis=cards.filter(function(c){return c.dataset.hidden!=='1'});
+      var anyClosed=vis.some(function(c){return !c.open});
+      vis.forEach(function(c){c.open=anyClosed});
+      tog.textContent=anyClosed?'全部收起':'全部展开';
+    });
+  }
+  var wzq=document.getElementById('wzq');
+  if(wzq){
+    wzq.addEventListener('input',function(){
+      var kw=wzq.value.trim();
+      cards.forEach(function(c){
+        var hit=!kw||c.textContent.indexOf(kw)>=0;
+        c.dataset.hidden=hit?'0':'1';
+        if(kw&&hit) c.open=true;
+      });
+    });
+  }
+  if(btns.length){
+    var init='quick';
+    try{var sv=localStorage.getItem(KEY_MODE);if(sv&&['quick','full','bazi','liuren'].indexOf(sv)>=0)init=sv}catch(e){}
+    // 如果本篇没有对应术数模块，回退到极简速读
+    if((init==='bazi'&&!cards.some(function(c){return c.dataset.kind==='bazi'}))||
+       (init==='liuren'&&!cards.some(function(c){return c.dataset.kind==='liuren'}))){
+      init='quick';
+    }
+    applyMode(init);
+  }
+  // 标记已读
+  var rb=document.getElementById('rdBtn');
+  if(rb){
+    var k=rb.dataset.k;
+    function g(){try{return JSON.parse(localStorage.getItem('ds-read')||'{}')}catch(e){return{}}}
+    function paint(){
+      var on=!!g()[k];
+      rb.textContent=on?'✓ 已掌握（再点取消）':'☐ 标记为已读';
+      rb.classList.toggle('done',on);
+    }
+    rb.onclick=function(){
+      var r=g(); if(r[k]) delete r[k]; else r[k]=Date.now();
+      try{localStorage.setItem('ds-read',JSON.stringify(r))}catch(e){}
+      paint();
+    };
+    paint();
+  }
+})();
+</script></body></html>
